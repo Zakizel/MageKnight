@@ -5,7 +5,7 @@ export const ENEMY_SWORDSMEN = "swordsmen" as const;
 
 export const SWORDSMEN: EnemyDefinition = {
   id: ENEMY_SWORDSMEN,
-  name: "Swordsmen",
+  name: "剑士",
   color: ENEMY_COLOR_GRAY,
   attack: 6,
   attackElement: ELEMENT_PHYSICAL,

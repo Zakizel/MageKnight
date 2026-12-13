@@ -6,7 +6,7 @@ export const ENEMY_MAGIC_FAMILIARS = "magic_familiars" as const;
 
 export const MAGIC_FAMILIARS: EnemyDefinition = {
   id: ENEMY_MAGIC_FAMILIARS,
-  name: "Magic Familiars",
+  name: "魔法使魔",
   color: ENEMY_COLOR_VIOLET,
   attack: 3, // Legacy field (first attack value)
   attackElement: ELEMENT_PHYSICAL,

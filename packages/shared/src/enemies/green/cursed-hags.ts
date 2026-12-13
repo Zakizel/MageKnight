@@ -6,7 +6,7 @@ export const ENEMY_CURSED_HAGS = "cursed_hags" as const;
 
 export const CURSED_HAGS: EnemyDefinition = {
   id: ENEMY_CURSED_HAGS,
-  name: "Cursed Hags",
+  name: "诅咒女巫",
   color: ENEMY_COLOR_GREEN,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

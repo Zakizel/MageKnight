@@ -30,7 +30,7 @@ const HERO_BLUE_COLD_FIRE_BLOCK = "hero_blue_cold_fire_block";
 
 export const HERO_BLUE: UnitDefinition = {
   id: UNIT_HERO_BLUE,
-  name: "Hero (Blue/Ice)",
+  name: "英雄（蓝/冰）",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,
@@ -44,14 +44,14 @@ export const HERO_BLUE: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_BLUE_INFLUENCE_REP,
-      displayName: "Influence 5 (+1 Reputation)",
+      displayName: "影响力 5（+1 声望）",
       requiresCombat: false,
     },
     // (Blue Mana) Cold Fire Block 8
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_BLUE_COLD_FIRE_BLOCK,
-      displayName: "Cold Fire Block 8",
+      displayName: "冷火格挡 8",
       manaCost: MANA_BLUE,
     },
   ],

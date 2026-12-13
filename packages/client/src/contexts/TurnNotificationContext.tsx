@@ -18,6 +18,7 @@ import {
   type ReactNode,
 } from "react";
 import { useGame } from "../hooks/useGame";
+import { getHeroDisplayName } from "../components/Setup/heroMeta";
 import {
   RUST_EVENT_GAME_STARTED,
   RUST_EVENT_ROUND_ENDED,
@@ -94,11 +95,11 @@ function formatTurnChangeMessage(
   myPlayerId: string
 ): string {
   if (targetPlayerId === myPlayerId) {
-    return "Your turn";
+    return "你的回合";
   }
   const nextPlayer = state.players.find((p) => p.id === targetPlayerId);
-  const heroName = nextPlayer?.hero ? capitalize(nextPlayer.hero) : targetPlayerId;
-  return `${heroName}'s turn`;
+  const heroName = nextPlayer?.hero ? getHeroDisplayName(nextPlayer.hero) : targetPlayerId;
+  return `${heroName}的回合`;
 }
 
 /**
@@ -166,7 +167,7 @@ export function deriveTurnNotification(
     if (rec["type"] === RUST_EVENT_ROUND_ENDED) {
       const round = rec["round"];
       return {
-        message: typeof round === "number" ? `Round ${round} ended` : "Round ended",
+        message: typeof round === "number" ? `轮次${round} 结束` : "轮次结束",
         type: NOTIFICATION_ROUND_END,
       };
     }

@@ -63,7 +63,7 @@ export function MusterStep({
               note: heroId
                 ? getHeroDisplayName(heroId)
                 : isActive
-                  ? "Choosing a hero"
+                  ? "选择英雄"
                   : "No hero yet",
               isActive,
               onSelect: () => {
@@ -113,7 +113,7 @@ export function MusterStep({
           disabled={!allSelected || isSubmitting}
           onClick={onNext}
         >
-          {isOnlineCreator ? (isSubmitting ? "Creating room" : "Create room") : "Review the muster"}
+          {isOnlineCreator ? (isSubmitting ? "正在创建房间" : "创建房间") : "查看队伍"}
         </button>
       </div>
     </div>
@@ -135,9 +135,9 @@ function statusText({
 }: StatusTextParams): string {
   if (onlineRoomSize !== undefined) {
     return allSelected
-      ? "Next you get a link to invite the others."
-      : "Pick your hero. The others pick theirs when they join.";
+      ? "接下来你会得到一个邀请链接。"
+      : "选择你的英雄。其他人加入时再各自挑选。";
   }
   if (allSelected) return "";
-  return isShared ? `${seatName(activeSeatIndex)}, pick a hero.` : "Pick a hero to continue.";
+  return isShared ? `${seatName(activeSeatIndex)}，请选择英雄。` : "请选择一个英雄以继续。";
 }

@@ -173,7 +173,7 @@ export function ManaSourceOverlay() {
 
   return (
     <div className={overlayClassNames} data-testid="mana-source-overlay">
-      <div className="mana-source-overlay__label">Source</div>
+      <div className="mana-source-overlay__label">来源</div>
       <div className="mana-source-overlay__dice">
         {state.source.dice.map((die) => {
           const isTakenByMe = die.takenByPlayerId === myId;
@@ -247,7 +247,7 @@ export function ManaSourceOverlay() {
                 }
               />
               {isStolen && (
-                <span className="mana-source-overlay__die-badge" title="On tactic card">
+                <span className="mana-source-overlay__die-badge" title="置于战术卡上">
                   📜
                 </span>
               )}

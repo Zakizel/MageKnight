@@ -54,27 +54,27 @@ const COLORS = {
 const PHASES: { id: CombatPhase; label: string; icon: string; instruction: string }[] = [
   {
     id: COMBAT_PHASE_RANGED_SIEGE,
-    label: "Ranged",
+    label: "远程",
     icon: "R",
-    instruction: "Strike from afar before enemies close in",
+    instruction: "在敌人逼近前远程打击",
   },
   {
     id: COMBAT_PHASE_BLOCK,
-    label: "Block",
+    label: "格挡",
     icon: "B",
-    instruction: "Defend against enemy attacks",
+    instruction: "防御敌人攻击",
   },
   {
     id: COMBAT_PHASE_ASSIGN_DAMAGE,
-    label: "Damage",
+    label: "伤害",
     icon: "D",
-    instruction: "Unblocked enemies deal damage",
+    instruction: "未被格挡的敌人造成伤害",
   },
   {
     id: COMBAT_PHASE_ATTACK,
-    label: "Attack",
+    label: "攻击",
     icon: "A",
-    instruction: "Finish off remaining enemies",
+    instruction: "解决剩余敌人",
   },
 ];
 
@@ -315,7 +315,7 @@ export function PixiPhaseRail({
 
     // Button label
     const buttonLabel = new Text({
-      text: isLastPhase ? "End Combat" : "\u2192", // Right arrow
+      text: isLastPhase ? "结束战斗" : "\u2192", // Right arrow
       style: {
         fontFamily: "Arial, sans-serif",
         fontSize: isLastPhase ? sizes.finishFontSize : sizes.buttonFontSize,
@@ -419,7 +419,7 @@ export function PixiPhaseRail({
       warningContainer.addChild(warningBg);
 
       const warningText = new Text({
-        text: "Resolve damage",
+        text: "结算伤害",
         style: {
           fontFamily: "Arial, sans-serif",
           fontSize: 10,

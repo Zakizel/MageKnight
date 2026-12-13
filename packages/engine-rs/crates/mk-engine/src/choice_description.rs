@@ -264,6 +264,15 @@ pub fn describe_choice_option(
     state: &GameState,
     index: usize,
 ) -> Option<String> {
+    describe_choice_option_inner(active, player, state, index).map(zh_localize)
+}
+
+fn describe_choice_option_inner(
+    active: &ActivePending,
+    player: &PlayerState,
+    state: &GameState,
+    index: usize,
+) -> Option<String> {
     match active {
         ActivePending::Choice(choice) => {
             let effect = choice.options.get(index)?;
@@ -294,17 +303,17 @@ pub fn describe_choice_option(
             eligible_enemy_ids, ..
         } => eligible_enemy_ids
             .get(index)
-            .map(|id| format!("Target {}", enemy_name_from_instance(id, state))),
+            .map(|id| format!("目标 {}", enemy_name_from_instance(id, state))),
         ActivePending::DeepMineChoice { colors } => colors
             .get(index)
-            .map(|color| format!("{:?} crystal", color)),
+            .map(|color| format!("{:?} 水晶", color)),
         // All other pending kinds use different legal action types.
         _ => None,
     }
 }
 
-pub const TOME_OF_ALL_SPELLS_LABEL: &str = "Tome of All Spells";
-pub const CIRCLET_OF_PROFICIENCY_LABEL: &str = "Circlet of Proficiency";
+pub const TOME_OF_ALL_SPELLS_LABEL: &str = "万咒之典";
+pub const CIRCLET_OF_PROFICIENCY_LABEL: &str = "精通之冠";
 
 /// Heading appropriate for a client viewer: owner gets phase/mode detail while
 /// opponents get base titles for Tome and Circlet.
@@ -328,107 +337,118 @@ pub fn pending_label(active: &ActivePending) -> &'static str {
                 ChoiceResolution::DiscardThenContinue { .. }
                     | ChoiceResolution::MagicTalentDiscardSelect { .. }
             ) {
-                "Choose a card to discard"
+                "选择一张要弃的牌"
             } else {
-                "Choose an option"
+                "选择一个选项"
             }
         }
-        ActivePending::DiscardForBonus(_) => "Discard for bonus",
-        ActivePending::Decompose(_) => "Decompose a card",
-        ActivePending::MaximalEffect(_) => "Maximal effect choice",
+        ActivePending::DiscardForBonus(_) => "弃牌换取加成",
+        ActivePending::Decompose(_) => "分解一张牌",
+        ActivePending::MaximalEffect(_) => "极效选择",
         ActivePending::BookOfWisdom(bow) => match bow.phase {
             mk_types::pending::BookOfWisdomPhase::SelectCard => {
-                "Book of Wisdom: Choose a card to throw away"
+                "智慧之书：选择一张要弃的牌"
             }
             mk_types::pending::BookOfWisdomPhase::SelectFromOffer => match bow.mode {
-                mk_types::pending::EffectMode::Basic => "Book of Wisdom: Choose an Advanced Action",
-                mk_types::pending::EffectMode::Powered => "Book of Wisdom: Choose a Spell",
+                mk_types::pending::EffectMode::Basic => "智慧之书：选择一张进阶行动牌",
+                mk_types::pending::EffectMode::Powered => "智慧之书：选择一张法术牌",
             },
         },
         ActivePending::Training(t) => match t.phase {
             mk_types::pending::BookOfWisdomPhase::SelectCard => {
-                "Training: Choose a card to throw away"
+                "训练：选择一张要弃的牌"
             }
             mk_types::pending::BookOfWisdomPhase::SelectFromOffer => match t.mode {
                 mk_types::pending::EffectMode::Basic => {
-                    "Training: Choose an Advanced Action (to discard)"
+                    "训练：选择一张进阶行动牌（弃掉）"
                 }
                 mk_types::pending::EffectMode::Powered => {
-                    "Training: Choose an Advanced Action (to hand)"
+                    "训练：选择一张进阶行动牌（加入手牌）"
                 }
             },
         },
-        ActivePending::TacticDecision(_) => "Tactic decision",
-        ActivePending::LevelUpReward(_) => "Level-up reward",
-        ActivePending::DeepMineChoice { .. } => "Deep mine crystal",
-        ActivePending::GladeWoundChoice => "Glade wound location",
-        ActivePending::BannerProtectionChoice => "Banner of Protection",
-        ActivePending::SourceOpeningReroll { .. } => "Source opening reroll",
-        ActivePending::Meditation(_) => "Meditation",
-        ActivePending::PlunderDecision => "Plunder decision",
-        ActivePending::UnitMaintenance(_) => "Unit maintenance",
-        ActivePending::TerrainCostReduction(_) => "Terrain cost reduction",
+        ActivePending::TacticDecision(_) => "战术决策",
+        ActivePending::LevelUpReward(_) => "升级奖励",
+        ActivePending::DeepMineChoice { .. } => "深矿水晶",
+        ActivePending::GladeWoundChoice => "林地创伤位置",
+        ActivePending::BannerProtectionChoice => "防护战旗",
+        ActivePending::SourceOpeningReroll { .. } => "源流开启重掷",
+        ActivePending::Meditation(_) => "冥想",
+        ActivePending::PlunderDecision => "劫掠决策",
+        ActivePending::UnitMaintenance(_) => "单位维持",
+        ActivePending::TerrainCostReduction(_) => "地形消耗减免",
         ActivePending::CardEndTurnEffect(pending) => match pending.effect {
             mk_types::effect::CardEndTurnEffect::OfferDiscardReclaim { .. } => {
-                "Crystal joy reclaim"
+                "水晶之悦回收"
             }
             mk_types::effect::CardEndTurnEffect::OfferDeckPlacement { .. } => {
-                "Card end-turn effect"
+                "卡牌回合结束效果"
             }
         },
-        ActivePending::UnitAbilityChoice { .. } => "Unit ability choice",
+        ActivePending::UnitAbilityChoice { .. } => "单位能力选择",
         ActivePending::SubsetSelection(ss) => match &ss.kind {
-            mk_types::pending::SubsetSelectionKind::ManaSearch { .. } => "Select dice to reroll",
-            mk_types::pending::SubsetSelectionKind::AttackTargets { .. } => "Select attack targets",
+            mk_types::pending::SubsetSelectionKind::ManaSearch { .. } => "选择要重掷的骰子",
+            mk_types::pending::SubsetSelectionKind::AttackTargets { .. } => "选择攻击目标",
             mk_types::pending::SubsetSelectionKind::RestWoundDiscard { .. } => {
-                "Select wounds to discard"
+                "选择要弃的创伤牌"
             }
             mk_types::pending::SubsetSelectionKind::Rethink
-            | mk_types::pending::SubsetSelectionKind::MidnightMeditation => "Select cards",
+            | mk_types::pending::SubsetSelectionKind::MidnightMeditation => "选择卡牌",
         },
-        ActivePending::SelectCombatEnemy { .. } => "Select combat enemy",
+        ActivePending::SelectCombatEnemy { .. } => "选择战斗敌人",
         ActivePending::SiteRewardChoice { reward, .. } => match reward {
-            mk_types::pending::SiteReward::Spell { .. } => "Select a spell from the offer",
+            mk_types::pending::SiteReward::Spell { .. } => "从报价中选择一张法术牌",
             mk_types::pending::SiteReward::AdvancedAction { .. } => {
-                "Select an advanced action from the offer"
+                "从报价中选择一张进阶行动牌"
             }
-            mk_types::pending::SiteReward::Unit => "Select a unit reward",
+            mk_types::pending::SiteReward::Unit => "选择单位奖励",
             mk_types::pending::SiteReward::Artifact { .. }
             | mk_types::pending::SiteReward::CrystalRoll { .. }
             | mk_types::pending::SiteReward::Fame { .. }
             | mk_types::pending::SiteReward::Compound { .. }
-            | mk_types::pending::SiteReward::DungeonRoll => "Select reward",
+            | mk_types::pending::SiteReward::DungeonRoll => "选择奖励",
         },
         ActivePending::TomeOfAllSpells(tome) => match tome.phase {
             mk_types::pending::TomeOfAllSpellsPhase::SelectCard => {
-                "Tome of All Spells: Choose a card to discard"
+                "万咒之典：选择一张要弃的牌"
             }
             mk_types::pending::TomeOfAllSpellsPhase::SelectSpell => match tome.mode {
-                EffectMode::Basic => "Tome of All Spells: Choose a Spell (basic)",
-                EffectMode::Powered => "Tome of All Spells: Choose a Spell (powered)",
+                EffectMode::Basic => "万咒之典：选择一张法术牌（基础）",
+                EffectMode::Powered => "万咒之典：选择一张法术牌（充能）",
             },
         },
         ActivePending::CircletOfProficiency(circlet) => match circlet.mode {
-            EffectMode::Basic => "Circlet of Proficiency: Choose a skill to use",
-            EffectMode::Powered => "Circlet of Proficiency: Choose a skill to gain",
+            EffectMode::Basic => "精通之冠：选择一项技能使用",
+            EffectMode::Powered => "精通之冠：选择一项技能获得",
         },
-        ActivePending::ArtifactSelection(_) => "Select artifact to keep",
-        ActivePending::CrystalRollColorChoice { .. } => "Choose crystal color",
+        ActivePending::ArtifactSelection(_) => "选择要保留的神器",
+        ActivePending::CrystalRollColorChoice { .. } => "选择水晶颜色",
     }
 }
 
 fn pending_options(active: &ActivePending, player: &PlayerState, state: &GameState) -> Vec<String> {
+    pending_options_inner(active, player, state)
+        .into_iter()
+        .map(zh_localize)
+        .collect()
+}
+
+fn pending_options_inner(
+    active: &ActivePending,
+    player: &PlayerState,
+    state: &GameState,
+) -> Vec<String> {
     match active {
         ActivePending::Choice(choice) => (0..choice.options.len())
             .map(|index| {
                 describe_choice_option(active, player, state, index)
-                    .unwrap_or_else(|| format!("Choose option {}", index + 1))
+                    .unwrap_or_else(|| format!("选择选项 {}", index + 1))
             })
             .collect(),
         ActivePending::UnitAbilityChoice { options, .. } => (0..options.len())
             .map(|index| {
                 describe_choice_option(active, player, state, index)
-                    .unwrap_or_else(|| format!("Choose option {}", index + 1))
+                    .unwrap_or_else(|| format!("选择选项 {}", index + 1))
             })
             .collect(),
         ActivePending::SelectCombatEnemy {
@@ -436,13 +456,13 @@ fn pending_options(active: &ActivePending, player: &PlayerState, state: &GameSta
         } => (0..eligible_enemy_ids.len())
             .map(|index| {
                 describe_choice_option(active, player, state, index)
-                    .unwrap_or_else(|| format!("Choose option {}", index + 1))
+                    .unwrap_or_else(|| format!("选择选项 {}", index + 1))
             })
             .collect(),
         ActivePending::DeepMineChoice { colors } => (0..colors.len())
             .map(|index| {
                 describe_choice_option(active, player, state, index)
-                    .unwrap_or_else(|| format!("Choose option {}", index + 1))
+                    .unwrap_or_else(|| format!("选择选项 {}", index + 1))
             })
             .collect(),
         ActivePending::TacticDecision(mk_types::pending::PendingTacticDecision::SparingPower) => {
@@ -457,36 +477,32 @@ fn pending_options(active: &ActivePending, player: &PlayerState, state: &GameSta
             let wounds = player.wounds_received_this_turn;
             let total = wounds.hand + wounds.discard;
             vec![
-                format!(
-                    "Remove all {} wound{} (destroy Banner of Protection)",
-                    total,
-                    if total == 1 { "" } else { "s" }
-                ),
-                "Keep wounds (keep Banner of Protection)".to_string(),
+                format!("移除全部 {} 张创伤牌（摧毁防护战旗）", total),
+                "保留创伤牌（保留防护战旗）".to_string(),
             ]
         }
         ActivePending::Training(t) => match t.phase {
             mk_types::pending::BookOfWisdomPhase::SelectCard => player
                 .hand
                 .iter()
-                .map(|cid| format!("Throw away {}", card_display_name(cid)))
+                .map(|cid| format!("弃掉 {}", card_display_name(cid)))
                 .collect(),
             mk_types::pending::BookOfWisdomPhase::SelectFromOffer => t
                 .available_offer_cards
                 .iter()
-                .map(|cid| format!("Gain {}", card_display_name(cid)))
+                .map(|cid| format!("获得 {}", card_display_name(cid)))
                 .collect(),
         },
         ActivePending::BookOfWisdom(bow) => match bow.phase {
             mk_types::pending::BookOfWisdomPhase::SelectCard => player
                 .hand
                 .iter()
-                .map(|cid| format!("Throw away {}", card_display_name(cid)))
+                .map(|cid| format!("弃掉 {}", card_display_name(cid)))
                 .collect(),
             mk_types::pending::BookOfWisdomPhase::SelectFromOffer => bow
                 .available_offer_cards
                 .iter()
-                .map(|cid| format!("Gain {}", card_display_name(cid)))
+                .map(|cid| format!("获得 {}", card_display_name(cid)))
                 .collect(),
         },
         ActivePending::SubsetSelection(ss) => match &ss.kind {
@@ -501,12 +517,12 @@ fn pending_options(active: &ActivePending, player: &PlayerState, state: &GameSta
                         .get(die_idx)
                         .map(|die| {
                             if die.is_depleted {
-                                format!("{:?} die (depleted)", die.color)
+                                format!("{:?} 骰子（已耗尽）", die.color)
                             } else {
-                                format!("{:?} die", die.color)
+                                format!("{:?} 骰子", die.color)
                             }
                         })
-                        .unwrap_or_else(|| format!("Die {}", die_idx + 1))
+                        .unwrap_or_else(|| format!("骰子 {}", die_idx + 1))
                 })
                 .collect(),
             mk_types::pending::SubsetSelectionKind::Rethink
@@ -518,18 +534,18 @@ fn pending_options(active: &ActivePending, player: &PlayerState, state: &GameSta
             mk_types::pending::TomeOfAllSpellsPhase::SelectCard => player
                 .hand
                 .iter()
-                .map(|cid| format!("Discard {}", card_display_name(cid)))
+                .map(|cid| format!("弃掉 {}", card_display_name(cid)))
                 .collect(),
             mk_types::pending::TomeOfAllSpellsPhase::SelectSpell => tome
                 .available_spells
                 .iter()
-                .map(|cid| format!("Cast {}", card_display_name(cid)))
+                .map(|cid| format!("施放 {}", card_display_name(cid)))
                 .collect(),
         },
         ActivePending::CircletOfProficiency(circlet) => {
             let verb = match circlet.mode {
                 EffectMode::Basic => "Use",
-                EffectMode::Powered => "Gain",
+                EffectMode::Powered => "获得",
             };
             circlet
                 .available_skills
@@ -605,8 +621,8 @@ fn enemy_name_from_instance(instance_id: &str, state: &GameState) -> String {
 fn effect_summary(effect: &mk_types::effect::CardEffect) -> String {
     use mk_types::effect::CardEffect;
     match effect {
-        CardEffect::GainMove { amount } => format!("+{} Move", amount),
-        CardEffect::GainInfluence { amount } => format!("+{} Influence", amount),
+        CardEffect::GainMove { amount } => format!("+{} 移动", amount),
+        CardEffect::GainInfluence { amount } => format!("+{} 影响力", amount),
         CardEffect::GainAttack {
             amount,
             combat_type,
@@ -614,24 +630,24 @@ fn effect_summary(effect: &mk_types::effect::CardEffect) -> String {
         } => {
             let ct = match combat_type {
                 CombatType::Melee => "",
-                CombatType::Ranged => "Ranged ",
-                CombatType::Siege => "Siege ",
+                CombatType::Ranged => "远程",
+                CombatType::Siege => "攻城",
             };
-            format!("+{} {}Attack {:?}", amount, ct, element)
+            format!("+{} {}攻击 {:?}", amount, ct, element)
         }
-        CardEffect::GainBlock { amount, element } => format!("+{} Block {:?}", amount, element),
-        CardEffect::GainHealing { amount } => format!("+{} Heal", amount),
-        CardEffect::GainMana { color, amount } => format!("Gain {} {:?} mana", amount, color),
-        CardEffect::DrawCards { count } => format!("Draw {} cards", count),
-        CardEffect::GainFame { amount } => format!("Gain {} fame", amount),
-        CardEffect::ChangeReputation { amount } => format!("Rep {:+}", amount),
+        CardEffect::GainBlock { amount, element } => format!("+{} 格挡 {:?}", amount, element),
+        CardEffect::GainHealing { amount } => format!("+{} 治疗", amount),
+        CardEffect::GainMana { color, amount } => format!("获得 {} {:?} 法力", amount, color),
+        CardEffect::DrawCards { count } => format!("抽 {} 张牌", count),
+        CardEffect::GainFame { amount } => format!("获得 {} 声望", amount),
+        CardEffect::ChangeReputation { amount } => format!("声望 {:+}", amount),
         CardEffect::GainCrystal { color } => match color {
-            Some(c) => format!("Gain {:?} crystal", c),
-            None => "Gain crystal".into(),
+            Some(c) => format!("获得 {:?} 水晶", c),
+            None => "获得水晶".into(),
         },
-        CardEffect::TakeWound => "Take wound".into(),
-        CardEffect::ConvertManaToCrystal => "Crystallize".into(),
-        CardEffect::Noop => "Nothing".into(),
+        CardEffect::TakeWound => "承受创伤".into(),
+        CardEffect::ConvertManaToCrystal => "结晶".into(),
+        CardEffect::Noop => "无".into(),
         other => format!("{:?}", other),
     }
 }
@@ -639,59 +655,63 @@ fn effect_summary(effect: &mk_types::effect::CardEffect) -> String {
 fn altem_mana_cost(cost: mk_types::pending::AltemMagesManaScaling) -> &'static str {
     use mk_types::pending::AltemMagesManaScaling;
     match cost {
-        AltemMagesManaScaling::Free => "free",
-        AltemMagesManaScaling::Blue => "spend Blue mana",
-        AltemMagesManaScaling::Red => "spend Red mana",
-        AltemMagesManaScaling::Both => "spend Blue and Red mana",
+        AltemMagesManaScaling::Free => "免费",
+        AltemMagesManaScaling::Blue => "支付蓝色法力",
+        AltemMagesManaScaling::Red => "支付红色法力",
+        AltemMagesManaScaling::Both => "支付蓝色与红色法力",
     }
 }
 
 pub(crate) fn describe_unit_choice(option: &mk_types::pending::UnitAbilityChoiceOption) -> String {
+    zh_localize(describe_unit_choice_inner(option))
+}
+
+fn describe_unit_choice_inner(option: &mk_types::pending::UnitAbilityChoiceOption) -> String {
     use mk_types::pending::UnitAbilityChoiceOption;
     fn color(c: &BasicManaColor) -> &str {
         match c {
-            BasicManaColor::White => "White",
-            BasicManaColor::Blue => "Blue",
-            BasicManaColor::Red => "Red",
-            BasicManaColor::Green => "Green",
+            BasicManaColor::White => "白色",
+            BasicManaColor::Blue => "蓝色",
+            BasicManaColor::Red => "红色",
+            BasicManaColor::Green => "绿色",
         }
     }
     match option {
-        UnitAbilityChoiceOption::GainMove { value } => format!("Move {}", value),
-        UnitAbilityChoiceOption::GainInfluence { value } => format!("Influence {}", value),
+        UnitAbilityChoiceOption::GainMove { value } => format!("移动 {}", value),
+        UnitAbilityChoiceOption::GainInfluence { value } => format!("影响力 {}", value),
         UnitAbilityChoiceOption::GainAttack { value, element } => {
-            format!("Attack {} {}", value, element.label())
+            format!("攻击 {} {}", value, element.label())
         }
         UnitAbilityChoiceOption::GainBlock { value, element } => {
-            format!("Block {} {}", value, element.label())
+            format!("格挡 {} {}", value, element.label())
         }
-        UnitAbilityChoiceOption::GainManaToken { color: c } => format!("Gain {} Mana", color(c)),
+        UnitAbilityChoiceOption::GainManaToken { color: c } => format!("获得 {} 法力", color(c)),
         UnitAbilityChoiceOption::GainColdFireAttack { value, mana_cost } => {
             format!(
-                "ColdFire Attack {} ({})",
+                "冷火攻击 {}（{}）",
                 value,
                 altem_mana_cost(*mana_cost)
             )
         }
         UnitAbilityChoiceOption::GainColdFireBlock { value, mana_cost } => {
-            format!("ColdFire Block {} ({})", value, altem_mana_cost(*mana_cost))
+            format!("冷火格挡 {}（{}）", value, altem_mana_cost(*mana_cost))
         }
         UnitAbilityChoiceOption::TransformAttacksToColdFire => {
-            "Transform Attacks to ColdFire".into()
+            "将攻击转化为冷火".into()
         }
-        UnitAbilityChoiceOption::AddSiegeToAllAttacks => "Add Siege to All Attacks".into(),
+        UnitAbilityChoiceOption::AddSiegeToAllAttacks => "为所有攻击附加攻城".into(),
         UnitAbilityChoiceOption::ScoutPeekHex {
             coord, enemy_index, ..
         } => {
             format!(
-                "Scout enemy {} at ({}, {})",
+                "侦察敌人 {} 于 ({}, {})",
                 enemy_index + 1,
                 coord.q,
                 coord.r
             )
         }
         UnitAbilityChoiceOption::ScoutPeekPile { color, .. } => {
-            format!("Scout {:?} draw pile", color)
+            format!("侦察 {:?} 牌堆", color)
         }
     }
 }
@@ -1294,26 +1314,26 @@ pub(crate) fn describe_choice_resolution(
     let semantics =
         describe_choice_resolution_semantics(resolution, choice_index, state, player_idx)?;
     match semantics {
-        Sem::Done => Some("Done".to_string()),
-        Sem::Skip => Some("Skip".to_string()),
+        Sem::Done => Some("完成".to_string()),
+        Sem::Skip => Some("跳过".to_string()),
         Sem::UnitTarget { unit_id, action } => Some(match action {
-            ChoiceUnitAction::Ready => format!("Ready {}", unit_id),
-            ChoiceUnitAction::Heal => format!("Heal {}", unit_id),
+            ChoiceUnitAction::Ready => format!("重整 {}", unit_id),
+            ChoiceUnitAction::Heal => format!("治疗 {}", unit_id),
             ChoiceUnitAction::Select | ChoiceUnitAction::OfferSelect => {
-                format!("Select {}", unit_id)
+                format!("选择 {}", unit_id)
             }
             ChoiceUnitAction::ReadyWithBudget { remaining_levels } => {
-                format!("Ready {} (budget: {})", unit_id, remaining_levels)
+                format!("重整 {}（额度：{}）", unit_id, remaining_levels)
             }
         }),
         Sem::PeacefulMomentUnit { unit_id, is_heal } => Some(if is_heal {
             unit_id
-                .map(|id| format!("Heal {}", id))
-                .unwrap_or_else(|| "Heal unit".to_string())
+                .map(|id| format!("治疗 {}", id))
+                .unwrap_or_else(|| "治疗单位".to_string())
         } else {
-            "Refresh unit".to_string()
+            "重整单位".to_string()
         }),
-        Sem::PeacefulMomentHealWound => Some("Heal wound".to_string()),
+        Sem::PeacefulMomentHealWound => Some("治疗创伤".to_string()),
         Sem::EnemyTarget {
             instance_id,
             action,
@@ -1321,64 +1341,64 @@ pub(crate) fn describe_choice_resolution(
         } => {
             let name = enemy_name_from_instance(&instance_id, state);
             Some(match action {
-                ChoiceEnemyAction::Target => format!("Target {}", name),
-                ChoiceEnemyAction::Curse => format!("Curse {}", name),
-                ChoiceEnemyAction::Possess => format!("Possess {}", name),
+                ChoiceEnemyAction::Target => format!("目标 {}", name),
+                ChoiceEnemyAction::Curse => format!("诅咒 {}", name),
+                ChoiceEnemyAction::Possess => format!("附身 {}", name),
             })
         }
         Sem::CardTarget { card_id, kind } => match kind {
-            ChoiceCardTargetKind::Boost => Some(format!("Boost {}", card_id)),
+            ChoiceCardTargetKind::Boost => Some(format!("强化 {}", card_id)),
             ChoiceCardTargetKind::DiscardThenContinue => {
-                Some(format!("Discard {}", card_display_name(&card_id)))
+                Some(format!("弃掉 {}", card_display_name(&card_id)))
             }
-            ChoiceCardTargetKind::ShapeshiftTransform => Some(format!("Transform {}", card_id)),
-            ChoiceCardTargetKind::DiscardForCrystal => Some(format!("Discard {}", card_id)),
+            ChoiceCardTargetKind::ShapeshiftTransform => Some(format!("转化 {}", card_id)),
+            ChoiceCardTargetKind::DiscardForCrystal => Some(format!("弃掉 {}", card_id)),
             ChoiceCardTargetKind::InvocationDiscard {
                 is_wound,
                 mana_color,
             } => {
-                let action = if is_wound { "Throw away" } else { "Discard" };
-                Some(format!("{} {} for {:?} mana", action, card_id, mana_color))
+                let action = if is_wound { "弃掉" } else { "弃牌" };
+                Some(format!("{} {} 支付 {:?} 法力", action, card_id, mana_color))
             }
             ChoiceCardTargetKind::BloodBasicAa => mk_data::cards::get_card(card_id.as_str())
-                .map(|def| format!("Gain {}", def.name)),
+                .map(|def| format!("获得 {}", def.name)),
             ChoiceCardTargetKind::BloodPoweredAa => mk_data::cards::get_card(card_id.as_str())
-                .map(|def| format!("Use {}'s powered effect", def.name)),
+                .map(|def| format!("使用 {} 的充能效果", def.name)),
             ChoiceCardTargetKind::MagicTalentDiscard { .. } => {
-                Some(format!("Discard {}", card_display_name(&card_id)))
+                Some(format!("弃掉 {}", card_display_name(&card_id)))
             }
             ChoiceCardTargetKind::MagicTalentSpell { mode, .. } => Some(match mode {
-                EffectMode::Basic => format!("Cast {}", card_id),
-                EffectMode::Powered => format!("Cast {} (powered)", card_id),
+                EffectMode::Basic => format!("施放 {}", card_id),
+                EffectMode::Powered => format!("施放 {}（充能）", card_id),
             }),
             ChoiceCardTargetKind::MagicTalentGain { color } => {
-                Some(format!("Gain {} (spend {:?})", card_id, color))
+                Some(format!("获得 {}（支付 {:?}）", card_id, color))
             }
             ChoiceCardTargetKind::MysteriousBox { mode } => Some(match mode {
-                MysteriousBoxOptionMode::Basic => format!("Use {} (basic)", card_id),
-                MysteriousBoxOptionMode::Powered => format!("Use {} (powered)", card_id),
-                MysteriousBoxOptionMode::Skip => format!("Skip {}", card_id),
+                MysteriousBoxOptionMode::Basic => format!("使用 {}（基础）", card_id),
+                MysteriousBoxOptionMode::Powered => format!("使用 {}（充能）", card_id),
+                MysteriousBoxOptionMode::Skip => format!("跳过 {}", card_id),
             }),
         },
         Sem::ManaColorOption { color, kind } => Some(match kind {
-            ChoiceManaColorKind::GainCrystal => format!("Gain {:?} crystal", color),
-            ChoiceManaColorKind::SacrificeCrystals => format!("Sacrifice {:?} crystals", color),
+            ChoiceManaColorKind::GainCrystal => format!("获得 {:?} 水晶", color),
+            ChoiceManaColorKind::SacrificeCrystals => format!("献祭 {:?} 水晶", color),
             ChoiceManaColorKind::SpendBasicMana
-            | ChoiceManaColorKind::PureMagicConsume => format!("Spend {:?} mana", color),
+            | ChoiceManaColorKind::PureMagicConsume => format!("支付 {:?} 法力", color),
             ChoiceManaColorKind::BloodBasicMana(source) => format!(
-                "Spend {:?} {:?} for {:?} Advanced Action",
+                "支付 {:?} {:?} 以获得 {:?} 进阶行动牌",
                 source.color, source.source_type, color
             ),
             ChoiceManaColorKind::ManaStormDie(basic) => {
                 crate::effect_queue::describe_mana_storm_die(basic)
             }
-            ChoiceManaColorKind::ManaClaimDie => format!("Claim {:?} die", color),
-            ChoiceManaColorKind::ManaDrawDie => format!("Take {:?} die", color),
+            ChoiceManaColorKind::ManaClaimDie => format!("夺取 {:?} 骰子", color),
+            ChoiceManaColorKind::ManaDrawDie => format!("拿取 {:?} 骰子", color),
             ChoiceManaColorKind::ManaClaimMode { is_burst } => {
                 if is_burst {
-                    format!("Burst: gain 3 {:?} tokens", color)
+                    format!("爆发：获得 3 个 {:?} 标记", color)
                 } else {
-                    format!("Sustained: gain 1 {:?} token/turn", color)
+                    format!("持续：每回合获得 1 个 {:?} 标记", color)
                 }
             }
             ChoiceManaColorKind::SpellForgeCrystal(basic) => {
@@ -1389,7 +1409,7 @@ pub(crate) fn describe_choice_resolution(
                 element,
                 amount,
             } => format!(
-                "Spend {:?} mana → {} {:?} {:?} Attack",
+                "支付 {:?} 法力 → {} {:?} {:?} 攻击",
                 color, amount, combat_type, element
             ),
             ChoiceManaColorKind::SacrificePair {
@@ -1399,7 +1419,7 @@ pub(crate) fn describe_choice_resolution(
                 amount_per_pair,
                 pair_count,
             } => format!(
-                "Sacrifice {} {:?}+{:?} pair(s) → {} {:?} {:?} Attack",
+                "献祭 {} 对 {:?}+{:?} → {} {:?} {:?} 攻击",
                 pair_count,
                 color,
                 color_b,
@@ -1408,45 +1428,45 @@ pub(crate) fn describe_choice_resolution(
                 element
             ),
             ChoiceManaColorKind::RegenerateSource(src) => match src {
-                RegenerateManaSource::Token(c) => format!("Spend {:?} token", c),
-                RegenerateManaSource::Crystal(c) => format!("Spend {:?} crystal", c),
-                RegenerateManaSource::SourceDie(c) => format!("Take {:?} die", c),
+                RegenerateManaSource::Token(c) => format!("支付 {:?} 标记", c),
+                RegenerateManaSource::Crystal(c) => format!("支付 {:?} 水晶", c),
+                RegenerateManaSource::SourceDie(c) => format!("拿取 {:?} 骰子", c),
             },
             ChoiceManaColorKind::ManaSourcePayment(payment) => payment.describe(),
             ChoiceManaColorKind::Polarization {
                 source_type,
                 target_color,
             } => format!("{:?} {:?} → {:?}", source_type, color, target_color),
-            ChoiceManaColorKind::PayBlueForLake => "Pay Blue mana for lake movement".to_string(),
-            ChoiceManaColorKind::RerollSourceDie => format!("Reroll {:?} die", color),
+            ChoiceManaColorKind::PayBlueForLake => "支付蓝色法力以进行湖面移动".to_string(),
+            ChoiceManaColorKind::RerollSourceDie => format!("重掷 {:?} 骰子", color),
         }),
         Sem::RitualOfPainDiscard { wound_count } => Some(if wound_count == 0 {
-            "Skip".to_string()
+            "跳过".to_string()
         } else {
-            format!("Discard {} wound(s)", wound_count)
+            format!("弃 {} 张创伤牌", wound_count)
         }),
         Sem::BloodPoweredWoundDestination { to_discard } => Some(if to_discard {
-            "Wound to discard".to_string()
+            "创伤牌置入弃牌堆".to_string()
         } else {
-            "Wound to hand".to_string()
+            "创伤牌加入手牌".to_string()
         }),
         Sem::CurseMode { reduce_attack } => Some(if reduce_attack {
-            format!("Attack -{}", mk_data::skills::CURSE_ATTACK_REDUCTION)
+            format!("攻击 -{}", mk_data::skills::CURSE_ATTACK_REDUCTION)
         } else {
-            format!("Armor -{}", mk_data::skills::CURSE_ARMOR_REDUCTION)
+            format!("护甲 -{}", mk_data::skills::CURSE_ARMOR_REDUCTION)
         }),
         Sem::CurseAttackIndex { attack_index, .. } => {
-            Some(format!("Target attack {}", attack_index + 1))
+            Some(format!("目标攻击 {}", attack_index + 1))
         }
-        Sem::PuppetMasterToken { name, .. } => Some(format!("Use {} token", name)),
+        Sem::PuppetMasterToken { name, .. } => Some(format!("使用 {} 标记", name)),
         Sem::PuppetMasterUseMode {
             is_attack,
             value,
             element,
         } => Some(if is_attack {
-            format!("{} {:?} Attack", value, element)
+            format!("{} {:?} 攻击", value, element)
         } else {
-            format!("{} {:?} Block", value, element)
+            format!("{} {:?} 格挡", value, element)
         }),
         Sem::ShapeshiftType { target, amount, .. } => Some(format!("{} {:?}", amount, target)),
         Sem::KnowYourPrey(opt) => Some(opt.to_string()),
@@ -1456,4 +1476,28 @@ pub(crate) fn describe_choice_resolution(
         } => crate::effect_queue::describe_call_to_arms_ability(&unit_id, ability_index),
         Sem::EffectDriven => None,
     }
+}
+
+/// Map Debug-formatted enum tokens (colors, elements, combat types) to Chinese
+/// in player-facing labels. Longer tokens first so substrings do not shadow.
+pub(crate) fn zh_localize(text: String) -> String {
+    let mut out = text;
+    for (en, zh) in [
+        ("ColdFire", "冷火"),
+        ("Physical", "物理"),
+        ("Ranged", "远程"),
+        ("Siege", "攻城"),
+        ("Melee", "近战"),
+        ("White", "白色"),
+        ("Green", "绿色"),
+        ("Black", "黑色"),
+        ("Gold", "金色"),
+        ("Blue", "蓝色"),
+        ("Fire", "火焰"),
+        ("Ice", "冰霜"),
+        ("Red", "红色"),
+    ] {
+        out = out.replace(en, zh);
+    }
+    out
 }

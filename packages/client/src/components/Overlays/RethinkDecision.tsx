@@ -56,7 +56,7 @@ export function RethinkDecision() {
   return (
     <div className="overlay">
       <div className="overlay__content choice-selection">
-        <h2 className="choice-selection__title">Rethink</h2>
+        <h2 className="choice-selection__title">重新思考</h2>
         <p
           style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}
         >
@@ -147,8 +147,8 @@ export function RethinkDecision() {
               }}
             >
               {selected.size === 0
-                ? "Skip (Discard Nothing)"
-                : `Confirm ${selected.size} Card${selected.size > 1 ? "s" : ""}`}
+                ? "跳过（不弃牌）"
+                : `确认${selected.size} Card${selected.size > 1 ? "s" : ""}`}
             </button>
           </div>
         )}

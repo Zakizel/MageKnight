@@ -44,7 +44,7 @@ interface SeatListProps {
 
 export function SeatList({ seats, onPointAway, onBlur }: SeatListProps) {
   return (
-    <ul className="setup-party__seats" aria-label="Players" onMouseLeave={onPointAway}>
+    <ul className="setup-party__seats" aria-label="玩家" onMouseLeave={onPointAway}>
       {seats.map(({ name, note, isActive, onSelect, onPointAt, onFocus, onClear }) => {
         const className = `setup-choice ${isActive ? "is-selected" : ""}`;
         const current = isActive ? "true" : undefined;
@@ -79,14 +79,14 @@ export function SeatList({ seats, onPointAway, onBlur }: SeatListProps) {
               <button
                 type="button"
                 className="setup-button setup-button--ghost setup-party__clear"
-                aria-label={`Clear ${name}'s hero`}
+                aria-label={`清除${name}的英雄`}
                 onClick={(event) => {
                   // This button goes away with the hero, so hand its focus to the seat.
                   event.currentTarget.parentElement?.querySelector("button")?.focus();
                   onClear();
                 }}
               >
-                Clear
+                清除
               </button>
             )}
           </li>
@@ -128,7 +128,7 @@ export function HeroChoices({
   return (
     <HeroTile
       heroes={heroes}
-      label="Heroes"
+      label="英雄"
       renderHero={(heroId, _index, style) => {
         const seat = seats.indexOf(heroId);
         const isSeated = seat >= 0;

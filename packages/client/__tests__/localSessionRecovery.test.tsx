@@ -269,7 +269,7 @@ describe("Issue #1243: solo & hotseat disconnect preservation and explicit recov
       harness.sockets[0]!.closeFromServer();
       expect(harness.dom.query('[data-testid="session-reconnecting-overlay"]')).not.toBeNull();
 
-      // Clicking "Reveal turn" while disconnected must NOT reveal player_1
+      // Clicking "亮出回合" while disconnected must NOT reveal player_1
       harness.dom.clickSelector(".hotseat-pass__button");
       expect(harness.getCtx()?.myPlayerId).toBe("player_0");
       expect(harness.dom.query(".hotseat-pass")).not.toBeNull();
@@ -578,7 +578,7 @@ describe("Issue #1243: solo & hotseat disconnect preservation and explicit recov
 
       const overlay = harness.dom.query('[data-testid="session-lost-overlay"]');
       expect(overlay).not.toBeNull();
-      expect(overlay?.textContent).toContain("Connection Lost");
+      expect(overlay?.textContent).toContain("连接已断开");
       expect(harness.dom.queryButton("retry-local-reconnect-button")).not.toBeNull();
       expect(harness.dom.queryButton("restart-local-game-button")).not.toBeNull();
       expect(harness.dom.queryButton("end-turn-btn")?.disabled).toBe(true);
@@ -751,7 +751,7 @@ describe("Issue #1243: solo & hotseat disconnect preservation and explicit recov
 
       const lostOverlay = harness.dom.query('[data-testid="session-lost-overlay"]');
       expect(lostOverlay).not.toBeNull();
-      expect(harness.dom.container.textContent).not.toContain("Initializing game...");
+      expect(harness.dom.container.textContent).not.toContain("正在初始化游戏……");
       expect(harness.dom.queryButton("retry-local-reconnect-button")).toBeNull();
       expect(harness.dom.queryButton("restart-local-game-button")).not.toBeNull();
 

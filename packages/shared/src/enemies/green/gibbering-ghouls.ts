@@ -6,7 +6,7 @@ export const ENEMY_GIBBERING_GHOULS = "gibbering_ghouls" as const;
 
 export const GIBBERING_GHOULS: EnemyDefinition = {
   id: ENEMY_GIBBERING_GHOULS,
-  name: "Gibbering Ghouls",
+  name: "呓语食尸鬼",
   color: ENEMY_COLOR_GREEN,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

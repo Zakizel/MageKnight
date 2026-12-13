@@ -22,7 +22,7 @@ export const SHOCKTROOPS_TAUNT = "shocktroops_taunt" as const;
 
 export const SHOCKTROOPS: UnitDefinition = {
   id: UNIT_SHOCKTROOPS,
-  name: "Shocktroops",
+  name: "突击兵团",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 6,
@@ -33,17 +33,17 @@ export const SHOCKTROOPS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: SHOCKTROOPS_COORDINATED_FIRE,
-      displayName: "Ranged Attack 1 + Buff Units",
+      displayName: "远程攻击 1 + 强化单位",
     },
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: SHOCKTROOPS_WEAKEN_ENEMY,
-      displayName: "Weaken Enemy",
+      displayName: "削弱敌人",
     },
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: SHOCKTROOPS_TAUNT,
-      displayName: "Taunt + Reduce Attack",
+      displayName: "嘲讽 + 降低攻击",
     },
   ],
   copies: 2,

@@ -7,7 +7,7 @@ export const ENEMY_ALTEM_MAGES = "altem_mages" as const;
 
 export const ALTEM_MAGES: EnemyDefinition = {
   id: ENEMY_ALTEM_MAGES,
-  name: "Altem Mages",
+  name: "阿尔忒姆法师",
   color: ENEMY_COLOR_WHITE,
   attack: 4,
   attackElement: ELEMENT_COLD_FIRE,

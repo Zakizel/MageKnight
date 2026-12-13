@@ -460,9 +460,9 @@ describe("PixiCardSelectionOverlay ref and filter updates", () => {
         );
       expect(cardContainers).toHaveLength(2);
       const [card0, card1] = cardContainers;
-      const undoBtn = findButtonByLabel("Cancel");
+      const undoBtn = findButtonByLabel("取消");
       const skipBtn = findButtonByLabel("Skip");
-      const confirmBtn = findButtonByLabel("Confirm");
+      const confirmBtn = findButtonByLabel("确认");
       expect(undoBtn).toBeDefined();
       expect(skipBtn).toBeDefined();
       expect(confirmBtn).toBeDefined();
@@ -838,8 +838,8 @@ describe("PlayerHand unit click with updated playerUnits", () => {
       });
 
       // UnitAbilityMenu should render for Utem Swordsmen (the updated unit), not Peasants.
-      expect(harness.host.textContent).toContain("Utem Swordsmen");
-      expect(harness.host.textContent).not.toContain("Peasants");
+      expect(harness.host.textContent).toContain("乌泰姆剑士");
+      expect(harness.host.textContent).not.toContain("农民");
     } finally {
       disposeAllTextures();
       assetsSpy.mockRestore();

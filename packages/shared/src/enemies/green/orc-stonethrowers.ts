@@ -7,7 +7,7 @@ export const ENEMY_ORC_STONETHROWERS = "orc_stonethrowers" as const;
 
 export const ORC_STONETHROWERS: EnemyDefinition = {
   id: ENEMY_ORC_STONETHROWERS,
-  name: "Orc Stonethrowers",
+  name: "兽人投石手",
   color: ENEMY_COLOR_GREEN,
   attack: 7,
   attackElement: ELEMENT_PHYSICAL,

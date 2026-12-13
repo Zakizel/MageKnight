@@ -7,7 +7,7 @@ export const ENEMY_SAVAGE_DRAGON = "savage_dragon" as const;
 
 export const SAVAGE_DRAGON: EnemyDefinition = {
   id: ENEMY_SAVAGE_DRAGON,
-  name: "Savage Dragon",
+  name: "野蛮巨龙",
   color: ENEMY_COLOR_RED,
   attack: 5,
   attackElement: ELEMENT_PHYSICAL,

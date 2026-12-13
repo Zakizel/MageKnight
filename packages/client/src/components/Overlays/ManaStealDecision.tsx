@@ -31,9 +31,9 @@ function getManaLabel(color: ManaColor): string {
     case MANA_BLUE:
       return "Blue";
     case MANA_GREEN:
-      return "Green";
+      return "绿色";
     case MANA_WHITE:
-      return "White";
+      return "白色";
     default:
       return String(color);
   }
@@ -59,7 +59,7 @@ export function ManaStealDecision() {
   return (
     <div className="overlay">
       <div className="overlay__content choice-selection">
-        <h2 className="choice-selection__title">Mana Steal</h2>
+        <h2 className="choice-selection__title">法力窃取</h2>
         <p style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}>
           Choose a die from the Source to steal for this round
         </p>

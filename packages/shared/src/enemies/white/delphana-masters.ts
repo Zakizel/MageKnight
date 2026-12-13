@@ -7,7 +7,7 @@ export const ENEMY_DELPHANA_MASTERS = "delphana_masters" as const;
 
 export const DELPHANA_MASTERS: EnemyDefinition = {
   id: ENEMY_DELPHANA_MASTERS,
-  name: "Delphana Masters",
+  name: "德尔法纳大师",
   color: ENEMY_COLOR_WHITE,
   attack: 5,
   attackElement: ELEMENT_COLD_FIRE,

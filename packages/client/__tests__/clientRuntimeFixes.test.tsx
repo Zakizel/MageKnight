@@ -57,11 +57,11 @@ describe("issue #1212 client runtime bug fixes", () => {
       { abilityIndex: 2, action: activateAction },
     ]);
     expect(items).toHaveLength(3);
-    expect(items[0]?.name).toBe("Attack");
+    expect(items[0]?.name).toBe("攻击");
     expect(items[0]?.canActivate).toBe(false);
-    expect(items[1]?.name).toBe("Block");
+    expect(items[1]?.name).toBe("格挡");
     expect(items[1]?.canActivate).toBe(false);
-    expect(items[2]?.name).toBe("Ranged Attack");
+    expect(items[2]?.name).toBe("远程攻击");
     expect(items[2]?.value).toBe(2);
     expect(items[2]?.canActivate).toBe(true);
     expect(items[2]?.action).toEqual(activateAction);
@@ -75,7 +75,7 @@ describe("issue #1212 client runtime bug fixes", () => {
     ]);
     expect(fallbackItems.at(-1)).toEqual({
       index: 5,
-      name: "Ability 6",
+      name: "能力6",
       canActivate: true,
       action: extraAction,
     });
@@ -95,16 +95,16 @@ describe("issue #1212 client runtime bug fixes", () => {
       </GameContext.Provider>
     );
 
-    expect(html).toContain("Utem Crossbowmen");
+    expect(html).toContain("乌泰姆弩手");
     const abilityButtons = html.match(/<button class="unit-ability-menu__ability[\s\S]*?<\/button>/g) ?? [];
     expect(abilityButtons).toHaveLength(3);
     expect(abilityButtons[0]).toContain("unit-ability-menu__ability--disabled");
-    expect(abilityButtons[0]).toContain("Attack 3");
+    expect(abilityButtons[0]).toContain("攻击 3");
     expect(abilityButtons[1]).toContain("unit-ability-menu__ability--disabled");
-    expect(abilityButtons[1]).toContain("Block 3");
+    expect(abilityButtons[1]).toContain("格挡 3");
     expect(abilityButtons[2]).toContain("unit-ability-menu__ability--activatable");
     expect(abilityButtons[2]).not.toContain("disabled");
-    expect(abilityButtons[2]).toContain("Ranged Attack 2");
+    expect(abilityButtons[2]).toContain("远程攻击 2");
   });
 
   it("derives PixiOfferView eligibility from legalActions and dispatches Rust LegalActions", () => {
@@ -183,7 +183,7 @@ describe("issue #1212 client runtime bug fixes", () => {
     const unitCards = buildOfferPaneCards("units", state, [unitRewardAction], sendAction);
     expect(unitCards).toHaveLength(1);
     expect(unitCards[0]?.canAcquire).toBe(true);
-    expect(unitCards[0]?.acquireLabel).toBe("Select");
+    expect(unitCards[0]?.acquireLabel).toBe("选择");
     unitCards[0]?.onAcquire?.();
 
     const aaCards = buildOfferPaneCards(
@@ -214,7 +214,7 @@ describe("issue #1212 client runtime bug fixes", () => {
         "player_0"
       )
     ).toEqual({
-      message: "Arythea's turn",
+      message: "艾丽丝娅的回合",
       type: NOTIFICATION_TURN_CHANGE,
     });
 
@@ -226,7 +226,7 @@ describe("issue #1212 client runtime bug fixes", () => {
         "player_0"
       )
     ).toEqual({
-      message: "Your turn",
+      message: "你的回合",
       type: NOTIFICATION_TURN_CHANGE,
     });
 
@@ -273,7 +273,7 @@ describe("issue #1212 client runtime bug fixes", () => {
         "player_0"
       )
     ).toEqual({
-      message: "Round 2 ended",
+      message: "轮次2 结束",
       type: NOTIFICATION_ROUND_END,
     });
   });
@@ -362,9 +362,9 @@ describe("issue #1212 client runtime bug fixes", () => {
       expect(htmlUnfortified).not.toContain("\\u2192");
       expect(htmlUnfortified).not.toContain("\\u26A0");
       expect(htmlUnfortified).toContain("→1");
-      expect(htmlUnfortified).toContain("⚠️ Some enemies resist elemental attacks");
-      expect(htmlUnfortified).toContain("Convert 2 Move → Ranged");
-      expect(htmlUnfortified).toContain("Convert 2 influence → block");
+      expect(htmlUnfortified).toContain("⚠️ 部分敌人免疫元素攻击");
+      expect(htmlUnfortified).toContain("将 2 点移动转化为 Ranged");
+      expect(htmlUnfortified).toContain("将 2 点影响力转化为格挡");
 
       // Also verify the split Ranged/Siege accumulator branch when fortified
       const combatFortified: ClientCombatState = {

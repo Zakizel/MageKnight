@@ -10,7 +10,7 @@ export const ENEMY_VAMPIRE_DRAGON = "vampire_dragon" as const;
 
 export const VAMPIRE_DRAGON: EnemyDefinition = {
   id: ENEMY_VAMPIRE_DRAGON,
-  name: "Vampire Dragon",
+  name: "吸血龙",
   color: ENEMY_COLOR_RED,
   attack: 8,
   attackElement: ELEMENT_PHYSICAL,

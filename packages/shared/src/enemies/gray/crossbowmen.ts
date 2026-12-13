@@ -6,7 +6,7 @@ export const ENEMY_CROSSBOWMEN = "crossbowmen" as const;
 
 export const CROSSBOWMEN: EnemyDefinition = {
   id: ENEMY_CROSSBOWMEN,
-  name: "Crossbowmen",
+  name: "弩手",
   color: ENEMY_COLOR_GRAY,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

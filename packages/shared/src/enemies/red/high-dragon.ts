@@ -7,7 +7,7 @@ export const ENEMY_HIGH_DRAGON = "high_dragon" as const;
 
 export const HIGH_DRAGON: EnemyDefinition = {
   id: ENEMY_HIGH_DRAGON,
-  name: "High Dragon",
+  name: "高阶巨龙",
   color: ENEMY_COLOR_RED,
   attack: 6,
   attackElement: ELEMENT_COLD_FIRE,

@@ -374,7 +374,7 @@ export function PixiUnitCarousel({
         if (isWounded || !isReady) {
           const badgeText = isWounded
             ? unit.woundCount >= 2
-              ? "Poisoned (2)"
+              ? "中毒（2）"
               : "Wounded"
             : "Exhausted";
           const badgeBg = new Graphics();
@@ -460,7 +460,7 @@ export function PixiUnitCarousel({
         if (ghostType === "open-slot") {
           if (hasNoUnits) {
             const hint1 = new Text({
-              text: "Recruit at",
+              text: "招募于",
               style: {
                 fontSize: Math.round(unitHeight * 0.06),
                 fill: 0xffffff,
@@ -474,7 +474,7 @@ export function PixiUnitCarousel({
             ghostContainer.addChild(hint1);
 
             const hint2 = new Text({
-              text: "Village or Monastery",
+              text: "村庄或修道院",
               style: {
                 fontSize: Math.round(unitHeight * 0.06),
                 fill: 0xffffff,
@@ -488,7 +488,7 @@ export function PixiUnitCarousel({
             ghostContainer.addChild(hint2);
           } else {
             const hint = new Text({
-              text: "Open Slot",
+              text: "空位",
               style: {
                 fontSize: Math.round(unitHeight * 0.07),
                 fill: 0xffffff,
@@ -503,7 +503,7 @@ export function PixiUnitCarousel({
           }
         } else if (ghostType === "level-up") {
           const levelText = new Text({
-            text: `Level ${nextLevel}`,
+            text: `等级${nextLevel}`,
             style: {
               fontSize: Math.round(unitHeight * 0.07),
               fontWeight: "700",
@@ -532,7 +532,7 @@ export function PixiUnitCarousel({
       capacityContainer.addChild(capacityBg);
 
       const capacityLabel = new Text({
-        text: "Units",
+        text: "单位",
         style: {
           fontSize: 10,
           fill: 0x888888,

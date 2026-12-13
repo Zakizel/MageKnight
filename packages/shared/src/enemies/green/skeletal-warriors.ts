@@ -6,7 +6,7 @@ export const ENEMY_SKELETAL_WARRIORS = "skeletal_warriors" as const;
 
 export const SKELETAL_WARRIORS: EnemyDefinition = {
   id: ENEMY_SKELETAL_WARRIORS,
-  name: "Skeletal Warriors",
+  name: "骷髅战士",
   color: ENEMY_COLOR_GREEN,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

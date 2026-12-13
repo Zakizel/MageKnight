@@ -81,7 +81,7 @@ export function RestCompletionOverlay() {
     return (
       <div className="overlay">
         <div className="overlay__content choice-selection">
-          <h2 className="choice-selection__title">Complete Rest</h2>
+          <h2 className="choice-selection__title">完成休整</h2>
           <p style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}>
             Your hand is empty (all wounds healed during rest).
           </p>
@@ -102,7 +102,7 @@ export function RestCompletionOverlay() {
                 fontSize: "1rem",
               }}
             >
-              Cancel
+              取消
             </button>
             <button
               type="button"
@@ -118,7 +118,7 @@ export function RestCompletionOverlay() {
                 fontWeight: 600,
               }}
             >
-              Complete Rest
+              完成休整
             </button>
           </div>
         </div>
@@ -152,7 +152,7 @@ export function RestCompletionOverlay() {
       maxSelect={1}
       onSelect={handleSelect}
       onUndo={canUndo ? handleUndo : undefined}
-      filterMessage="Your hand contains only wounds - select one to discard"
+      filterMessage = "你的手牌只有创伤——选择一张弃掉"
     />
   );
 }

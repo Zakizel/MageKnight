@@ -36,19 +36,19 @@ export type ScenarioId =
 
 /** Human-readable scenario titles for UI copy */
 export const SCENARIO_DISPLAY_NAMES: Record<ScenarioId, string> = {
-  [SCENARIO_FIRST_RECONNAISSANCE]: "First Reconnaissance",
-  [SCENARIO_FIRST_RECONNAISSANCE_2P]: "First Reconnaissance",
-  [SCENARIO_FIRST_RECONNAISSANCE_3P]: "First Reconnaissance",
-  [SCENARIO_FIRST_RECONNAISSANCE_4P]: "First Reconnaissance",
-  [SCENARIO_SOLO_CONQUEST]: "Solo Conquest",
-  [SCENARIO_FULL_CONQUEST]: "Full Conquest",
-  [SCENARIO_FULL_CONQUEST_2P]: "Full Conquest",
-  [SCENARIO_FULL_CONQUEST_3P]: "Full Conquest",
-  [SCENARIO_FULL_CONQUEST_4P]: "Full Conquest",
-  [SCENARIO_BLITZ_CONQUEST]: "Blitz Conquest",
-  [SCENARIO_BLITZ_CONQUEST_2P]: "Blitz Conquest",
-  [SCENARIO_BLITZ_CONQUEST_3P]: "Blitz Conquest",
-  [SCENARIO_BLITZ_CONQUEST_4P]: "Blitz Conquest",
+  [SCENARIO_FIRST_RECONNAISSANCE]: "初次侦察",
+  [SCENARIO_FIRST_RECONNAISSANCE_2P]: "初次侦察",
+  [SCENARIO_FIRST_RECONNAISSANCE_3P]: "初次侦察",
+  [SCENARIO_FIRST_RECONNAISSANCE_4P]: "初次侦察",
+  [SCENARIO_SOLO_CONQUEST]: "独自征服",
+  [SCENARIO_FULL_CONQUEST]: "完全征服",
+  [SCENARIO_FULL_CONQUEST_2P]: "完全征服",
+  [SCENARIO_FULL_CONQUEST_3P]: "完全征服",
+  [SCENARIO_FULL_CONQUEST_4P]: "完全征服",
+  [SCENARIO_BLITZ_CONQUEST]: "闪电征服",
+  [SCENARIO_BLITZ_CONQUEST_2P]: "闪电征服",
+  [SCENARIO_BLITZ_CONQUEST_3P]: "闪电征服",
+  [SCENARIO_BLITZ_CONQUEST_4P]: "闪电征服",
 };
 
 // === Expansion IDs ===
@@ -68,7 +68,7 @@ export const ALL_EXPANSIONS: readonly ExpansionId[] = [
 ] as const;
 
 export const EXPANSION_DISPLAY_NAMES: Record<ExpansionId, string> = {
-  [EXPANSION_LOST_LEGION]: "The Lost Legion",
-  [EXPANSION_KRANG]: "Krang",
-  [EXPANSION_SHADES_OF_TEZLA]: "Shades of Tezla",
+  [EXPANSION_LOST_LEGION]: "失落军团",
+  [EXPANSION_KRANG]: "克兰",
+  [EXPANSION_SHADES_OF_TEZLA]: "特兹拉的阴影",
 };

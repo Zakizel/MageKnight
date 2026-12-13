@@ -7,7 +7,7 @@ export const ENEMY_ORC_WAR_BEASTS = "orc_war_beasts" as const;
 
 export const ORC_WAR_BEASTS: EnemyDefinition = {
   id: ENEMY_ORC_WAR_BEASTS,
-  name: "Orc War Beasts",
+  name: "兽人战争巨兽",
   color: ENEMY_COLOR_GREEN,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

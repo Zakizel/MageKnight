@@ -63,7 +63,7 @@ export function AudioTab() {
     <>
       {/* Sound Effects Section */}
       <section className="debug-panel__section">
-        <h4>Sound Effects</h4>
+        <h4>音效</h4>
 
         {/* Master controls */}
         <div className="debug-panel__row debug-panel__sound-master">
@@ -72,7 +72,7 @@ export function AudioTab() {
             onClick={() => { toggleMute(); forceUpdate(); }}
             className={getIsMuted() ? "debug-panel__mute-btn--muted" : ""}
           >
-            {getIsMuted() ? "Unmute" : "Mute"}
+            {getIsMuted() ? "取消静音" : "静音"}
           </button>
           <label className="debug-panel__volume-label">
             Vol:
@@ -90,7 +90,7 @@ export function AudioTab() {
 
         {/* Available sounds preview */}
         <div className="debug-panel__subsection">
-          <h5>Preview Sounds</h5>
+          <h5>试听音效</h5>
           <div className="debug-panel__sound-grid">
             {AVAILABLE_SOUNDS.map((sound) => (
               <button
@@ -108,7 +108,7 @@ export function AudioTab() {
 
         {/* Event assignments */}
         <div className="debug-panel__subsection">
-          <h5>Event Assignments</h5>
+          <h5>事件分配</h5>
           {getSoundEvents().map((event) => {
             const assignment = getSoundAssignment(event);
             return (
@@ -121,7 +121,7 @@ export function AudioTab() {
                     type="button"
                     onClick={() => playSound(event)}
                     className="debug-panel__sound-test-btn"
-                    title="Test this event"
+                    title="测试此事件"
                   >
                     Test
                   </button>
@@ -167,7 +167,7 @@ export function AudioTab() {
 
       {/* Ambient Music Section */}
       <section className="debug-panel__section">
-        <h4>Ambient Music</h4>
+        <h4>环境音乐</h4>
 
         {/* Master controls */}
         <div className="debug-panel__row debug-panel__ambient-controls">
@@ -182,14 +182,14 @@ export function AudioTab() {
             }}
             className={isAmbientPlaying() ? "debug-panel__playing" : ""}
           >
-            {isAmbientPlaying() ? "Stop All" : "Play All"}
+            {isAmbientPlaying() ? "全部停止" : "全部打出"}
           </button>
           <button
             type="button"
             onClick={toggleAmbientMute}
             className={isAmbientMuted() ? "debug-panel__mute-btn--muted" : ""}
           >
-            {isAmbientMuted() ? "Unmute" : "Mute"}
+            {isAmbientMuted() ? "取消静音" : "静音"}
           </button>
         </div>
 
@@ -213,7 +213,7 @@ export function AudioTab() {
                     type="button"
                     onClick={() => skipLayerTrack(layerType)}
                     disabled={!isLayerPlaying(layerType)}
-                    title="Skip to next track"
+                    title="跳至下一轨"
                   >
                     Skip
                   </button>
@@ -267,9 +267,9 @@ export function AudioTab() {
               type="button"
               onClick={clearAllRatings}
               className="debug-panel__clear-ratings-btn"
-              title="Clear all ratings"
+              title="清除所有评分"
             >
-              Clear
+              清除
             </button>
           </h5>
           <div className="debug-panel__ambient-list">
@@ -298,7 +298,7 @@ export function AudioTab() {
                           type="button"
                           onClick={() => setTrackRating(track.id, rating === "up" ? null : "up")}
                           className={`debug-panel__rating-btn ${rating === "up" ? "debug-panel__rating-btn--active-up" : ""}`}
-                          title="Thumbs up"
+                          title="赞"
                         >
                           +
                         </button>
@@ -306,7 +306,7 @@ export function AudioTab() {
                           type="button"
                           onClick={() => setTrackRating(track.id, rating === "down" ? null : "down")}
                           className={`debug-panel__rating-btn ${rating === "down" ? "debug-panel__rating-btn--active-down" : ""}`}
-                          title="Thumbs down"
+                          title="踩"
                         >
                           -
                         </button>

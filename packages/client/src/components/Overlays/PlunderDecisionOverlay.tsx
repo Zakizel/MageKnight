@@ -25,7 +25,7 @@ export function PlunderDecisionOverlay() {
   return (
     <div className="overlay">
       <div className="overlay__content choice-selection">
-        <h2 className="choice-selection__title">Plunder Site</h2>
+        <h2 className="choice-selection__title">劫掠地点</h2>
         <p style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}>
           Plundering draws two cards and costs 1 reputation. The village remains
           usable for recruiting and healing.

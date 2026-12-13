@@ -29,7 +29,7 @@ const HERO_WHITE_RANGED_ATTACK = "hero_white_ranged_attack";
 
 export const HERO_WHITE: UnitDefinition = {
   id: UNIT_HERO_WHITE,
-  name: "Hero (White)",
+  name: "英雄（白）",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,
@@ -43,14 +43,14 @@ export const HERO_WHITE: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_WHITE_INFLUENCE_REP,
-      displayName: "Influence 5 (+1 Reputation)",
+      displayName: "影响力 5（+1 声望）",
       requiresCombat: false,
     },
     // (White Mana) Ranged Attack 7
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_WHITE_RANGED_ATTACK,
-      displayName: "Ranged Attack 7",
+      displayName: "远程攻击 7",
       manaCost: MANA_WHITE,
     },
   ],

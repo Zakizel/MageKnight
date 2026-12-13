@@ -7,7 +7,7 @@ export const ENEMY_ILLUSIONISTS = "illusionists" as const;
 
 export const ILLUSIONISTS: EnemyDefinition = {
   id: ENEMY_ILLUSIONISTS,
-  name: "Illusionists",
+  name: "幻术师",
   color: ENEMY_COLOR_VIOLET,
   attack: 0, // Summoners don't attack directly
   attackElement: ELEMENT_PHYSICAL,

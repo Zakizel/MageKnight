@@ -59,7 +59,7 @@ export function ReplayControls() {
   useEffect(() => {
     if (artifactName) {
       document.title = `Replay: ${artifactName}`;
-      return () => { document.title = "Mage Knight"; };
+      return () => { document.title = "魔法骑士"; };
     }
   }, [artifactName]);
 
@@ -105,14 +105,14 @@ export function ReplayControls() {
             className="replay-controls__btn"
             onClick={stepBack}
             disabled={frameIndex === 0}
-            title="Step back (Left arrow)"
+            title="后退一步（左方向键）"
           >
             &#9664;&#9664;
           </button>
           <button
             className="replay-controls__btn replay-controls__btn--play"
             onClick={togglePlay}
-            title="Play/Pause (Space)"
+            title="播放/暂停（空格）"
           >
             {isPlaying ? "\u275A\u275A" : "\u25B6"}
           </button>
@@ -120,7 +120,7 @@ export function ReplayControls() {
             className="replay-controls__btn"
             onClick={stepForward}
             disabled={frameIndex === totalFrames - 1}
-            title="Step forward (Right arrow)"
+            title="前进一步（右方向键）"
           >
             &#9654;&#9654;
           </button>
@@ -133,7 +133,7 @@ export function ReplayControls() {
             className="replay-controls__speed-select"
             value={speed}
             onChange={handleSpeedChange}
-            title="Playback speed (Up/Down arrows)"
+            title="回放速度（上/下方向键）"
           >
             {SPEED_OPTIONS.map((s) => (
               <option key={s} value={s}>
@@ -141,7 +141,7 @@ export function ReplayControls() {
               </option>
             ))}
           </select>
-          <span className="replay-controls__seed" title="Seed">
+          <span className="replay-controls__seed" title="种子">
             seed: {runMetadata.seed}
           </span>
           {artifactName && (

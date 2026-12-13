@@ -6,7 +6,7 @@ export const ENEMY_SWAMP_DRAGON = "swamp_dragon" as const;
 
 export const SWAMP_DRAGON: EnemyDefinition = {
   id: ENEMY_SWAMP_DRAGON,
-  name: "Swamp Dragon",
+  name: "沼泽巨龙",
   color: ENEMY_COLOR_RED,
   attack: 5,
   attackElement: ELEMENT_PHYSICAL,

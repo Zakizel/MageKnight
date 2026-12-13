@@ -33,13 +33,13 @@ export type ManaAffinity =
  * (HERO_LORE.title is a full display line, e.g. "Arythea, the Blood Cultist").
  */
 export const HERO_SHORT_TITLE: Record<HeroId, string> = {
-  [HERO_ARYTHEA]: "the Blood Cultist",
-  [HERO_TOVAK]: "Head of the Ninth Circle",
-  [HERO_GOLDYX]: "Mightiest of the Draconum",
-  [HERO_NOROWAS]: "Greatest of the Elf-Lords",
-  [HERO_WOLFHAWK]: "the Silent Blade",
-  [HERO_KRANG]: "the Reforged Shaman",
-  [HERO_BRAEVALAR]: "the Storm Druid",
+  [HERO_ARYTHEA]: "血腥教信徒",
+  [HERO_TOVAK]: "第九环首领",
+  [HERO_GOLDYX]: "龙裔之最",
+  [HERO_NOROWAS]: "精灵领主之最",
+  [HERO_WOLFHAWK]: "沉默之刃",
+  [HERO_KRANG]: "重铸萨满",
+  [HERO_BRAEVALAR]: "风暴德鲁伊",
 };
 
 export const HERO_MANA: Record<HeroId, ManaAffinity> = {
@@ -53,10 +53,10 @@ export const HERO_MANA: Record<HeroId, ManaAffinity> = {
 };
 
 export const MANA_LABEL: Record<ManaAffinity, string> = {
-  [MANA_RED]: "Red affinity",
-  [MANA_BLUE]: "Blue affinity",
-  [MANA_GREEN]: "Green affinity",
-  [MANA_WHITE]: "White affinity",
+  [MANA_RED]: "红色亲和",
+  [MANA_BLUE]: "蓝色亲和",
+  [MANA_GREEN]: "绿色亲和",
+  [MANA_WHITE]: "白色亲和",
 };
 
 export interface HeroPortalColors {
@@ -167,11 +167,21 @@ export function metaFor(heroId: HeroId): HeroMeta {
 
 /** The start of a longer text, cut only where a sentence ends. */
 export function openingSentences(text: string, maxLength: number): string {
-  const sentences = text.split(/(?<=[.?!])\s+/);
+  // Split on sentence enders; Chinese lore uses full-width marks instead of ASCII periods.
+  const sentences = text.split(/(?<=[.?!。！？])\s*/).filter((x) => x.length > 0);
+  if (sentences.length === 0) return "";
+
+  // Rebuild by slicing the original text so the result stays an exact prefix
+  // (Chinese sentences are not space-separated, so joining with a space breaks it).
   let opening = sentences[0] ?? "";
+  let consumed = opening.length;
   for (const sentence of sentences.slice(1)) {
-    if (opening.length + 1 + sentence.length > maxLength) break;
-    opening += ` ${sentence}`;
+    const at = text.indexOf(sentence, consumed);
+    if (at < 0) break;
+    const next = text.slice(consumed, at + sentence.length);
+    if (opening.length + next.length > maxLength) break;
+    opening += next;
+    consumed = at + sentence.length;
   }
   return opening;
 }

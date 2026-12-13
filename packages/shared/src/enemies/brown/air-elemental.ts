@@ -7,7 +7,7 @@ export const ENEMY_AIR_ELEMENTAL = "air_elemental" as const;
 
 export const AIR_ELEMENTAL: EnemyDefinition = {
   id: ENEMY_AIR_ELEMENTAL,
-  name: "Air Elemental",
+  name: "空气元素",
   color: ENEMY_COLOR_BROWN,
   attack: 3,
   attackElement: ELEMENT_COLD_FIRE,

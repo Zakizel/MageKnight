@@ -130,7 +130,7 @@ function animateEnemyDrop(
  * @param playIntro - Whether to play intro animation
  * @param initialDelayMs - Delay before starting animations (for sequencing after tiles)
  * @param onIntroComplete - Callback when intro animation finishes
- * @param onlyAnimateHexKeys - If provided, only animate enemies on these hexes (others render static)
+ * @param onlyAnimateHexKeys - If provided, only animate enemy on these hexes (others render static)
  * @param pendingFlipTokenIds - Token IDs that should render as unrevealed (back) even if state says revealed
  * @param isCancelled - Optional cancellation predicate checked after each async texture load
  */
@@ -223,7 +223,7 @@ export async function renderEnemies(
 
   if (isCancelled?.()) return;
 
-  // Play intro animations only for enemies that should be animated
+  // Play intro animations only for enemy that should be animated
   if (playIntro && animManager && particleManager && enemyData.length > 0) {
     enemyData.forEach(({ container, position }, index) => {
       const isLast = index === enemyData.length - 1;
@@ -257,7 +257,7 @@ export interface EnemyFlipTarget {
   color: string;
   /** Index of the enemy within the hex (for positioning) */
   indexInHex: number;
-  /** Total enemies in the hex (for positioning) */
+  /** Total enemy in the hex (for positioning) */
   totalInHex: number;
 }
 

@@ -26,10 +26,10 @@ const PENDING_KIND_CRYSTAL_ROLL_COLOR = "crystal_roll_color";
 const PENDING_KIND_SITE_REWARD_CHOICE = "site_reward_choice";
 
 const CRYSTAL_COLOR_LABELS: Record<string, string> = {
-  red: "Red Crystal",
-  blue: "Blue Crystal",
-  green: "Green Crystal",
-  white: "White Crystal",
+  red: "红色水晶",
+  blue: "蓝色水晶",
+  green: "绿色水晶",
+  white: "白色水晶",
 };
 
 function formatCardName(cardId: string): string {
@@ -49,7 +49,7 @@ export function RewardSelection() {
   const [selectedDisbandUnitId, setSelectedDisbandUnitId] = useState<string | null>(null);
 
   const pendingKind = player?.pending?.kind ?? null;
-  const pendingLabel = player?.pending?.label ?? "Select Your Reward";
+  const pendingLabel = player?.pending?.label ?? "选择你的奖励";
 
   const artifactOptions = useMemo(
     () => (pendingKind === PENDING_KIND_ARTIFACT_SELECTION ? extractArtifactSelectionOptions(legalActions) : []),
@@ -225,7 +225,7 @@ export function RewardSelection() {
     return (
       <div className="overlay">
         <div className="overlay__content reward-selection">
-          <h2 className="reward-selection__title">Select Unit Reward</h2>
+          <h2 className="reward-selection__title">选择单位奖励</h2>
           <p className="reward-selection__description">
             Recruit 1 unit from the offer for free
           </p>
@@ -258,7 +258,7 @@ export function RewardSelection() {
 
           {rewardUnitIds.length > 0 && (
             <div className="reward-selection__disband">
-              <p className="reward-selection__disband-title">Select a unit to recruit</p>
+              <p className="reward-selection__disband-title">选择要招募的单位</p>
               <div className="reward-selection__cards">
                 {rewardUnitIds.map((unitId) => (
                   <button

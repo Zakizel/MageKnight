@@ -18,14 +18,14 @@ const TERRAIN_COLORS: Record<string, { fill: number; hover: number }> = {
 };
 
 const TERRAIN_LABELS: Record<string, string> = {
-  plains: "Plains",
-  hills: "Hills",
-  forest: "Forest",
-  wasteland: "Wasteland",
-  desert: "Desert",
-  swamp: "Swamp",
+  plains: "平原",
+  hills: "丘陵",
+  forest: "森林",
+  wasteland: "荒原",
+  desert: "沙漠",
+  swamp: "沼泽",
   lake: "Lake",
-  mountain: "Mountain",
+  mountain: "山脉",
 };
 
 export function TerrainCostReductionOverlay() {
@@ -70,7 +70,7 @@ export function TerrainCostReductionOverlay() {
       return {
         id: terrain,
         label: TERRAIN_LABELS[terrain] ?? terrain,
-        sublabel: "Cost reduction",
+        sublabel: "费用减免",
         color: colors.fill,
         hoverColor: colors.hover,
       };

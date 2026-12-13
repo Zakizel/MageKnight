@@ -62,7 +62,7 @@ export function buildManaSelectConfig(
 
   return {
     wedges,
-    centerLabel: isBlackStep ? "Black Mana" : "Back",
+    centerLabel: isBlackStep ? "黑色法力" : "Back",
   };
 }
 
@@ -74,12 +74,12 @@ function getManaSourceLabel(source: ManaSourceInfo): { label: string; sublabel: 
 
   switch (source.type) {
     case MANA_SOURCE_CRYSTAL:
-      return { label: colorLabel, sublabel: "Crystal" };
+      return { label: colorLabel, sublabel: "水晶" };
     case MANA_SOURCE_TOKEN:
-      return { label: colorLabel, sublabel: "Token" };
+      return { label: colorLabel, sublabel: "标记" };
     case MANA_SOURCE_DIE:
       if (source.color === MANA_GOLD) {
-        return { label: "Gold", sublabel: "Wild Die" };
+        return { label: "金色", sublabel: "狂骰" };
       }
       return { label: colorLabel, sublabel: "Die" };
     default:

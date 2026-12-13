@@ -92,7 +92,7 @@ export function TopBar() {
           <span className="top-bar__hero-name">{player.hero}</span>
         </div>
 
-        <div className="top-bar__stat" title="Level">
+        <div className="top-bar__stat" title="等级">
           <span className="top-bar__icon top-bar__icon--level">⬡</span>
           <span className="top-bar__value">{player.level}</span>
         </div>
@@ -102,24 +102,24 @@ export function TopBar() {
           <span className="top-bar__value">{player.fame}/{nextLevelFame}</span>
         </div>
 
-        <div className="top-bar__stat" title="Armor">
+        <div className="top-bar__stat" title="护甲">
           <span className="top-bar__icon top-bar__icon--armor">🛡</span>
           <span className="top-bar__value">{player.armor}</span>
         </div>
 
-        <div className="top-bar__stat" title="Reputation">
+        <div className="top-bar__stat" title="声誉">
           <span className="top-bar__icon top-bar__icon--reputation">⚖</span>
           <span className="top-bar__value">{player.reputation}</span>
         </div>
 
         <div className="top-bar__divider" />
 
-        <div className="top-bar__stat top-bar__stat--move" title="Move Points">
+        <div className="top-bar__stat top-bar__stat--move" title="移动点">
           <span className="top-bar__icon top-bar__icon--move">→</span>
           <span className="top-bar__value">{player.movePoints}</span>
         </div>
 
-        <div className="top-bar__stat top-bar__stat--influence" title="Influence Points">
+        <div className="top-bar__stat top-bar__stat--influence" title="影响力">
           <span className="top-bar__icon top-bar__icon--influence">♦</span>
           <span className="top-bar__value">{player.influencePoints}</span>
         </div>
@@ -127,7 +127,7 @@ export function TopBar() {
         {player.healingPoints > 0 && (
           <div
             className="top-bar__stat top-bar__stat--healing"
-            title="Healing Points (usable outside combat; cleared on combat or end of turn)"
+            title = "治疗点（战斗外可用；战斗开始或回合结束时清空）"
           >
             <span className="top-bar__icon top-bar__icon--healing">♥</span>
             <span className="top-bar__value">{player.healingPoints}</span>
@@ -137,7 +137,7 @@ export function TopBar() {
 
       {/* Center section: Mana */}
       <div className="top-bar__section top-bar__section--center">
-        <div className="top-bar__mana-group" title="Mana Crystals">
+        <div className="top-bar__mana-group" title="法力水晶">
           {CRYSTAL_COLORS.map((color) => {
             const count = player.crystals[color];
             if (count <= 0) return null;
@@ -160,7 +160,7 @@ export function TopBar() {
         </div>
 
         {player.manaTokens.length > 0 && (
-          <div className="top-bar__mana-group top-bar__mana-group--tokens" title="Mana Tokens">
+          <div className="top-bar__mana-group top-bar__mana-group--tokens" title="法力标记">
             {player.manaTokens.map((token, i) => (
               <span
                 key={i}
@@ -179,7 +179,7 @@ export function TopBar() {
         )}
 
         {player.stolenManaDie && (
-          <div className="top-bar__mana-group top-bar__mana-group--stolen" title="Stolen Mana (Mana Steal Tactic)">
+          <div className="top-bar__mana-group top-bar__mana-group--stolen" title="窃取法力（法力窃取战术）">
             <span
               className={`top-bar__token top-bar__token--${player.stolenManaDie.color} top-bar__token--stolen`}
               title={`${player.stolenManaDie.color} mana (stolen via Mana Steal tactic - use anytime this turn)`}
@@ -197,8 +197,8 @@ export function TopBar() {
 
       {/* Right section: Round/Players/Time/Help */}
       <div className="top-bar__section top-bar__section--right">
-        <div className="top-bar__round" title="Current Round">
-          <span className="top-bar__round-label">Round</span>
+        <div className="top-bar__round" title="当前轮次">
+          <span className="top-bar__round-label">轮次</span>
           <span className="top-bar__round-value">{state.round}</span>
         </div>
 
@@ -206,7 +206,7 @@ export function TopBar() {
 
         <div
           className={`top-bar__time ${isNight ? "top-bar__time--night" : "top-bar__time--day"}`}
-          title={state.timeOfDay === TIME_OF_DAY_DAY ? "Daytime" : "Nighttime"}
+          title={state.timeOfDay === TIME_OF_DAY_DAY ? "白天" : "夜晚"}
         >
           {state.timeOfDay === TIME_OF_DAY_DAY ? "☀" : "☾"}
         </div>
@@ -214,7 +214,7 @@ export function TopBar() {
         <button
           className="top-bar__help-btn"
           onClick={() => setIsHelpOpen(true)}
-          title="Keyboard shortcuts"
+          title="键盘快捷键"
         >
           ?
         </button>

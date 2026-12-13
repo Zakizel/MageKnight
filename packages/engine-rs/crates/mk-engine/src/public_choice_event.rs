@@ -143,8 +143,8 @@ pub(crate) fn public_effect_description(effect: &CardEffect) -> Option<String> {
         },
         CardEffect::DiscardCost { then_effect, .. } => {
             Some(match public_effect_description(then_effect) {
-                Some(description) => format!("Discard card → {description}"),
-                None => "Discard card".to_string(),
+                Some(description) => format!("弃牌 → {description}"),
+                None => "弃牌".to_string(),
             })
         }
         CardEffect::Compound { effects } | CardEffect::Choice { options: effects } => {
@@ -189,42 +189,42 @@ pub(crate) fn public_choice_description(
                 ChoiceResolution::MysteriousBoxUse { .. } => Some(match index {
                     0 | 1 => {
                         let mode = if index == 0 { "basic" } else { "powered" };
-                        let label = format!("Use artifact ({mode})");
+                        let label = format!("使用神器（{mode}）");
                         match safe_effect() {
                             Some(effect) => format!("{label} → {effect}"),
                             None => label,
                         }
                     }
-                    _ => "Skip revealed artifact".to_string(),
+                    _ => "跳过已揭示的神器".to_string(),
                 }),
                 ChoiceResolution::DiscardThenContinue { .. } => {
-                    Some(safe_effect().unwrap_or_else(|| "Discard a card".to_string()))
+                    Some(safe_effect().unwrap_or_else(|| "弃一张牌".to_string()))
                 }
                 ChoiceResolution::MagicTalentDiscardSelect { .. } => {
-                    Some("Discard a card".to_string())
+                    Some("弃一张牌".to_string())
                 }
                 ChoiceResolution::InvocationDiscard { options } => {
                     options.get(index).map(|option| {
                         let action = if option.is_wound {
-                            "Throw away"
+                            "弃掉"
                         } else {
-                            "Discard"
+                            "弃牌"
                         };
-                        format!("{} a card for {:?} mana", action, option.mana_color)
+                        format!("{} 一张牌支付 {:?} 法力", action, option.mana_color)
                     })
                 }
                 ChoiceResolution::DiscardForCrystalSelect { optional, .. } => Some(
                     if *optional && index == 0 {
-                        "Skip"
+                        "跳过"
                     } else {
-                        "Discard a card for a crystal"
+                        "弃一张牌换取水晶"
                     }
                     .to_string(),
                 ),
                 ChoiceResolution::ShapeshiftCardSelect { .. } => {
-                    Some("Select a card to transform".to_string())
+                    Some("选择一张要转化的牌".to_string())
                 }
-                ChoiceResolution::BoostTarget { .. } => Some("Boost a card".to_string()),
+                ChoiceResolution::BoostTarget { .. } => Some("强化一张牌".to_string()),
                 // The borrowed unit sits face up in the Unit Offer, so its ability is public.
                 ChoiceResolution::CallToArmsAbilitySelect {
                     unit_id,
@@ -235,14 +235,14 @@ pub(crate) fn public_choice_description(
                         .and_then(|&ability_index| {
                             crate::effect_queue::describe_call_to_arms_ability(unit_id, ability_index)
                         })
-                        .unwrap_or_else(|| "Choose an ability".to_string()),
+                        .unwrap_or_else(|| "选择一项能力".to_string()),
                 ),
                 ChoiceResolution::Standard
                 | ChoiceResolution::CrystallizeConsume
                 | ChoiceResolution::ManaDrawTakeDie { .. }
                 | ChoiceResolution::ManaOverloadColorSelect
                 | ChoiceResolution::MasterOfChaosGoldChoice => {
-                    Some(safe_effect().unwrap_or_else(|| "Choose an option".to_string()))
+                    Some(safe_effect().unwrap_or_else(|| "选择一个选项".to_string()))
                 }
                 ChoiceResolution::PureMagicConsume { .. } => {
                     let payment = crate::choice_description::describe_choice_resolution(
@@ -311,7 +311,7 @@ pub(crate) fn public_choice_description(
                         player_idx,
                     )
                     .or_else(safe_effect)
-                    .or_else(|| Some("Choose an option".to_string()))
+                    .or_else(|| Some("选择一个选项".to_string()))
                 }
             }
         }
@@ -319,9 +319,9 @@ pub(crate) fn public_choice_description(
             let option = options.get(index)?;
             // Explicitly classify each unit option before publishing its label.
             match option {
-                UnitAbilityChoiceOption::ScoutPeekHex { .. } => Some("Scout an enemy".to_string()),
+                UnitAbilityChoiceOption::ScoutPeekHex { .. } => Some("侦察一个敌人".to_string()),
                 UnitAbilityChoiceOption::ScoutPeekPile { .. } => {
-                    Some("Scout a draw pile".to_string())
+                    Some("侦察一个牌堆".to_string())
                 }
                 UnitAbilityChoiceOption::GainMove { .. }
                 | UnitAbilityChoiceOption::GainInfluence { .. }
@@ -398,7 +398,7 @@ mod tests {
         );
         assert_eq!(
             public_choice_description(&pending, &state.players[0], &state, 0, 0).as_deref(),
-            Some("Scout a draw pile")
+            Some("侦察一个牌堆")
         );
     }
 
@@ -427,7 +427,7 @@ mod tests {
         );
         assert_eq!(
             public_choice_description(&pending, &state.players[0], &state, 0, 0).as_deref(),
-            Some("Scout an enemy")
+            Some("侦察一个敌人")
         );
     }
 }

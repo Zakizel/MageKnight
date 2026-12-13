@@ -471,7 +471,7 @@ describe("boardRenderState", () => {
     expect(shouldRenderShieldLayer(keyAfterRender, keyAfterHeroChange, false)).toBe(true);
   });
 
-  it("supports replay backward scrubbing for removed tiles and unrevealed enemies", () => {
+  it("supports replay backward scrubbing for removed tiles and unrevealed enemy", () => {
     const mapAfterExplore: ClientMapState = {
       ...createBaseMap(),
       tiles: [
@@ -545,12 +545,12 @@ describe("boardRenderState", () => {
     const nextSig = computeMapRenderSignatures(revealedMap);
     const plan = planBoardLayerUpdates(prevSig, nextSig);
 
-    // Normal reveal (wasFlipInProgress=false) commits the newly rendered enemies signature
+    // Normal reveal (wasFlipInProgress=false) commits the newly rendered enemy signature
     expect(resolvePostRenderMapSignatures(prevSig, nextSig, plan, false)).toEqual(
       nextSig
     );
 
-    // Update arriving while flip was already in flight (wasFlipInProgress=true) preserves old enemies
+    // Update arriving while flip was already in flight (wasFlipInProgress=true) preserves old enemy
     const deferredSig = resolvePostRenderMapSignatures(
       prevSig,
       nextSig,

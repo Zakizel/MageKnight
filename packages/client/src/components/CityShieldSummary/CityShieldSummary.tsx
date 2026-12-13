@@ -11,13 +11,13 @@ import {
 import { GameIcon } from "../Icons";
 import "./CityShieldSummary.css";
 
-const CITY_SHIELDS_TITLE = "City Shields";
-const PARTIAL_ASSAULT_SHIELDS_TITLE = "Partial Assault Shields";
+const CITY_SHIELDS_TITLE = "城市护盾";
+const PARTIAL_ASSAULT_SHIELDS_TITLE = "部分攻城护盾";
 
 const CONQUERED_BENEFIT_NOTE =
-  "Leader: +2 hand limit • Participant: +1 hand limit • +1 Influence per own shield";
+  "领袖：+2 手牌上限 • 参与者：+1 手牌上限 • 每面己方盾牌 +1 影响力";
 const UNCONQUERED_PERSISTENCE_NOTE =
-  "City unconquered — shields persist across assault waves";
+  "城市未被征服——盾牌在多波次攻城中持续保留";
 
 const ROLE_LEADER = "leader";
 const ROLE_PARTICIPANT = "participant";
@@ -66,11 +66,11 @@ export function CityShieldSummary({
                   className={`city-shield-summary__role city-shield-summary__role--${role}`}
                   data-role={role}
                 >
-                  {entry.isLeader ? "Leader" : "Participant"}
+                  {entry.isLeader ? "领袖" : "参与者"}
                 </span>
               )}
               <span className="city-shield-summary__count">
-                {entry.count} {entry.count === 1 ? "shield" : "shields"}
+                {entry.count} 面盾
               </span>
             </li>
           );

@@ -19,7 +19,7 @@ import { UNIT_NORTHERN_MONKS } from "../ids.js";
 
 export const NORTHERN_MONKS: UnitDefinition = {
   id: UNIT_NORTHERN_MONKS,
-  name: "Northern Monks",
+  name: "北方僧侣",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 7,

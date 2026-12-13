@@ -6,7 +6,7 @@ export const ENEMY_CRYPT_WORM = "crypt_worm" as const;
 
 export const CRYPT_WORM: EnemyDefinition = {
   id: ENEMY_CRYPT_WORM,
-  name: "Crypt Worm",
+  name: "墓穴蠕虫",
   color: ENEMY_COLOR_BROWN,
   attack: 6,
   attackElement: ELEMENT_PHYSICAL,

@@ -6,7 +6,7 @@ export const ENEMY_ORC_TRACKER = "orc_tracker" as const;
 
 export const ORC_TRACKER: EnemyDefinition = {
   id: ENEMY_ORC_TRACKER,
-  name: "Orc Tracker",
+  name: "兽人猎手",
   color: ENEMY_COLOR_GREEN,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

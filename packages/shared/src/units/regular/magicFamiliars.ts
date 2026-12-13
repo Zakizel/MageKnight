@@ -32,7 +32,7 @@ const MAGIC_FAMILIARS_MOVE_OR_INFLUENCE = "magic_familiars_move_or_influence";
 
 export const MAGIC_FAMILIARS: UnitDefinition = {
   id: UNIT_MAGIC_FAMILIARS,
-  name: "Magic Familiars",
+  name: "魔法使魔",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 6,
@@ -58,7 +58,7 @@ export const MAGIC_FAMILIARS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: MAGIC_FAMILIARS_MOVE_OR_INFLUENCE,
-      displayName: "Move OR Influence 3",
+      displayName: "移动或影响力 3",
       requiresCombat: false,
       bonusValue: 5,
       bonusManaColor: MANA_WHITE,

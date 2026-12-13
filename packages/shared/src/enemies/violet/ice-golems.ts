@@ -7,7 +7,7 @@ export const ENEMY_ICE_GOLEMS = "ice_golems" as const;
 
 export const ICE_GOLEMS: EnemyDefinition = {
   id: ENEMY_ICE_GOLEMS,
-  name: "Ice Golems",
+  name: "冰霜石魔",
   color: ENEMY_COLOR_VIOLET,
   attack: 2,
   attackElement: ELEMENT_ICE,

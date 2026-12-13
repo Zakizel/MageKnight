@@ -130,11 +130,11 @@ export interface ActionDispatchDecision {
 function formatLocalSessionError(errorCode: string | undefined, fallbackMessage?: string): string {
   switch (errorCode) {
     case ERR_SESSION_SUPERSEDED:
-      return "This local game session was resumed in another tab or window.";
+      return "此本地对局已在另一个标签页或窗口中恢复。";
     case ERR_LOCAL_SESSION_NOT_FOUND:
-      return "Your previous local game session expired or is no longer available on the server.";
+      return "你之前的本地对局已过期，或服务器上已不可用。";
     case ERR_SERVER_AT_CAPACITY:
-      return "The game server is currently at local session capacity. Please try again in a moment.";
+      return "游戏服务器本地会话容量已满，请稍后再试。";
     default:
       return fallbackMessage?.trim() || "The connection to your local game was lost.";
   }
@@ -659,7 +659,7 @@ export function GameProvider(props: GameProviderProps) {
   if (isOnline && terminalError) {
     return (
       <div className="loading-screen error">
-        <p>Session Unavailable</p>
+        <p>会话不可用</p>
         <p className="error-message">{terminalError}</p>
         {onExitOnline && (
           <button
@@ -678,7 +678,7 @@ export function GameProvider(props: GameProviderProps) {
   if (!state && !isOnline && localSessionLostMessage) {
     return (
       <div className="loading-screen error" data-testid="session-lost-overlay">
-        <p>Session Lost</p>
+        <p>会话丢失</p>
         <p className="error-message">{localSessionLostMessage}</p>
         <div className="online-reconnect-overlay__actions">
           {canRetryLocalReconnect && (
@@ -743,7 +743,7 @@ export function GameProvider(props: GameProviderProps) {
   if (!state && (rustConnectionStatus === "connecting" || rustConnectionStatus === null)) {
     return (
       <div className="loading-screen">
-        <p>{isOnline ? "Joining game room..." : "Connecting to Rust server..."}</p>
+        <p>{isOnline ? "正在加入游戏房间……" : "正在连接 Rust 服务器……"}</p>
       </div>
     );
   }
@@ -751,7 +751,7 @@ export function GameProvider(props: GameProviderProps) {
   if (!state && rustConnectionStatus === "reconnecting") {
     return (
       <div className="loading-screen">
-        <p>Reconnecting to Rust server...</p>
+        <p>正在重新连接 Rust 服务器……</p>
       </div>
     );
   }
@@ -759,9 +759,9 @@ export function GameProvider(props: GameProviderProps) {
   if (!state && rustConnectionStatus === "error") {
     return (
       <div className="loading-screen error">
-        <p>Connection Error</p>
+        <p>连接错误</p>
         <p className="error-message">
-          {onlineError ?? "Failed to connect to Rust server"}
+          {onlineError ?? "无法连接 Rust 服务器"}
         </p>
         <p className="error-hint">
           Make sure mk-server is running: <code>cargo run --release -p mk-server</code>
@@ -819,7 +819,7 @@ export function GameProvider(props: GameProviderProps) {
   if (!state) {
     return (
       <div className="loading-screen">
-        <p>{isOnline ? "Starting game..." : "Initializing game..."}</p>
+        <p>{isOnline ? "正在开始游戏……" : "正在初始化游戏……"}</p>
       </div>
     );
   }
@@ -855,7 +855,7 @@ export function GameProvider(props: GameProviderProps) {
             <p>
               {rustConnectionStatus === "connected"
                 ? isOnline
-                  ? "Syncing game state..."
+                  ? "正在同步游戏状态……"
                   : "Restoring game session..."
                 : "Reconnecting to game server..."}
             </p>
@@ -869,7 +869,7 @@ export function GameProvider(props: GameProviderProps) {
           role="alert"
         >
           <div className="online-reconnect-overlay__card">
-            <p>{canRetryLocalReconnect ? "Could Not Start New Game" : "Session Lost"}</p>
+            <p>{canRetryLocalReconnect ? "无法开始新游戏" : "会话丢失"}</p>
             <p className="error-message">{localSessionLostMessage}</p>
             <div className="online-reconnect-overlay__actions">
               {canRetryLocalReconnect && (
@@ -917,8 +917,8 @@ export function GameProvider(props: GameProviderProps) {
           role="alert"
         >
           <div className="online-reconnect-overlay__card">
-            <p>Connection Lost</p>
-            <p className="error-message">Unable to reconnect to the game server.</p>
+            <p>连接已断开</p>
+            <p className="error-message">无法重新连接游戏服务器。</p>
             <div className="online-reconnect-overlay__actions">
               {canRetryLocalReconnect && (
                 <button
@@ -961,9 +961,9 @@ export function GameProvider(props: GameProviderProps) {
       {isOnline && rustConnectionStatus === "error" && (
         <div className="online-reconnect-overlay" role="alert">
           <div className="online-reconnect-overlay__card">
-            <p>Connection Lost</p>
+            <p>连接已断开</p>
             <p className="error-message">
-              {onlineError ?? "Unable to reconnect to the game server."}
+              {onlineError ?? "无法重新连接游戏服务器。"}
             </p>
             {onExitOnline && (
               <button

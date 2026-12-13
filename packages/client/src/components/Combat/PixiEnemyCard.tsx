@@ -10,7 +10,7 @@
  * - Status badges (DEFEATED, BLOCKED)
  * - Block: DeclareBlock buttons per enemy
  * - Attack: SubsetSelect toggles per enemy during target selection
- * - Damage: "Take Damage" button per enemy (delegates to hero/unit panel)
+ * - Damage: "承受伤害" button per enemy (delegates to hero/unit panel)
  */
 
 import { useEffect, useRef, useCallback, useId } from "react";
@@ -483,7 +483,7 @@ export function PixiEnemyCard({
         if (data.cumbersomeAction) {
           const cumbAction = data.cumbersomeAction;
           const cumbBtn = createButton({
-            label: "Spend Move (Cumbersome)",
+            label: "花费移动（笨重）",
             width: CARD_WIDTH,
             height: COMMIT_BTN_HEIGHT,
             bgColor: COLORS.BTN_WARNING_BG,
@@ -515,7 +515,7 @@ export function PixiEnemyCard({
       }
 
       // ========================================
-      // Damage Phase: "Take N Damage" button
+      // Damage Phase: "承受 N 点伤害" button
       // ========================================
       if (
         data.isDamagePhase &&
@@ -523,7 +523,7 @@ export function PixiEnemyCard({
         (Boolean(data.damageToHeroAction) || data.damageToUnitActions.length > 0)
       ) {
         const damageBtn = createButton({
-          label: "Take Damage",
+          label: "承受伤害",
           width: CARD_WIDTH,
           height: COMMIT_BTN_HEIGHT,
           bgColor: COLORS.BTN_DAMAGE_BG,
@@ -541,7 +541,7 @@ export function PixiEnemyCard({
       if (data.isSelectingTargets && data.subsetSelectAction && !enemy.isDefeated) {
         const ssAction = data.subsetSelectAction;
         const toggleBtn = createButton({
-          label: "Select Target",
+          label: "选择目标",
           width: CARD_WIDTH,
           height: COMMIT_BTN_HEIGHT,
           bgColor: COLORS.BTN_TARGET_BG,
@@ -560,7 +560,7 @@ export function PixiEnemyCard({
     []
   );
 
-  // Main effect to build all enemy cards
+  // Main effect to build all enemies cards
   useEffect(() => {
     if (!app || !overlayLayer) return;
     isDestroyedRef.current = false;

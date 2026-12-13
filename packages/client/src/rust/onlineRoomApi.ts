@@ -74,29 +74,29 @@ export class OnlineRoomApiError extends Error {
 export function formatOnlineError(code: string | undefined, fallbackMessage?: string): string {
   switch (code) {
     case ERR_GAME_NOT_FOUND:
-      return "Game room not found. Check the room code or ask the creator for a fresh link.";
+      return "找不到游戏房间。请核对房间码，或向房主索取新链接。";
     case ERR_GAME_ALREADY_STARTED:
-      return "This game has already started and can no longer be joined.";
+      return "该对局已开始，无法再加入。";
     case ERR_GAME_FULL:
-      return "This game room is already full.";
+      return "该游戏房间已满。";
     case ERR_HERO_ALREADY_TAKEN:
-      return "That hero was just claimed by another player. Choose another hero.";
+      return "该英雄刚被其他玩家选走，请另选一位。";
     case ERR_HERO_NOT_AVAILABLE:
-      return "That hero belongs to an expansion not enabled for this room.";
+      return "该英雄所属扩展包未在此房间启用。";
     case ERR_INVALID_SESSION:
-      return "Your session expired or is invalid. Try rejoining the room.";
+      return "你的会话已过期或无效，请尝试重新加入房间。";
     case ERR_SESSION_SUPERSEDED:
-      return "This session was opened in another tab or window.";
+      return "此会话已在另一个标签页或窗口中打开。";
     case ERR_INVALID_PLAYER_COUNT:
-      return "Online games require between 2 and 4 players.";
+      return "联机游戏需 2 至 4 名玩家。";
     case ERR_INVALID_SCENARIO:
-      return "Selected scenario is not valid for that player count.";
+      return "所选剧本对当前玩家人数无效。";
     case ERR_NOT_IN_LOBBY:
-      return "This room is no longer in the pre-game lobby.";
+      return "该房间已不在游戏前大厅中。";
     case ERR_SERVER_AT_CAPACITY:
-      return "The game server is currently at room capacity. Please try again in a moment.";
+      return "游戏服务器房间容量已满，请稍后再试。";
     case ERR_NETWORK:
-      return "Could not reach the game server. Verify `mk-server` is running and try again.";
+      return "无法连接游戏服务器。请确认 `mk-server` 正在运行后重试。";
     default:
       return fallbackMessage?.trim() || "Something went wrong communicating with the game server.";
   }

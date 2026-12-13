@@ -58,19 +58,19 @@ export interface ResistanceDescription {
  */
 export const RESISTANCE_DESCRIPTIONS: Record<ResistanceType, ResistanceDescription> = {
   physical: {
-    name: "Physical Resistance",
+    name: "物理抗性",
     icon: "🛡️",
     fullDesc: "All physical Attacks (including cards played sideways) are inefficient (halved). Makes the Unit less vulnerable to physical Attacks of enemies and physical Attacks of an opponent.",
-    counter: "Use Fire, Ice, or ColdFire attacks for full damage.",
+    counter: "使用火焰、冰霜或冷火攻击造成全额伤害。",
   },
   fire: {
-    name: "Fire Resistance",
+    name: "火焰抗性",
     icon: "🔥",
     fullDesc: "All Fire Attacks are inefficient (halved). The enemy ignores any non-Attack effects of red cards or Unit abilities powered by red mana. Makes the Unit less vulnerable to Fire Attacks of enemies and Fire Attacks of an opponent. It also ignores non-Attack effects of opponent's red cards or Unit abilities powered by red mana.",
     counter: "Use Physical, Ice, or ColdFire attacks for full damage.",
   },
   ice: {
-    name: "Ice Resistance",
+    name: "冰霜抗性",
     icon: "❄️",
     fullDesc: "All Ice Attacks are inefficient (halved). The enemy ignores any non-Attack effects of blue cards or Unit abilities powered by blue mana. Makes the Unit less vulnerable to Ice Attacks of enemies and Ice Attacks of an opponent. It also ignores non-Attack effects of opponent's blue cards or Unit abilities powered by blue mana.",
     counter: "Use Physical, Fire, or ColdFire attacks for full damage.",

@@ -24,10 +24,10 @@ const DEBUG_TAB = {
 } as const;
 
 const TABS = [
-  { id: DEBUG_TAB.CLIENT_STATE, label: "Client State" },
-  { id: DEBUG_TAB.AUDIO, label: "Audio" },
-  { id: DEBUG_TAB.DISPLAY, label: "Display" },
-  { id: DEBUG_TAB.EVENT_LOG, label: "Event Log" },
+  { id: DEBUG_TAB.CLIENT_STATE, label: "客户端状态" },
+  { id: DEBUG_TAB.AUDIO, label: "音频" },
+  { id: DEBUG_TAB.DISPLAY, label: "显示" },
+  { id: DEBUG_TAB.EVENT_LOG, label: "事件日志" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -45,10 +45,10 @@ export function DebugPanel() {
       <button
         className="debug-panel__toggle"
         onClick={() => setIsOpen(true)}
-        title="Open Debug Panel"
+        title="打开调试面板"
         type="button"
       >
-        Debug
+        调试
       </button>
     );
   }
@@ -88,17 +88,17 @@ export function DebugPanel() {
   return (
     <div className="debug-panel" data-testid="debug-panel">
       <div className="debug-panel__header">
-        <h3>Debug Panel</h3>
+        <h3>调试面板</h3>
         <button
           type="button"
           onClick={() => setIsOpen(false)}
-          aria-label="Close Debug Panel"
+          aria-label="关闭调试面板"
         >
           ×
         </button>
       </div>
 
-      <div className="debug-panel__tabs" role="tablist" aria-label="Debug Panel Tabs">
+      <div className="debug-panel__tabs" role="tablist" aria-label="调试面板标签">
         {TABS.map((tab, index) => {
           const isSelected = activeTab === tab.id;
           return (

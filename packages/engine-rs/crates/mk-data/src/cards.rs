@@ -193,7 +193,7 @@ define_card_group!(
 fn march() -> CardDefinition {
     CardDefinition {
         id: CARD_MARCH,
-        name: "March",
+        name: "出征",
         color: CardColor::Green,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -209,7 +209,7 @@ fn march() -> CardDefinition {
 fn stamina() -> CardDefinition {
     CardDefinition {
         id: CARD_STAMINA,
-        name: "Stamina",
+        name: "耐力",
         color: CardColor::Blue,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -225,7 +225,7 @@ fn stamina() -> CardDefinition {
 fn swiftness() -> CardDefinition {
     CardDefinition {
         id: CARD_SWIFTNESS,
-        name: "Swiftness",
+        name: "迅捷",
         color: CardColor::White,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -245,7 +245,7 @@ fn swiftness() -> CardDefinition {
 fn rage() -> CardDefinition {
     CardDefinition {
         id: CARD_RAGE,
-        name: "Rage",
+        name: "狂怒",
         color: CardColor::Red,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -277,7 +277,7 @@ fn rage() -> CardDefinition {
 fn determination() -> CardDefinition {
     CardDefinition {
         id: CARD_DETERMINATION,
-        name: "Determination",
+        name: "决心",
         color: CardColor::Blue,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -308,7 +308,7 @@ fn determination() -> CardDefinition {
 fn tranquility() -> CardDefinition {
     CardDefinition {
         id: CARD_TRANQUILITY,
-        name: "Tranquility",
+        name: "平静",
         color: CardColor::Green,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -334,7 +334,7 @@ fn tranquility() -> CardDefinition {
 fn promise() -> CardDefinition {
     CardDefinition {
         id: CARD_PROMISE,
-        name: "Promise",
+        name: "承诺",
         color: CardColor::White,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -350,7 +350,7 @@ fn promise() -> CardDefinition {
 fn threaten() -> CardDefinition {
     CardDefinition {
         id: CARD_THREATEN,
-        name: "Threaten",
+        name: "威胁",
         color: CardColor::Red,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -371,7 +371,7 @@ fn threaten() -> CardDefinition {
 fn crystallize() -> CardDefinition {
     CardDefinition {
         id: CARD_CRYSTALLIZE,
-        name: "Crystallize",
+        name: "结晶",
         color: CardColor::Blue,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -402,7 +402,7 @@ fn crystallize() -> CardDefinition {
 fn mana_draw() -> CardDefinition {
     CardDefinition {
         id: CARD_MANA_DRAW,
-        name: "Mana Draw",
+        name: "抽取法力",
         color: CardColor::White,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -427,7 +427,7 @@ fn mana_draw() -> CardDefinition {
 fn concentration() -> CardDefinition {
     CardDefinition {
         id: CARD_CONCENTRATION,
-        name: "Concentration",
+        name: "专注",
         color: CardColor::Green,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -458,7 +458,7 @@ fn concentration() -> CardDefinition {
 fn improvisation() -> CardDefinition {
     CardDefinition {
         id: CARD_IMPROVISATION,
-        name: "Improvisation",
+        name: "即兴",
         color: CardColor::Red,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -512,7 +512,7 @@ fn improvisation() -> CardDefinition {
 fn wound() -> CardDefinition {
     CardDefinition {
         id: CARD_WOUND,
-        name: "Wound",
+        name: "创伤",
         color: CardColor::Wound,
         card_type: DeedCardType::Wound,
         powered_by: PoweredBy::None,
@@ -532,7 +532,7 @@ fn wound() -> CardDefinition {
 fn arythea_battle_versatility() -> CardDefinition {
     CardDefinition {
         id: CARD_ARYTHEA_BATTLE_VERSATILITY,
-        name: "Battle Versatility",
+        name: "百战之身",
         color: CardColor::Red,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -596,7 +596,7 @@ fn arythea_battle_versatility() -> CardDefinition {
 fn tovak_cold_toughness() -> CardDefinition {
     CardDefinition {
         id: CARD_TOVAK_COLD_TOUGHNESS,
-        name: "Cold Toughness",
+        name: "寒铁坚韧",
         color: CardColor::Blue,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -635,7 +635,7 @@ fn tovak_cold_toughness() -> CardDefinition {
 fn goldyx_will_focus() -> CardDefinition {
     CardDefinition {
         id: CARD_GOLDYX_WILL_FOCUS,
-        name: "Will Focus",
+        name: "意志专注",
         color: CardColor::Green,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -685,7 +685,7 @@ fn goldyx_will_focus() -> CardDefinition {
 fn norowas_noble_manners() -> CardDefinition {
     CardDefinition {
         id: CARD_NOROWAS_NOBLE_MANNERS,
-        name: "Noble Manners",
+        name: "贵族礼仪",
         color: CardColor::White,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -706,7 +706,7 @@ fn norowas_noble_manners() -> CardDefinition {
 fn wolfhawk_swift_reflexes() -> CardDefinition {
     CardDefinition {
         id: CARD_WOLFHAWK_SWIFT_REFLEXES,
-        name: "Swift Reflexes",
+        name: "迅捷反射",
         color: CardColor::White,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -734,7 +734,7 @@ fn wolfhawk_swift_reflexes() -> CardDefinition {
 fn wolfhawk_tirelessness() -> CardDefinition {
     CardDefinition {
         id: CARD_WOLFHAWK_TIRELESSNESS,
-        name: "Tirelessness",
+        name: "不知疲倦",
         color: CardColor::Blue,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -755,7 +755,7 @@ fn wolfhawk_tirelessness() -> CardDefinition {
 fn krang_savage_harvesting() -> CardDefinition {
     CardDefinition {
         id: CARD_KRANG_SAVAGE_HARVESTING,
-        name: "Savage Harvesting",
+        name: "野蛮收割",
         color: CardColor::Green,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -776,7 +776,7 @@ fn krang_savage_harvesting() -> CardDefinition {
 fn krang_ruthless_coercion() -> CardDefinition {
     CardDefinition {
         id: CARD_KRANG_RUTHLESS_COERCION,
-        name: "Ruthless Coercion",
+        name: "无情胁迫",
         color: CardColor::Red,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -797,7 +797,7 @@ fn krang_ruthless_coercion() -> CardDefinition {
 fn krang_battle_rage() -> CardDefinition {
     CardDefinition {
         id: CARD_KRANG_BATTLE_RAGE,
-        name: "Battle Rage",
+        name: "战狂",
         color: CardColor::Red,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -834,7 +834,7 @@ fn krang_battle_rage() -> CardDefinition {
 fn braevalar_one_with_the_land() -> CardDefinition {
     CardDefinition {
         id: CARD_BRAEVALAR_ONE_WITH_THE_LAND,
-        name: "One With The Land",
+        name: "与大地同脉",
         color: CardColor::Green,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -862,7 +862,7 @@ fn braevalar_one_with_the_land() -> CardDefinition {
 fn braevalar_druidic_paths() -> CardDefinition {
     CardDefinition {
         id: CARD_BRAEVALAR_DRUIDIC_PATHS,
-        name: "Druidic Paths",
+        name: "德鲁伊之道",
         color: CardColor::Blue,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -892,7 +892,7 @@ fn braevalar_druidic_paths() -> CardDefinition {
 fn tovak_instinct() -> CardDefinition {
     CardDefinition {
         id: CARD_TOVAK_INSTINCT,
-        name: "Instinct",
+        name: "本能",
         color: CardColor::Red,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -936,7 +936,7 @@ fn tovak_instinct() -> CardDefinition {
 fn goldyx_crystal_joy() -> CardDefinition {
     CardDefinition {
         id: CARD_GOLDYX_CRYSTAL_JOY,
-        name: "Crystal Joy",
+        name: "水晶之悦",
         color: CardColor::Blue,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::AnyBasic,
@@ -981,7 +981,7 @@ fn goldyx_crystal_joy() -> CardDefinition {
 fn norowas_rejuvenate() -> CardDefinition {
     CardDefinition {
         id: CARD_NOROWAS_REJUVENATE,
-        name: "Rejuvenate",
+        name: "复苏",
         color: CardColor::Green,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1016,7 +1016,7 @@ fn norowas_rejuvenate() -> CardDefinition {
 fn axe_throw() -> CardDefinition {
     CardDefinition {
         id: CARD_AXE_THROW,
-        name: "Axe Throw",
+        name: "飞斧",
         color: CardColor::White,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -1048,7 +1048,7 @@ fn axe_throw() -> CardDefinition {
 fn arythea_mana_pull() -> CardDefinition {
     CardDefinition {
         id: CARD_ARYTHEA_MANA_PULL,
-        name: "Mana Pull",
+        name: "法力牵引",
         color: CardColor::White,
         card_type: DeedCardType::BasicAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -1162,7 +1162,7 @@ fn gain_mana_any_color() -> CardEffect {
 fn blood_rage() -> CardDefinition {
     CardDefinition {
         id: CARD_BLOOD_RAGE,
-        name: "Blood Rage",
+        name: "血怒",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -1214,7 +1214,7 @@ fn blood_rage() -> CardDefinition {
 fn intimidate() -> CardDefinition {
     CardDefinition {
         id: CARD_INTIMIDATE,
-        name: "Intimidate",
+        name: "恐吓",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -1258,7 +1258,7 @@ fn intimidate() -> CardDefinition {
 fn blood_ritual() -> CardDefinition {
     CardDefinition {
         id: CARD_BLOOD_RITUAL,
-        name: "Blood Ritual",
+        name: "血之仪式",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -1293,7 +1293,7 @@ fn blood_ritual() -> CardDefinition {
 fn counterattack() -> CardDefinition {
     CardDefinition {
         id: CARD_COUNTERATTACK,
-        name: "Counterattack",
+        name: "反击",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -1327,7 +1327,7 @@ fn counterattack() -> CardDefinition {
 fn fire_bolt() -> CardDefinition {
     CardDefinition {
         id: CARD_FIRE_BOLT,
-        name: "Fire Bolt",
+        name: "火矢",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -1347,7 +1347,7 @@ fn fire_bolt() -> CardDefinition {
 fn into_the_heat() -> CardDefinition {
     CardDefinition {
         id: CARD_INTO_THE_HEAT,
-        name: "Into the Heat",
+        name: "踏入炽热",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -1401,7 +1401,7 @@ fn into_the_heat() -> CardDefinition {
 fn ice_bolt() -> CardDefinition {
     CardDefinition {
         id: CARD_ICE_BOLT,
-        name: "Ice Bolt",
+        name: "冰矢",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -1421,7 +1421,7 @@ fn ice_bolt() -> CardDefinition {
 fn steady_tempo() -> CardDefinition {
     CardDefinition {
         id: CARD_STEADY_TEMPO,
-        name: "Steady Tempo",
+        name: "稳健节拍",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -1457,7 +1457,7 @@ fn steady_tempo() -> CardDefinition {
 fn frost_bridge() -> CardDefinition {
     CardDefinition {
         id: CARD_FROST_BRIDGE,
-        name: "Frost Bridge",
+        name: "霜之桥",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -1516,7 +1516,7 @@ fn frost_bridge() -> CardDefinition {
 fn refreshing_walk() -> CardDefinition {
     CardDefinition {
         id: CARD_REFRESHING_WALK,
-        name: "Refreshing Walk",
+        name: "轻快步履",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1550,7 +1550,7 @@ fn refreshing_walk() -> CardDefinition {
 fn in_need() -> CardDefinition {
     CardDefinition {
         id: CARD_IN_NEED,
-        name: "In Need",
+        name: "燃眉之急",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1576,7 +1576,7 @@ fn in_need() -> CardDefinition {
 fn crushing_bolt() -> CardDefinition {
     CardDefinition {
         id: CARD_CRUSHING_BOLT,
-        name: "Crushing Bolt",
+        name: "碎裂之矢",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1596,7 +1596,7 @@ fn crushing_bolt() -> CardDefinition {
 fn ambush() -> CardDefinition {
     CardDefinition {
         id: CARD_AMBUSH,
-        name: "Ambush",
+        name: "伏击",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1638,7 +1638,7 @@ fn ambush() -> CardDefinition {
 fn path_finding() -> CardDefinition {
     CardDefinition {
         id: CARD_PATH_FINDING,
-        name: "Path Finding",
+        name: "探路术",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1739,7 +1739,7 @@ fn path_finding() -> CardDefinition {
 fn mountain_lore() -> CardDefinition {
     CardDefinition {
         id: CARD_MOUNTAIN_LORE,
-        name: "Mountain Lore",
+        name: "山岳秘闻",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1798,7 +1798,7 @@ fn mountain_lore() -> CardDefinition {
 fn regeneration() -> CardDefinition {
     CardDefinition {
         id: CARD_REGENERATION,
-        name: "Regeneration",
+        name: "再生",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1825,7 +1825,7 @@ fn regeneration() -> CardDefinition {
 fn force_of_nature() -> CardDefinition {
     CardDefinition {
         id: CARD_FORCE_OF_NATURE,
-        name: "Force of Nature",
+        name: "自然之力",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -1861,7 +1861,7 @@ fn force_of_nature() -> CardDefinition {
 fn swift_bolt() -> CardDefinition {
     CardDefinition {
         id: CARD_SWIFT_BOLT,
-        name: "Swift Bolt",
+        name: "疾速之矢",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -1881,7 +1881,7 @@ fn swift_bolt() -> CardDefinition {
 fn agility() -> CardDefinition {
     CardDefinition {
         id: CARD_AGILITY,
-        name: "Agility",
+        name: "敏捷",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -1943,7 +1943,7 @@ fn agility() -> CardDefinition {
 fn diplomacy() -> CardDefinition {
     CardDefinition {
         id: CARD_DIPLOMACY,
-        name: "Diplomacy",
+        name: "外交",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2012,7 +2012,7 @@ fn diplomacy() -> CardDefinition {
 fn explosive_bolt() -> CardDefinition {
     CardDefinition {
         id: CARD_EXPLOSIVE_BOLT,
-        name: "Explosive Bolt",
+        name: "爆裂之矢",
         color: CardColor::Red, // dual Red/White
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red), // or White
@@ -2049,7 +2049,7 @@ fn explosive_bolt() -> CardDefinition {
 fn ice_shield() -> CardDefinition {
     CardDefinition {
         id: CARD_ICE_SHIELD,
-        name: "Ice Shield",
+        name: "冰霜护盾",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -2085,7 +2085,7 @@ fn ice_shield() -> CardDefinition {
 fn temporal_portal() -> CardDefinition {
     CardDefinition {
         id: CARD_TEMPORAL_PORTAL,
-        name: "Temporal Portal",
+        name: "时空之门",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -2179,7 +2179,7 @@ fn temporal_portal() -> CardDefinition {
 fn song_of_wind() -> CardDefinition {
     CardDefinition {
         id: CARD_SONG_OF_WIND,
-        name: "Song of Wind",
+        name: "风之歌",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2234,7 +2234,7 @@ fn song_of_wind() -> CardDefinition {
 fn heroic_tale() -> CardDefinition {
     CardDefinition {
         id: CARD_HEROIC_TALE,
-        name: "Heroic Tale",
+        name: "英雄传奇",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2275,7 +2275,7 @@ fn heroic_tale() -> CardDefinition {
 fn learning() -> CardDefinition {
     CardDefinition {
         id: CARD_LEARNING,
-        name: "Learning",
+        name: "学习",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2316,7 +2316,7 @@ fn learning() -> CardDefinition {
 fn stout_resolve() -> CardDefinition {
     CardDefinition {
         id: CARD_STOUT_RESOLVE,
-        name: "Stout Resolve",
+        name: "坚韧决心",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -2370,7 +2370,7 @@ fn stout_resolve() -> CardDefinition {
 fn shield_bash() -> CardDefinition {
     CardDefinition {
         id: CARD_SHIELD_BASH,
-        name: "Shield Bash",
+        name: "盾击",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -2407,7 +2407,7 @@ fn shield_bash() -> CardDefinition {
 fn pure_magic() -> CardDefinition {
     CardDefinition {
         id: CARD_PURE_MAGIC,
-        name: "Pure Magic",
+        name: "纯粹魔法",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -2427,7 +2427,7 @@ fn pure_magic() -> CardDefinition {
 fn decompose() -> CardDefinition {
     CardDefinition {
         id: CARD_DECOMPOSE,
-        name: "Decompose",
+        name: "分解",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -2450,7 +2450,7 @@ fn decompose() -> CardDefinition {
 fn ritual_attack() -> CardDefinition {
     CardDefinition {
         id: CARD_RITUAL_ATTACK,
-        name: "Ritual Attack",
+        name: "仪式打击",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -2538,7 +2538,7 @@ fn ritual_attack() -> CardDefinition {
 fn chivalry() -> CardDefinition {
     CardDefinition {
         id: CARD_CHIVALRY,
-        name: "Chivalry",
+        name: "骑士精神",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2593,7 +2593,7 @@ fn chivalry() -> CardDefinition {
 fn maximal_effect() -> CardDefinition {
     CardDefinition {
         id: CARD_MAXIMAL_EFFECT,
-        name: "Maximal Effect",
+        name: "极效",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -2615,7 +2615,7 @@ fn maximal_effect() -> CardDefinition {
 fn blood_of_ancients() -> CardDefinition {
     CardDefinition {
         id: CARD_BLOOD_OF_ANCIENTS,
-        name: "Blood of Ancients",
+        name: "古人之血",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -2633,7 +2633,7 @@ fn blood_of_ancients() -> CardDefinition {
 fn crystal_mastery() -> CardDefinition {
     CardDefinition {
         id: CARD_CRYSTAL_MASTERY,
-        name: "Crystal Mastery",
+        name: "水晶精通",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -2652,7 +2652,7 @@ fn crystal_mastery() -> CardDefinition {
 fn magic_talent() -> CardDefinition {
     CardDefinition {
         id: CARD_MAGIC_TALENT,
-        name: "Magic Talent",
+        name: "魔法天赋",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -2670,7 +2670,7 @@ fn magic_talent() -> CardDefinition {
 fn spell_forge() -> CardDefinition {
     CardDefinition {
         id: CARD_SPELL_FORGE,
-        name: "Spell Forge",
+        name: "法术熔炉",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -2687,7 +2687,7 @@ fn spell_forge() -> CardDefinition {
 fn training() -> CardDefinition {
     CardDefinition {
         id: CARD_TRAINING,
-        name: "Training",
+        name: "训练",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -2709,7 +2709,7 @@ fn training() -> CardDefinition {
 fn power_of_crystals() -> CardDefinition {
     CardDefinition {
         id: CARD_POWER_OF_CRYSTALS,
-        name: "Power of Crystals",
+        name: "水晶之力",
         color: CardColor::Green,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -2727,7 +2727,7 @@ fn power_of_crystals() -> CardDefinition {
 fn mana_storm() -> CardDefinition {
     CardDefinition {
         id: CARD_MANA_STORM,
-        name: "Mana Storm",
+        name: "法力风暴",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2744,7 +2744,7 @@ fn mana_storm() -> CardDefinition {
 fn peaceful_moment() -> CardDefinition {
     CardDefinition {
         id: CARD_PEACEFUL_MOMENT,
-        name: "Peaceful Moment",
+        name: "宁静时刻",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2777,7 +2777,7 @@ fn peaceful_moment() -> CardDefinition {
 fn dodge_and_weave() -> CardDefinition {
     CardDefinition {
         id: CARD_DODGE_AND_WEAVE,
-        name: "Dodge and Weave",
+        name: "闪转腾挪",
         color: CardColor::White,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -2824,7 +2824,7 @@ fn dodge_and_weave() -> CardDefinition {
 fn rush_of_adrenaline() -> CardDefinition {
     CardDefinition {
         id: CARD_RUSH_OF_ADRENALINE,
-        name: "Rush of Adrenaline",
+        name: "肾上腺素激涌",
         color: CardColor::Red,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Red), // or White
@@ -2845,7 +2845,7 @@ fn rush_of_adrenaline() -> CardDefinition {
 fn chilling_stare() -> CardDefinition {
     CardDefinition {
         id: CARD_CHILLING_STARE,
-        name: "Chilling Stare",
+        name: "冰寒凝视",
         color: CardColor::Blue,
         card_type: DeedCardType::AdvancedAction,
         powered_by: PoweredBy::Single(BasicManaColor::Blue), // or White
@@ -2930,7 +2930,7 @@ define_card_group!(
 fn fireball() -> CardDefinition {
     CardDefinition {
         id: CARD_FIREBALL,
-        name: "Fireball",
+        name: "火球",
         color: CardColor::Red,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -2960,7 +2960,7 @@ fn fireball() -> CardDefinition {
 fn flame_wall() -> CardDefinition {
     CardDefinition {
         id: CARD_FLAME_WALL,
-        name: "Flame Wall",
+        name: "烈焰之墙",
         color: CardColor::Red,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -3001,7 +3001,7 @@ fn flame_wall() -> CardDefinition {
 fn tremor() -> CardDefinition {
     CardDefinition {
         id: CARD_TREMOR,
-        name: "Tremor",
+        name: "震颤",
         color: CardColor::Red,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -3067,7 +3067,7 @@ fn tremor() -> CardDefinition {
 fn mana_meltdown() -> CardDefinition {
     CardDefinition {
         id: CARD_MANA_MELTDOWN,
-        name: "Mana Meltdown",
+        name: "法力熔毁",
         color: CardColor::Red,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -3085,7 +3085,7 @@ fn mana_meltdown() -> CardDefinition {
 fn demolish() -> CardDefinition {
     CardDefinition {
         id: CARD_DEMOLISH,
-        name: "Demolish",
+        name: "摧毁",
         color: CardColor::Red,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -3149,7 +3149,7 @@ fn demolish() -> CardDefinition {
 fn burning_shield() -> CardDefinition {
     CardDefinition {
         id: CARD_BURNING_SHIELD,
-        name: "Burning Shield",
+        name: "燃烧之盾",
         color: CardColor::Red,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -3199,7 +3199,7 @@ fn burning_shield() -> CardDefinition {
 fn offering() -> CardDefinition {
     CardDefinition {
         id: CARD_OFFERING,
-        name: "Offering",
+        name: "献祭",
         color: CardColor::Red,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Red),
@@ -3227,7 +3227,7 @@ fn offering() -> CardDefinition {
 fn snowstorm() -> CardDefinition {
     CardDefinition {
         id: CARD_SNOWSTORM,
-        name: "Snowstorm",
+        name: "暴雪",
         color: CardColor::Blue,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -3257,7 +3257,7 @@ fn snowstorm() -> CardDefinition {
 fn chill() -> CardDefinition {
     CardDefinition {
         id: CARD_CHILL,
-        name: "Chill",
+        name: "寒意",
         color: CardColor::Blue,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -3294,7 +3294,7 @@ fn chill() -> CardDefinition {
 fn mist_form() -> CardDefinition {
     CardDefinition {
         id: CARD_MIST_FORM,
-        name: "Mist Form",
+        name: "雾化形态",
         color: CardColor::Blue,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -3349,7 +3349,7 @@ fn mist_form() -> CardDefinition {
 fn mana_claim() -> CardDefinition {
     CardDefinition {
         id: CARD_MANA_CLAIM,
-        name: "Mana Claim",
+        name: "法力攫取",
         color: CardColor::Blue,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -3366,7 +3366,7 @@ fn mana_claim() -> CardDefinition {
 fn space_bending() -> CardDefinition {
     CardDefinition {
         id: CARD_SPACE_BENDING,
-        name: "Space Bending",
+        name: "空间扭曲",
         color: CardColor::Blue,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -3412,7 +3412,7 @@ fn space_bending() -> CardDefinition {
 fn mana_bolt() -> CardDefinition {
     CardDefinition {
         id: CARD_MANA_BOLT,
-        name: "Mana Bolt",
+        name: "法力之矢",
         color: CardColor::Blue,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Blue),
@@ -3432,7 +3432,7 @@ fn mana_bolt() -> CardDefinition {
 fn restoration() -> CardDefinition {
     CardDefinition {
         id: CARD_RESTORATION,
-        name: "Restoration",
+        name: "复原",
         color: CardColor::Green,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -3474,7 +3474,7 @@ fn restoration() -> CardDefinition {
 fn energy_flow() -> CardDefinition {
     CardDefinition {
         id: CARD_ENERGY_FLOW,
-        name: "Energy Flow",
+        name: "能量流动",
         color: CardColor::Green,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -3491,7 +3491,7 @@ fn energy_flow() -> CardDefinition {
 fn underground_travel() -> CardDefinition {
     CardDefinition {
         id: CARD_UNDERGROUND_TRAVEL,
-        name: "Underground Travel",
+        name: "地下通行",
         color: CardColor::Green,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -3574,7 +3574,7 @@ fn underground_travel() -> CardDefinition {
 fn meditation() -> CardDefinition {
     CardDefinition {
         id: CARD_MEDITATION,
-        name: "Meditation",
+        name: "冥想",
         color: CardColor::Green,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::Green),
@@ -3593,7 +3593,7 @@ fn meditation() -> CardDefinition {
 fn whirlwind() -> CardDefinition {
     CardDefinition {
         id: CARD_WHIRLWIND,
-        name: "Whirlwind",
+        name: "旋风",
         color: CardColor::White,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -3622,7 +3622,7 @@ fn whirlwind() -> CardDefinition {
 fn expose() -> CardDefinition {
     CardDefinition {
         id: CARD_EXPOSE,
-        name: "Expose",
+        name: "揭露",
         color: CardColor::White,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -3681,7 +3681,7 @@ fn expose() -> CardDefinition {
 fn cure() -> CardDefinition {
     CardDefinition {
         id: CARD_CURE,
-        name: "Cure",
+        name: "治愈",
         color: CardColor::White,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -3700,7 +3700,7 @@ fn cure() -> CardDefinition {
 fn call_to_arms() -> CardDefinition {
     CardDefinition {
         id: CARD_CALL_TO_ARMS,
-        name: "Call to Arms",
+        name: "集结号令",
         color: CardColor::White,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -3717,7 +3717,7 @@ fn call_to_arms() -> CardDefinition {
 fn mind_read() -> CardDefinition {
     CardDefinition {
         id: CARD_MIND_READ,
-        name: "Mind Read",
+        name: "读心术",
         color: CardColor::White,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -3768,7 +3768,7 @@ fn flight_option(move_amount: u32) -> CardEffect {
 fn wings_of_wind() -> CardDefinition {
     CardDefinition {
         id: CARD_WINGS_OF_WIND,
-        name: "Wings of Wind",
+        name: "风之双翼",
         color: CardColor::White,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -3793,7 +3793,7 @@ fn wings_of_wind() -> CardDefinition {
 fn charm() -> CardDefinition {
     CardDefinition {
         id: CARD_CHARM,
-        name: "Charm",
+        name: "魅惑",
         color: CardColor::White,
         card_type: DeedCardType::Spell,
         powered_by: PoweredBy::Single(BasicManaColor::White),
@@ -3887,7 +3887,7 @@ define_card_group!(
 fn ruby_ring() -> CardDefinition {
     CardDefinition {
         id: CARD_RUBY_RING,
-        name: "Ruby Ring",
+        name: "红宝石戒指",
         color: CardColor::Red,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -3915,7 +3915,7 @@ fn ruby_ring() -> CardDefinition {
 fn sapphire_ring() -> CardDefinition {
     CardDefinition {
         id: CARD_SAPPHIRE_RING,
-        name: "Sapphire Ring",
+        name: "蓝宝石戒指",
         color: CardColor::Blue,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -3943,7 +3943,7 @@ fn sapphire_ring() -> CardDefinition {
 fn diamond_ring() -> CardDefinition {
     CardDefinition {
         id: CARD_DIAMOND_RING,
-        name: "Diamond Ring",
+        name: "钻石戒指",
         color: CardColor::White,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -3971,7 +3971,7 @@ fn diamond_ring() -> CardDefinition {
 fn emerald_ring() -> CardDefinition {
     CardDefinition {
         id: CARD_EMERALD_RING,
-        name: "Emerald Ring",
+        name: "祖母绿戒指",
         color: CardColor::Green,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4001,7 +4001,7 @@ fn emerald_ring() -> CardDefinition {
 fn endless_bag_of_gold() -> CardDefinition {
     CardDefinition {
         id: CARD_ENDLESS_BAG_OF_GOLD,
-        name: "Endless Bag of Gold",
+        name: "无尽金币袋",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4029,7 +4029,7 @@ fn endless_bag_of_gold() -> CardDefinition {
 fn banner_of_command() -> CardDefinition {
     CardDefinition {
         id: CARD_BANNER_OF_COMMAND,
-        name: "Banner of Command",
+        name: "指挥战旗",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4050,7 +4050,7 @@ fn banner_of_command() -> CardDefinition {
 fn banner_of_courage() -> CardDefinition {
     CardDefinition {
         id: CARD_BANNER_OF_COURAGE,
-        name: "Banner of Courage",
+        name: "勇气战旗",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4066,7 +4066,7 @@ fn banner_of_courage() -> CardDefinition {
 fn banner_of_fortitude() -> CardDefinition {
     CardDefinition {
         id: CARD_BANNER_OF_FORTITUDE,
-        name: "Banner of Fortitude",
+        name: "坚韧战旗",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4087,7 +4087,7 @@ fn banner_of_fortitude() -> CardDefinition {
 fn banner_of_protection() -> CardDefinition {
     CardDefinition {
         id: CARD_BANNER_OF_PROTECTION,
-        name: "Banner of Protection",
+        name: "防护战旗",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4103,7 +4103,7 @@ fn banner_of_protection() -> CardDefinition {
 fn banner_of_fear() -> CardDefinition {
     CardDefinition {
         id: CARD_BANNER_OF_FEAR,
-        name: "Banner of Fear",
+        name: "恐惧战旗",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4124,7 +4124,7 @@ fn banner_of_fear() -> CardDefinition {
 fn banner_of_glory() -> CardDefinition {
     CardDefinition {
         id: CARD_BANNER_OF_GLORY,
-        name: "Banner of Glory",
+        name: "荣耀战旗",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4165,7 +4165,7 @@ fn banner_of_glory() -> CardDefinition {
 fn sword_of_justice() -> CardDefinition {
     CardDefinition {
         id: CARD_SWORD_OF_JUSTICE,
-        name: "Sword of Justice",
+        name: "正义之剑",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4221,7 +4221,7 @@ fn sword_of_justice() -> CardDefinition {
 fn horn_of_wrath() -> CardDefinition {
     CardDefinition {
         id: CARD_HORN_OF_WRATH,
-        name: "Horn of Wrath",
+        name: "愤怒之号",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4261,7 +4261,7 @@ fn horn_of_wrath() -> CardDefinition {
 fn bow_of_starsdawn() -> CardDefinition {
     CardDefinition {
         id: CARD_BOW_OF_STARSDAWN,
-        name: "Bow of Starsdawn",
+        name: "拂晓之弓",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4307,7 +4307,7 @@ fn bow_of_starsdawn() -> CardDefinition {
 fn soul_harvester() -> CardDefinition {
     CardDefinition {
         id: CARD_SOUL_HARVESTER,
-        name: "Soul Harvester",
+        name: "灵魂收割者",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4355,7 +4355,7 @@ fn soul_harvester() -> CardDefinition {
 fn shield_of_the_fallen_kings() -> CardDefinition {
     CardDefinition {
         id: CARD_SHIELD_OF_THE_FALLEN_KINGS,
-        name: "Shield of the Fallen Kings",
+        name: "陨王之盾",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4416,7 +4416,7 @@ fn amulet_of_the_sun() -> CardDefinition {
     };
     CardDefinition {
         id: CARD_AMULET_OF_THE_SUN,
-        name: "Amulet of the Sun",
+        name: "太阳护符",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4464,7 +4464,7 @@ fn amulet_of_darkness() -> CardDefinition {
     };
     CardDefinition {
         id: CARD_AMULET_OF_DARKNESS,
-        name: "Amulet of Darkness",
+        name: "黑暗护符",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4492,7 +4492,7 @@ fn amulet_of_darkness() -> CardDefinition {
 fn golden_grail() -> CardDefinition {
     CardDefinition {
         id: CARD_GOLDEN_GRAIL,
-        name: "Golden Grail",
+        name: "黄金圣杯",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4528,7 +4528,7 @@ fn golden_grail() -> CardDefinition {
 fn endless_gem_pouch() -> CardDefinition {
     CardDefinition {
         id: CARD_ENDLESS_GEM_POUCH,
-        name: "Endless Gem Pouch",
+        name: "无尽宝石袋",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4558,7 +4558,7 @@ fn endless_gem_pouch() -> CardDefinition {
 fn book_of_wisdom() -> CardDefinition {
     CardDefinition {
         id: CARD_BOOK_OF_WISDOM,
-        name: "Book of Wisdom",
+        name: "智慧之书",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4578,7 +4578,7 @@ fn book_of_wisdom() -> CardDefinition {
 fn tome_of_all_spells() -> CardDefinition {
     CardDefinition {
         id: CARD_TOME_OF_ALL_SPELLS,
-        name: "Tome of All Spells",
+        name: "万法之典",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4598,7 +4598,7 @@ fn tome_of_all_spells() -> CardDefinition {
 fn circlet_of_proficiency() -> CardDefinition {
     CardDefinition {
         id: CARD_CIRCLET_OF_PROFICIENCY,
-        name: "Circlet of Proficiency",
+        name: "精通之冠",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4614,7 +4614,7 @@ fn circlet_of_proficiency() -> CardDefinition {
 fn druidic_staff() -> CardDefinition {
     CardDefinition {
         id: CARD_DRUIDIC_STAFF,
-        name: "Druidic Staff",
+        name: "德鲁伊法杖",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::Free,
@@ -4630,7 +4630,7 @@ fn druidic_staff() -> CardDefinition {
 fn mysterious_box() -> CardDefinition {
     CardDefinition {
         id: CARD_MYSTERIOUS_BOX,
-        name: "Mysterious Box",
+        name: "神秘盒子",
         color: CardColor::Colorless,
         card_type: DeedCardType::Artifact,
         powered_by: PoweredBy::None,

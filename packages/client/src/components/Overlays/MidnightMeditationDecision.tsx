@@ -56,7 +56,7 @@ export function MidnightMeditationDecision() {
   return (
     <div className="overlay">
       <div className="overlay__content choice-selection">
-        <h2 className="choice-selection__title">Midnight Meditation</h2>
+        <h2 className="choice-selection__title">午夜冥想</h2>
         <p
           style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}
         >
@@ -148,7 +148,7 @@ export function MidnightMeditationDecision() {
               }}
             >
               {selected.size === 0
-                ? "Skip (Shuffle Nothing)"
+                ? "跳过（不洗牌）"
                 : `Shuffle ${selected.size} Card${selected.size > 1 ? "s" : ""}`}
             </button>
           </div>

@@ -305,7 +305,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
         ok: false,
         code: REPLAY_ERROR_LIGHTWEIGHT_FORMAT,
         message:
-          "Lightweight replay files are not directly playable. Convert first with: mk-cli --replay <file> --to-artifact <output.json>",
+          "轻量回放文件无法直接播放。请先用以下命令转换：mk-cli --replay <file> --to-artifact <output.json>",
       };
     }
   }
@@ -314,7 +314,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
     return {
       ok: false,
       code: REPLAY_ERROR_INVALID_STRUCTURE,
-      message: "Invalid artifact format: missing 'run' or 'messageLog' fields.",
+      message: "回放产物格式无效：缺少 'run' 或 'messageLog' 字段。",
     };
   }
 
@@ -323,7 +323,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
     return {
       ok: false,
       code: REPLAY_ERROR_NO_FRAMES,
-      message: "No state_update frames found in this artifact.",
+      message: "该回放产物中没有 state_update 帧。",
     };
   }
 
@@ -340,7 +340,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
         ok: false,
         code: REPLAY_ERROR_INVALID_STRUCTURE,
         message:
-          "Invalid artifact format: state_update entry must include a valid 'players' array.",
+          "回放产物格式无效：state_update 条目必须包含有效的 'players' 数组。",
       };
     }
     if (
@@ -351,7 +351,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
         ok: false,
         code: REPLAY_ERROR_INVALID_STRUCTURE,
         message:
-          "Invalid artifact format: state_update entry contains a malformed 'pendingCooperativeAssault'.",
+          "回放产物格式无效：state_update 条目中的 'pendingCooperativeAssault' 格式错误。",
       };
     }
     const legalActions: unknown = entry.payload.legal_actions;
@@ -363,7 +363,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
         ok: false,
         code: REPLAY_ERROR_INVALID_STRUCTURE,
         message:
-          "Invalid artifact format: state_update 'legal_actions' contains malformed actions.",
+          "回放产物格式无效：state_update 的 'legal_actions' 中动作格式错误。",
       };
     }
     if (!hasValidPolicyActions(entry.policy_info)) {
@@ -371,7 +371,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
         ok: false,
         code: REPLAY_ERROR_INVALID_STRUCTURE,
         message:
-          "Invalid artifact format: state_update 'policy_info' contains malformed actions.",
+          "回放产物格式无效：state_update 的 'policy_info' 中动作格式错误。",
       };
     }
     const events = entry.payload.events;
@@ -383,7 +383,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
         ok: false,
         code: REPLAY_ERROR_LEGACY_EVENTS,
         message:
-          "Unsupported legacy TypeScript-engine replay format. Only Rust-engine replay artifacts are supported.",
+          "不支持旧版 TypeScript 引擎回放格式，仅支持 Rust 引擎回放产物。",
       };
     }
     for (const event of events) {
@@ -392,7 +392,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
           ok: false,
           code: REPLAY_ERROR_LEGACY_EVENTS,
           message:
-            "Unsupported legacy TypeScript-engine replay format. Only Rust-engine replay artifacts are supported.",
+            "不支持旧版 TypeScript 引擎回放格式，仅支持 Rust 引擎回放产物。",
         };
       }
       if (!isValidReplayEventPayload(event)) {
@@ -400,7 +400,7 @@ export function validateReplayArtifact(data: unknown): ReplayArtifactValidationR
           ok: false,
           code: REPLAY_ERROR_INVALID_STRUCTURE,
           message:
-            "Invalid artifact format: state_update event contains malformed payload fields.",
+            "回放产物格式无效：state_update 事件中的负载字段格式错误。",
         };
       }
     }
@@ -638,7 +638,7 @@ export function ReplayProvider({ artifact, playerId, artifactName, children }: R
   if (frames.length === 0) {
     return (
       <div className="loading-screen error">
-        <p>No replay frames found</p>
+        <p>未找到回放帧</p>
         <p className="error-message">
           No state_update messages found for player &ldquo;{playerId}&rdquo; in
           this artifact.

@@ -386,8 +386,8 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
 
       mounted.dom.clickButton("coop-propose-open-btn");
       expect(mounted.dom.container.textContent).toContain("Blue City (2, 0)");
-      expect(mounted.dom.container.textContent).toContain("Arythea (You): 2 enemies · Tovak: 1 enemy");
-      expect(mounted.dom.container.textContent).toContain("Arythea (You): 1 enemy · Tovak: 2 enemies");
+      expect(mounted.dom.container.textContent).toContain("艾丽丝娅（你）: 2 个敌人 · 托瓦克: 1 个敌人");
+      expect(mounted.dom.container.textContent).toContain("艾丽丝娅（你）: 1 个敌人 · 托瓦克: 2 个敌人");
 
       mounted.dom.clickButton("coop-distribution-option-1");
       expect(mounted.dom.queryButton("coop-distribution-option-1")?.getAttribute("aria-pressed")).toBe("true");
@@ -400,7 +400,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
       ]);
 
       // 2. Privacy handoff gate: HotseatPassScreen covers player_1's response overlay until Reveal turn
-      expect(mounted.dom.container.textContent).toContain("Pass to Tovak");
+      expect(mounted.dom.container.textContent).toContain("交给 托瓦克");
       expect(mounted.dom.queryButton("coop-accept-btn")).toBeNull();
       expect(mounted.dom.queryButton("coop-decline-btn")).toBeNull();
       // Dispatching any action while HotseatPassScreen is active is blocked by GameProvider
@@ -414,11 +414,11 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
       ).toBe(false);
 
       // 3. Invitee reveals turn -> WaitingOverlay stays suppressed, response dialog appears
-      mounted.dom.clickText("button", "Reveal turn");
-      expect(mounted.dom.container.textContent).not.toContain("Pass to Tovak");
-      expect(mounted.dom.container.textContent).not.toContain("Waiting for");
-      expect(mounted.dom.container.textContent).toContain("Assault Invitation: Blue City (2, 0)");
-      expect(mounted.dom.container.textContent).toContain("Arythea proposes a joint assault");
+      mounted.dom.clickText("button", "亮出回合");
+      expect(mounted.dom.container.textContent).not.toContain("交给 托瓦克");
+      expect(mounted.dom.container.textContent).not.toContain("等待协同攻城回应");
+      expect(mounted.dom.container.textContent).toContain("攻城邀请：Blue City (2, 0)");
+      expect(mounted.dom.container.textContent).toContain("艾丽丝娅 提议");
       expect(mounted.dom.queryButton("coop-accept-btn")).not.toBeNull();
       expect(mounted.dom.queryButton("coop-decline-btn")).not.toBeNull();
 
@@ -430,8 +430,8 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
         action: declineAction,
         epoch: 11,
       });
-      expect(mounted.dom.container.textContent).toContain("Pass to Arythea");
-      mounted.dom.clickText("button", "Reveal turn");
+      expect(mounted.dom.container.textContent).toContain("交给 艾丽丝娅");
+      mounted.dom.clickText("button", "亮出回合");
       expect(mounted.dom.queryButton("coop-propose-open-btn")).not.toBeNull();
       expect(mounted.dom.container.querySelector('[data-testid="cooperative-assault-propose-overlay"]')).toBeNull();
 
@@ -445,7 +445,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
         epoch: 12,
       });
 
-      mounted.dom.clickText("button", "Reveal turn");
+      mounted.dom.clickText("button", "亮出回合");
       mounted.dom.clickButton("coop-accept-btn");
       mounted.flush();
       expect(mounted.sentActions[3]).toEqual({
@@ -454,8 +454,8 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
         epoch: 13,
       });
 
-      expect(mounted.dom.container.textContent).toContain("Pass to Arythea");
-      mounted.dom.clickText("button", "Reveal turn");
+      expect(mounted.dom.container.textContent).toContain("交给 艾丽丝娅");
+      mounted.dom.clickText("button", "亮出回合");
       expect(mounted.getContext()?.state?.combat?.phase).toBe(COMBAT_PHASE_RANGED_SIEGE);
       expect(mounted.dom.queryButton("coop-accept-btn")).toBeNull();
       expect(mounted.dom.queryButton("coop-propose-open-btn")).toBeNull();
@@ -542,14 +542,14 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
     });
 
     try {
-      expect(mounted.dom.container.textContent).toContain("Tovak (You)");
+      expect(mounted.dom.container.textContent).toContain("托瓦克（你）");
       mounted.dom.clickButton("coop-accept-btn");
       mounted.flush();
 
       // Handoff to Goldyx (player_2), hidden behind Pass screen until Reveal turn
-      expect(mounted.dom.container.textContent).toContain("Pass to Goldyx");
-      expect(mounted.dom.container.textContent).not.toContain("Goldyx (You)");
-      expect(mounted.dom.container.textContent).not.toContain("Accepted");
+      expect(mounted.dom.container.textContent).toContain("交给 戈尔迪克斯");
+      expect(mounted.dom.container.textContent).not.toContain("戈尔迪克斯（你）");
+      expect(mounted.dom.container.textContent).not.toContain("已接受");
       // Even if a stale button remains underneath HotseatPassScreen, GameProvider blocks dispatch
       mounted.dom.clickButton("coop-accept-btn");
       expect(mounted.sentActions).toHaveLength(1);
@@ -567,21 +567,21 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
       expect(tabDuringHandoff.defaultPrevented).toBe(false);
       expect(Object.is(document.activeElement, revealBtn)).toBe(true);
 
-      mounted.dom.clickText("button", "Reveal turn");
-      expect(mounted.dom.container.textContent).toContain("Goldyx (You)");
+      mounted.dom.clickText("button", "亮出回合");
+      expect(mounted.dom.container.textContent).toContain("戈尔迪克斯（你）");
       // An accepted invitee keeps their next turn if a later invitee declines
       expect(mounted.dom.container.textContent).toContain(
-        "If all invitees accept, your Round Order token flips and you skip your next turn.",
+        "若所有受邀者接受，你的回合顺序标记将翻转，并跳过你的下一回合。",
       );
       expect(Object.is(document.activeElement, mounted.dom.queryButton("coop-decline-btn"))).toBe(
         true,
       );
       expect(
         mounted.dom.query('[data-testid="coop-participant-player_1"]')?.textContent
-      ).toContain("Accepted");
+      ).toContain("已接受");
       expect(
         mounted.dom.query('[data-testid="coop-participant-player_2"]')?.textContent
-      ).toContain("Awaiting response");
+      ).toContain("等待回应");
     } finally {
       mounted.dispose();
     }
@@ -729,7 +729,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
     });
 
     try {
-      expect(inviteeOnline.dom.container.textContent).not.toContain("Waiting for");
+      expect(inviteeOnline.dom.container.textContent).not.toContain("等待协同攻城回应");
       expect(inviteeOnline.dom.queryButton("coop-accept-btn")).not.toBeNull();
       expect(inviteeOnline.dom.queryButton("coop-decline-btn")).not.toBeNull();
       expect(inviteeOnline.dom.queryButton("coop-cancel-btn")).toBeNull();
@@ -773,7 +773,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
     try {
       expect(idleInviteeOnline.dom.queryButton("coop-accept-btn")).not.toBeNull();
       expect(idleInviteeOnline.dom.queryButton("coop-decline-btn")).not.toBeNull();
-      expect(idleInviteeOnline.dom.container.textContent).not.toContain("Waiting for");
+      expect(idleInviteeOnline.dom.container.textContent).not.toContain("等待协同攻城回应");
 
       idleInviteeOnline.pushServerSnapshot({
         epoch: 51,
@@ -793,7 +793,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
 
       expect(idleInviteeOnline.dom.queryButton("coop-accept-btn")).toBeNull();
       expect(idleInviteeOnline.dom.queryButton("coop-decline-btn")).toBeNull();
-      expect(idleInviteeOnline.dom.container.textContent).toContain("Waiting for arythea's turn...");
+      expect(idleInviteeOnline.dom.container.textContent).toContain("等待 arythea 的回合……");
       expect(idleInviteeOnline.sentActions).toEqual([]);
     } finally {
       idleInviteeOnline.dispose();
@@ -828,8 +828,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
     });
 
     try {
-      expect(uninvitedOnline.dom.container.textContent).toContain(
-        "Waiting for cooperative assault responses..."
+      expect(uninvitedOnline.dom.container.textContent).toContain("等待协同攻城回应……"
       );
       expect(uninvitedOnline.dom.queryButton("coop-accept-btn")).toBeNull();
       expect(uninvitedOnline.dom.queryButton("coop-decline-btn")).toBeNull();
@@ -943,7 +942,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
           garrison: g.garrisonCount,
           actions: g.distributions.map((d) => d.action),
         })),
-    ).toEqual([{ heroes: ["Tovak"], garrison: 3, actions: [resolvedPropose] }]);
+    ).toEqual([{ heroes: ["托瓦克"], garrison: 3, actions: [resolvedPropose] }]);
     expect(
       buildCooperativeAssaultModel(
         { ...replayProposer, pendingCooperativeAssault: undefined },
@@ -1409,7 +1408,7 @@ describe("issue #1254 cooperative assault proposal, response, and cancel flows",
 
       multiCity.dom.clickButton("coop-propose-open-btn");
       multiCity.dom.clickButton("coop-city-option--1,2");
-      expect(multiCity.dom.container.textContent).toContain("Propose Assault: Red City (-1, 2)");
+      expect(multiCity.dom.container.textContent).toContain("提议攻城：Red City (-1, 2)");
 
       // First click sends proposal; second duplicate click before flush is suppressed
       multiCity.dom.clickButton("coop-propose-submit-btn");

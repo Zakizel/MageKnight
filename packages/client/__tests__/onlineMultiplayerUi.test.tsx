@@ -240,9 +240,9 @@ describe("online setup & lobby UI rendering", () => {
       />
     );
 
-    expect(html).toContain("Solo Game");
-    expect(html).toContain("Create Game");
-    expect(html).toContain("Join Game");
+    expect(html).toContain("单人游戏");
+    expect(html).toContain("创建房间");
+    expect(html).toContain("加入房间");
   });
 
   it("renders SetupScreen in create-online mode with multiplayer scenarios", () => {
@@ -254,9 +254,9 @@ describe("online setup & lobby UI rendering", () => {
       />
     );
 
-    expect(html).toContain("Full Conquest");
-    expect(html).toContain("Blitz Conquest");
-    expect(html).not.toContain("First Reconnaissance");
+    expect(html).toContain("完全征服");
+    expect(html).toContain("闪电征服");
+    expect(html).not.toContain("初次侦察");
   });
 
   it("renders JoinGame code entry screen when no lobby is loaded", () => {
@@ -268,9 +268,9 @@ describe("online setup & lobby UI rendering", () => {
       />
     );
 
-    expect(html).toContain("Join Game");
-    expect(html).toContain("Room code or invite link");
-    expect(html).toContain("Find room");
+    expect(html).toContain("加入房间");
+    expect(html).toContain("房间码或邀请链接");
+    expect(html).toContain("查找房间");
   });
 
   it("renders JoinGame hero picker with taken hero disabled", () => {
@@ -295,9 +295,9 @@ describe("online setup & lobby UI rendering", () => {
     );
 
     expect(html).toContain("ABC123");
-    expect(html).toContain("Arythea");
-    expect(html).toContain("Player 1");
-    expect(html).toContain("Player 2 (you)");
+    expect(html).toContain("艾丽丝娅");
+    expect(html).toContain("玩家 1");
+    expect(html).toContain("玩家 2（你）");
     expect(html.match(/aria-disabled="true"/g)).toHaveLength(1);
   });
 
@@ -330,13 +330,13 @@ describe("online setup & lobby UI rendering", () => {
     it("only lets a free hero join", () => {
       const { dom, button, mySeat } = mountJoin(HERO_ARYTHEA);
       try {
-        act(() => button("Arythea").click());
-        expect(button("Join game").disabled).toBe(true);
-        expect(mySeat()).toContain("Choosing a hero");
+        act(() => button("艾丽丝娅").click());
+        expect(button("加入游戏").disabled).toBe(true);
+        expect(mySeat()).toContain("选择英雄");
 
-        act(() => button("Goldyx").click());
-        expect(button("Join game").disabled).toBe(false);
-        expect(mySeat()).toContain("Goldyx");
+        act(() => button("戈尔迪克斯").click());
+        expect(button("加入游戏").disabled).toBe(false);
+        expect(mySeat()).toContain("戈尔迪克斯");
       } finally {
         dom.unmount();
       }
@@ -350,13 +350,13 @@ describe("online setup & lobby UI rendering", () => {
           ? Response.json({ error: "Try again." }, { status: 503 })
           : Response.json({ lobby: lobbyWith(HERO_GOLDYX) })) as typeof fetch;
       try {
-        act(() => button("Goldyx").click());
+        act(() => button("戈尔迪克斯").click());
         await act(async () => {
-          button("Join game").click();
+          button("加入游戏").click();
           await new Promise((resolve) => setTimeout(resolve, 0));
         });
-        expect(mySeat()).toContain("Choosing a hero");
-        expect(button("Join game").disabled).toBe(true);
+        expect(mySeat()).toContain("选择英雄");
+        expect(button("加入游戏").disabled).toBe(true);
         expect(dom.query('[role="alert"]')?.textContent).toBe(
           formatOnlineError(ERR_HERO_ALREADY_TAKEN)
         );
@@ -415,21 +415,21 @@ describe("online setup & lobby UI rendering", () => {
       it("waits for one answer before asking again, so none arrive out of order", async () => {
         const { tick, answer, requests, hostSeat, button, mySeat, stop } = watchRoom();
         try {
-          act(() => button("Goldyx").click());
+          act(() => button("戈尔迪克斯").click());
           tick();
           tick();
           expect(requests).toHaveLength(1);
 
           await answer(0, HERO_TOVAK);
-          expect(hostSeat()).toContain("Tovak");
-          expect(mySeat()).toContain("Goldyx");
+          expect(hostSeat()).toContain("托瓦克");
+          expect(mySeat()).toContain("戈尔迪克斯");
 
           tick();
           expect(requests).toHaveLength(2);
           await answer(1, HERO_GOLDYX);
-          expect(hostSeat()).toContain("Goldyx");
-          expect(mySeat()).toContain("Choosing a hero");
-          expect(button("Join game").disabled).toBe(true);
+          expect(hostSeat()).toContain("戈尔迪克斯");
+          expect(mySeat()).toContain("选择英雄");
+          expect(button("加入游戏").disabled).toBe(true);
         } finally {
           stop();
         }
@@ -443,7 +443,7 @@ describe("online setup & lobby UI rendering", () => {
           tick();
           expect(requests).toHaveLength(2);
           await answer(1, HERO_TOVAK);
-          expect(hostSeat()).toContain("Tovak");
+          expect(hostSeat()).toContain("托瓦克");
         } finally {
           stop();
         }
@@ -476,15 +476,15 @@ describe("online setup & lobby UI rendering", () => {
     );
 
     expect(html).toContain("K9M2PQ");
-    expect(html).toContain("Waiting for one more player");
-    expect(html).toContain("Copy link");
+    expect(html).toContain("等待 一 名玩家加入");
+    expect(html).toContain("复制链接");
     expect(html).toContain("/game/K9M2PQ");
-    expect(html).toContain("Arythea");
-    expect(html).toContain("Player 1");
-    expect(html).toContain("Player 2");
-    expect(html).toContain("Player 3");
-    expect(html).toContain("Choosing a hero");
-    expect(html).toContain("Open seat");
+    expect(html).toContain("艾丽丝娅");
+    expect(html).toContain("玩家 1");
+    expect(html).toContain("玩家 2");
+    expect(html).toContain("玩家 3");
+    expect(html).toContain("选择英雄");
+    expect(html).toContain("空座位");
   });
 
   it("wires LobbyScreen Copy link through writeToClipboard on success, failure, and reset timer", async () => {
@@ -519,20 +519,20 @@ describe("online setup & lobby UI rendering", () => {
     );
 
     try {
-      // Clipboard failure leaves button label at "Copy link" without showing "Copied"
+      // Clipboard failure leaves button label at "复制链接" without showing "已复制"
       setClipboardMock(dom.happyWindow, {
         writeText: async () => Promise.reject(new Error("denied")),
       });
       await act(async () => {
-        const copyBtn = dom.queryAll("button").find((b) => b.textContent?.trim() === "Copy link");
+        const copyBtn = dom.queryAll("button").find((b) => b.textContent?.trim() === "复制链接");
         expect(copyBtn).toBeDefined();
         copyBtn?.click();
         await Promise.resolve();
       });
-      expect(dom.container.textContent).toContain("Copy link");
-      expect(dom.container.textContent).not.toContain("Copied");
+      expect(dom.container.textContent).toContain("复制链接");
+      expect(dom.container.textContent).not.toContain("已复制");
 
-      // Clipboard success copies share URL, updates label to "Copied", and resets after timer
+      // Clipboard success copies share URL, updates label to "已复制", and resets after timer
       let copiedText = "";
       setClipboardMock(dom.happyWindow, {
         writeText: async (text: string) => {
@@ -540,20 +540,20 @@ describe("online setup & lobby UI rendering", () => {
         },
       });
       await act(async () => {
-        const copyBtn = dom.queryAll("button").find((b) => b.textContent?.trim() === "Copy link");
+        const copyBtn = dom.queryAll("button").find((b) => b.textContent?.trim() === "复制链接");
         copyBtn?.click();
         await Promise.resolve();
       });
       expect(copiedText).toContain("/game/K9M2PQ");
-      expect(dom.container.textContent).toContain("Copied");
+      expect(dom.container.textContent).toContain("已复制");
       expect(scheduledTimers).toHaveLength(1);
       expect(scheduledTimers[0]?.ms).toBe(2000);
 
       act(() => {
         scheduledTimers[0]?.fn();
       });
-      expect(dom.container.textContent).toContain("Copy link");
-      expect(dom.container.textContent).not.toContain("Copied");
+      expect(dom.container.textContent).toContain("复制链接");
+      expect(dom.container.textContent).not.toContain("已复制");
     } finally {
       globalThis.setTimeout = origSetTimeout;
       dom.unmount();
@@ -581,8 +581,8 @@ describe("online setup & lobby UI rendering", () => {
         />
       );
 
-    expect(render(fullLobby)).toContain("Room Full");
-    expect(render({ ...fullLobby, status: LOBBY_STATUS_STARTED })).toContain("Game Started");
+    expect(render(fullLobby)).toContain("房间已满");
+    expect(render({ ...fullLobby, status: LOBBY_STATUS_STARTED })).toContain("游戏开始");
   });
 
   it("lets the local player switch to free heroes only, and only while connected", () => {
@@ -612,13 +612,13 @@ describe("online setup & lobby UI rendering", () => {
       dom.queryAll("button").find((b) => b.textContent?.startsWith(name)) as HTMLButtonElement;
 
     try {
-      act(() => hero("Tovak").click());
+      act(() => hero("托瓦克").click());
       expect(picked).toEqual([]);
-      act(() => hero("Goldyx").click());
+      act(() => hero("戈尔迪克斯").click());
       expect(picked).toEqual([HERO_GOLDYX]);
 
       dom.render(lobbyScreen("reconnecting"));
-      expect(hero("Goldyx").disabled).toBe(true);
+      expect(hero("戈尔迪克斯").disabled).toBe(true);
     } finally {
       dom.unmount();
     }
@@ -647,10 +647,10 @@ describe("online setup & lobby UI rendering", () => {
         />
       );
 
-    expect(render([HERO_ARYTHEA, null, null])).toContain("Waiting for two players to pick a hero");
-    expect(render([null, HERO_TOVAK, HERO_GOLDYX])).toContain("Pick your hero");
+    expect(render([HERO_ARYTHEA, null, null])).toContain("等待 两 名玩家选择英雄");
+    expect(render([null, HERO_TOVAK, HERO_GOLDYX])).toContain("选择你的英雄");
 
-    expect(render([HERO_ARYTHEA, null, null])).not.toContain("Invite link");
+    expect(render([HERO_ARYTHEA, null, null])).not.toContain("邀请链接");
   });
 
   it("leaves the lobby when the last pick starts the game", () => {
@@ -676,13 +676,13 @@ describe("online setup & lobby UI rendering", () => {
     });
     try {
       sockets[0]!.open();
-      expect(dom.container.textContent).toContain("Waiting for one player to pick a hero");
+      expect(dom.container.textContent).toContain("等待 一 名玩家选择英雄");
 
       sockets[0]!.deliver({
         type: SERVER_MSG_LOBBY_UPDATE,
         lobby: room(HERO_TOVAK, LOBBY_STATUS_STARTED),
       });
-      expect(dom.container.textContent).toBe("Starting game...");
+      expect(dom.container.textContent).toBe("正在开始游戏……");
     } finally {
       dispose();
     }

@@ -163,13 +163,13 @@ describe("replay artifact boundary validation and format fixtures", () => {
       });
 
       const text = mounted.container.textContent ?? "";
-      expect(text).toContain("The tale opens with Krang.");
-      expect(text).toContain("Krang selected tactic: Early Bird");
-      expect(text).toContain("Round 1, Day: Krang's turn");
-      expect(text).toContain("Krang played March — Move 2");
-      expect(text).toContain("Krang moved to (1, -1)");
-      expect(text).toContain("Krang ended their turn");
-      expect(text).toContain("Round 1 ended");
+      expect(text).toContain("故事从Krang开始。");
+      expect(text).toContain("Krang 选择了战术：Early Bird");
+      expect(text).toContain("轮次1, 白天：Krang的回合");
+      expect(text).toContain("Krang 打出 March — Move 2");
+      expect(text).toContain("Krang 移动到 (1, -1)");
+      expect(text).toContain("Krang 结束了回合");
+      expect(text).toContain("轮次1 结束");
     } finally {
       mounted.unmount();
     }
@@ -186,21 +186,21 @@ describe("replay artifact boundary validation and format fixtures", () => {
     // Frame 1: turnStarted emits turn-change toast
     const f1 = frames[1]!.payload;
     expect(deriveTurnNotification(f1.events ?? [], f1.state!, "player_0")).toEqual({
-      message: "Your turn",
+      message: "你的回合",
       type: NOTIFICATION_TURN_CHANGE,
     });
 
     // Frame 3: turnEnded transitions to currentPlayerId
     const f3 = frames[3]!.payload;
     expect(deriveTurnNotification(f3.events ?? [], f3.state!, "player_0")).toEqual({
-      message: "Your turn",
+      message: "你的回合",
       type: NOTIFICATION_TURN_CHANGE,
     });
 
     // Frame 4: roundEnded emits round-end toast
     const f4 = frames[4]!.payload;
     expect(deriveTurnNotification(f4.events ?? [], f4.state!, "player_0")).toEqual({
-      message: "Round 1 ended",
+      message: "轮次1 结束",
       type: NOTIFICATION_ROUND_END,
     });
   });
@@ -212,7 +212,7 @@ describe("replay artifact boundary validation and format fixtures", () => {
         <ActivityFeed />
       </ReplayProvider>
     );
-    expect(html).toContain("The tale opens with Krang.");
+    expect(html).toContain("故事从Krang开始。");
   });
 
   it("rejects dropped legacy TypeScript-engine replay artifacts with an explicit error", () => {
@@ -238,7 +238,7 @@ describe("replay artifact boundary validation and format fixtures", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.code).toBe(REPLAY_ERROR_LEGACY_EVENTS);
-      expect(result.message).toContain("legacy TypeScript-engine");
+      expect(result.message).toContain("旧版 TypeScript 引擎");
     }
   });
 

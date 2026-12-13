@@ -17,7 +17,7 @@ import { UNIT_HEROES } from "../ids.js";
 
 export const HEROES: UnitDefinition = {
   id: UNIT_HEROES,
-  name: "Heroes",
+  name: "英雄",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,

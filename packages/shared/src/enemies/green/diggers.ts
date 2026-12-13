@@ -6,7 +6,7 @@ export const ENEMY_DIGGERS = "diggers" as const;
 
 export const DIGGERS: EnemyDefinition = {
   id: ENEMY_DIGGERS,
-  name: "Diggers",
+  name: "掘地者",
   color: ENEMY_COLOR_GREEN,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

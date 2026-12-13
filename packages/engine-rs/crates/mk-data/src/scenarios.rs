@@ -224,7 +224,7 @@ fn full_conquest_scoring() -> ScenarioScoringConfig {
             CityConquestModuleConfig {
                 leader_points: 7,
                 participant_points: 4,
-                title_name: "Greatest City Conqueror".to_string(),
+                title_name: "最伟大的征服者".to_string(),
                 title_bonus: 5,
                 title_tied_bonus: 2,
             },
@@ -364,7 +364,7 @@ fn blitz_conquest_scoring() -> ScenarioScoringConfig {
             CityConquestModuleConfig {
                 leader_points: 7,
                 participant_points: 4,
-                title_name: "Greatest City Conqueror".to_string(),
+                title_name: "最伟大的征服者".to_string(),
                 title_bonus: 5,
                 title_tied_bonus: 2,
             },
@@ -506,7 +506,7 @@ fn solo_conquest_scoring() -> ScenarioScoringConfig {
             ScoringModuleConfig::ObjectiveCompletion(ObjectiveCompletionModuleConfig {
                 objectives: vec![ObjectiveConfig {
                     id: OBJECTIVE_CITIES_CONQUERED.to_string(),
-                    description: "Cities conquered".to_string(),
+                    description: "已征服城市".to_string(),
                     points_each: 10,
                     all_completed_bonus: Some(15),
                     every_player_participated_bonus: None,

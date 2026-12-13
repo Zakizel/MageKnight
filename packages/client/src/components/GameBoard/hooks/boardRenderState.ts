@@ -128,7 +128,7 @@ export function planBoardLayerUpdates(
  * Resolve the signatures to commit after a render pass.
  * When enemy rendering was skipped or deferred (flip animation already in
  * flight, or tile-reveal callback still pending), preserve the previous signature
- * so a catch-up or interrupting render pass will still draw enemies.
+ * so a catch-up or interrupting render pass will still draw enemy.
  */
 export function resolvePostRenderMapSignatures(
   prev: MapRenderSignatures | null,

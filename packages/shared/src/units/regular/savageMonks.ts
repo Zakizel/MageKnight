@@ -20,7 +20,7 @@ import { UNIT_SAVAGE_MONKS } from "../ids.js";
 
 export const SAVAGE_MONKS: UnitDefinition = {
   id: UNIT_SAVAGE_MONKS,
-  name: "Savage Monks",
+  name: "野蛮僧侣",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 7,

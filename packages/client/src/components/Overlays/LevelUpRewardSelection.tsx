@@ -49,7 +49,7 @@ function SkillOption({ skillId, onSelect, isFromCommonPool }: SkillOptionProps) 
       />
       <span className="level-up__skill-name">{formatName(skillId)}</span>
       {isFromCommonPool && (
-        <span className="level-up__skill-badge">Common Pool</span>
+        <span className="level-up__skill-badge">公共牌池</span>
       )}
     </button>
   );
@@ -123,12 +123,12 @@ export function LevelUpRewardSelection() {
         {!isAAPhase ? (
           /* Step 1: Skill Selection */
           <section className="level-up__section">
-            <h3 className="level-up__section-title">Choose a Skill</h3>
+            <h3 className="level-up__section-title">选择技能</h3>
 
             {/* Drawn Skills (Primary Options) */}
             {drawnSkills.length > 0 && (
               <div className="level-up__group">
-                <h4 className="level-up__group-title">Your Drawn Skills</h4>
+                <h4 className="level-up__group-title">你抽取的技能</h4>
                 <p className="level-up__group-hint">
                   Pick one of these, or choose from the common pool below
                 </p>
@@ -150,7 +150,7 @@ export function LevelUpRewardSelection() {
               <>
                 <div className="level-up__divider">or</div>
                 <div className="level-up__group">
-                  <h4 className="level-up__group-title">Common Pool</h4>
+                  <h4 className="level-up__group-title">公共牌池</h4>
                   <p className="level-up__group-hint">
                     Choosing from here sends both drawn skills to the common pool and takes the lowest AA
                   </p>
@@ -169,13 +169,13 @@ export function LevelUpRewardSelection() {
             )}
 
             {drawnSkills.length === 0 && commonPoolSkills.length === 0 && (
-              <p className="level-up__empty">No skills available to select.</p>
+              <p className="level-up__empty">没有可选择的技能。</p>
             )}
           </section>
         ) : (
           /* Step 2: AA Selection */
           <section className="level-up__section">
-            <h3 className="level-up__section-title">Choose an Advanced Action</h3>
+            <h3 className="level-up__section-title">选择进阶行动</h3>
             <p className="level-up__section-hint">
               This card will be added to the top of your deed deck
             </p>

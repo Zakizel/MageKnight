@@ -30,7 +30,7 @@ const SORCERERS_STRIP_RESISTANCES = "sorcerers_strip_resistances";
 
 export const SORCERERS: UnitDefinition = {
   id: UNIT_SORCERERS,
-  name: "Sorcerers",
+  name: "术士",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,
@@ -47,14 +47,14 @@ export const SORCERERS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: SORCERERS_STRIP_FORTIFICATION,
-      displayName: "Strip Fortification + Ranged Attack 3",
+      displayName: "移除城防 + 远程攻击 3",
       manaCost: MANA_WHITE,
     },
     // Green mana: Strip resistances from one enemy + Ranged Attack 3
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: SORCERERS_STRIP_RESISTANCES,
-      displayName: "Strip Resistances + Ranged Attack 3",
+      displayName: "移除抗性 + 远程攻击 3",
       manaCost: MANA_GREEN,
     },
   ],

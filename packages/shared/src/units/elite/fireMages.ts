@@ -26,7 +26,7 @@ const FIRE_MAGES_GAIN_MANA_CRYSTAL = "fire_mages_gain_mana_crystal";
 
 export const FIRE_MAGES: UnitDefinition = {
   id: UNIT_FIRE_MAGES,
-  name: "Fire Mages",
+  name: "火焰法师",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,
@@ -42,7 +42,7 @@ export const FIRE_MAGES: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: FIRE_MAGES_GAIN_MANA_CRYSTAL,
-      displayName: "Gain Red Mana + Crystal",
+      displayName: "获得红色法力 + 水晶",
       requiresCombat: false,
     },
   ],

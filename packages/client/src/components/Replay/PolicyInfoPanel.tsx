@@ -46,7 +46,7 @@ export function PolicyInfoPanel() {
       </button>
       <div className="policy-panel__content">
         {currentPolicyInfo == null ? (
-          <div className="policy-panel__oracle">Oracle Frame</div>
+          <div className="policy-panel__oracle">神谕框架</div>
         ) : (
           <>
             <div className="policy-panel__entropy">

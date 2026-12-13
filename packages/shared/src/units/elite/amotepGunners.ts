@@ -21,7 +21,7 @@ import { UNIT_AMOTEP_GUNNERS } from "../ids.js";
 
 export const AMOTEP_GUNNERS: UnitDefinition = {
   id: UNIT_AMOTEP_GUNNERS,
-  name: "Amotep Gunners",
+  name: "阿莫特普炮手",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 8,

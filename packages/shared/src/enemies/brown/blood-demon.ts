@@ -15,7 +15,7 @@ export const ENEMY_BLOOD_DEMON = "blood_demon" as const;
 
 export const BLOOD_DEMON: EnemyDefinition = {
   id: ENEMY_BLOOD_DEMON,
-  name: "Blood Demon",
+  name: "血魔",
   color: ENEMY_COLOR_BROWN,
   attack: 6,
   attackElement: ELEMENT_PHYSICAL,

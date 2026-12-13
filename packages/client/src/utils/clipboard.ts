@@ -36,7 +36,7 @@ export async function writeToClipboard(text: string): Promise<ClipboardWriteResu
       await navigator.clipboard.writeText(text);
       return { ok: true };
     } catch (err) {
-      writeErrorReason = err instanceof Error && err.message ? err.message : "Clipboard write failed.";
+      writeErrorReason = err instanceof Error && err.message ? err.message : "剪贴板写入失败。";
     }
   }
 
@@ -46,6 +46,6 @@ export async function writeToClipboard(text: string): Promise<ClipboardWriteResu
 
   return {
     ok: false,
-    reason: writeErrorReason ?? "Clipboard API is unavailable in this environment.",
+    reason: writeErrorReason ?? "当前环境不支持剪贴板 API。",
   };
 }

@@ -331,7 +331,7 @@ const STRIP_DEFENSES_TEMPLATE: SelectEnemyTemplate = SelectEnemyTemplate {
 // =============================================================================
 
 static PEASANTS: UnitDefinition = UnitDefinition {
-    id: UNIT_PEASANTS, name: "Peasants", level: 1, influence_cost: 4, armor: 3,
+    id: UNIT_PEASANTS, name: "农民", level: 1, influence_cost: 4, armor: 3,
     recruit_sites: &[RecruitSite::Village],
     copies: 3, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -343,7 +343,7 @@ static PEASANTS: UnitDefinition = UnitDefinition {
 };
 
 static FORESTERS: UnitDefinition = UnitDefinition {
-    id: UNIT_FORESTERS, name: "Foresters", level: 1, influence_cost: 5, armor: 4,
+    id: UNIT_FORESTERS, name: "林业者", level: 1, influence_cost: 5, armor: 4,
     recruit_sites: &[RecruitSite::Village],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -360,7 +360,7 @@ static FORESTERS: UnitDefinition = UnitDefinition {
 };
 
 static HERBALIST: UnitDefinition = UnitDefinition {
-    id: UNIT_HERBALIST, name: "Herbalist", level: 1, influence_cost: 3, armor: 2,
+    id: UNIT_HERBALIST, name: "草药师", level: 1, influence_cost: 3, armor: 2,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Monastery],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -371,7 +371,7 @@ static HERBALIST: UnitDefinition = UnitDefinition {
 };
 
 static SCOUTS: UnitDefinition = UnitDefinition {
-    id: UNIT_SCOUTS, name: "Scouts", level: 1, influence_cost: 4, armor: 2,
+    id: UNIT_SCOUTS, name: "斥候", level: 1, influence_cost: 4, armor: 2,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep, RecruitSite::MageTower, RecruitSite::Monastery, RecruitSite::City],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -382,7 +382,7 @@ static SCOUTS: UnitDefinition = UnitDefinition {
 };
 
 static THUGS: UnitDefinition = UnitDefinition {
-    id: UNIT_THUGS, name: "Thugs", level: 1, influence_cost: 5, armor: 5,
+    id: UNIT_THUGS, name: "恶棍", level: 1, influence_cost: 5, armor: 5,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep],
     copies: 2, reversed_reputation: true, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -393,7 +393,7 @@ static THUGS: UnitDefinition = UnitDefinition {
 };
 
 static UTEM_CROSSBOWMEN: UnitDefinition = UnitDefinition {
-    id: UNIT_UTEM_CROSSBOWMEN, name: "Utem Crossbowmen", level: 2, influence_cost: 6, armor: 4,
+    id: UNIT_UTEM_CROSSBOWMEN, name: "乌泰姆弩手", level: 2, influence_cost: 6, armor: 4,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -404,7 +404,7 @@ static UTEM_CROSSBOWMEN: UnitDefinition = UnitDefinition {
 };
 
 static UTEM_GUARDSMEN: UnitDefinition = UnitDefinition {
-    id: UNIT_UTEM_GUARDSMEN, name: "Utem Guardsmen", level: 2, influence_cost: 5, armor: 5,
+    id: UNIT_UTEM_GUARDSMEN, name: "乌泰姆卫兵", level: 2, influence_cost: 5, armor: 5,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -414,7 +414,7 @@ static UTEM_GUARDSMEN: UnitDefinition = UnitDefinition {
 };
 
 static UTEM_SWORDSMEN: UnitDefinition = UnitDefinition {
-    id: UNIT_UTEM_SWORDSMEN, name: "Utem Swordsmen", level: 2, influence_cost: 6, armor: 4,
+    id: UNIT_UTEM_SWORDSMEN, name: "乌泰姆剑士", level: 2, influence_cost: 6, armor: 4,
     recruit_sites: &[RecruitSite::Keep],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -425,7 +425,7 @@ static UTEM_SWORDSMEN: UnitDefinition = UnitDefinition {
 };
 
 static GUARDIAN_GOLEMS: UnitDefinition = UnitDefinition {
-    id: UNIT_GUARDIAN_GOLEMS, name: "Guardian Golems", level: 2, influence_cost: 7, armor: 3,
+    id: UNIT_GUARDIAN_GOLEMS, name: "守护石魔", level: 2, influence_cost: 7, armor: 3,
     recruit_sites: &[RecruitSite::MageTower, RecruitSite::Keep],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -437,7 +437,7 @@ static GUARDIAN_GOLEMS: UnitDefinition = UnitDefinition {
 };
 
 static ILLUSIONISTS: UnitDefinition = UnitDefinition {
-    id: UNIT_ILLUSIONISTS, name: "Illusionists", level: 2, influence_cost: 7, armor: 2,
+    id: UNIT_ILLUSIONISTS, name: "幻术师", level: 2, influence_cost: 7, armor: 2,
     recruit_sites: &[RecruitSite::MageTower, RecruitSite::Monastery],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -448,7 +448,7 @@ static ILLUSIONISTS: UnitDefinition = UnitDefinition {
 };
 
 static SHOCKTROOPS: UnitDefinition = UnitDefinition {
-    id: UNIT_SHOCKTROOPS, name: "Shocktroops", level: 2, influence_cost: 6, armor: 3,
+    id: UNIT_SHOCKTROOPS, name: "突击兵团", level: 2, influence_cost: 6, armor: 3,
     recruit_sites: &[RecruitSite::Keep],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -459,7 +459,7 @@ static SHOCKTROOPS: UnitDefinition = UnitDefinition {
 };
 
 static RED_CAPE_MONKS: UnitDefinition = UnitDefinition {
-    id: UNIT_RED_CAPE_MONKS, name: "Red Cape Monks", level: 2, influence_cost: 7, armor: 4,
+    id: UNIT_RED_CAPE_MONKS, name: "红袍僧侣", level: 2, influence_cost: 7, armor: 4,
     recruit_sites: &[RecruitSite::Monastery],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -471,7 +471,7 @@ static RED_CAPE_MONKS: UnitDefinition = UnitDefinition {
 };
 
 static NORTHERN_MONKS: UnitDefinition = UnitDefinition {
-    id: UNIT_NORTHERN_MONKS, name: "Northern Monks", level: 2, influence_cost: 7, armor: 4,
+    id: UNIT_NORTHERN_MONKS, name: "北方僧侣", level: 2, influence_cost: 7, armor: 4,
     recruit_sites: &[RecruitSite::Monastery],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -483,7 +483,7 @@ static NORTHERN_MONKS: UnitDefinition = UnitDefinition {
 };
 
 static SAVAGE_MONKS: UnitDefinition = UnitDefinition {
-    id: UNIT_SAVAGE_MONKS, name: "Savage Monks", level: 2, influence_cost: 7, armor: 4,
+    id: UNIT_SAVAGE_MONKS, name: "野蛮僧侣", level: 2, influence_cost: 7, armor: 4,
     recruit_sites: &[RecruitSite::Monastery],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -494,7 +494,7 @@ static SAVAGE_MONKS: UnitDefinition = UnitDefinition {
 };
 
 static MAGIC_FAMILIARS: UnitDefinition = UnitDefinition {
-    id: UNIT_MAGIC_FAMILIARS, name: "Magic Familiars", level: 2, influence_cost: 6, armor: 5,
+    id: UNIT_MAGIC_FAMILIARS, name: "魔法使魔", level: 2, influence_cost: 6, armor: 5,
     recruit_sites: &[RecruitSite::Monastery, RecruitSite::MageTower, RecruitSite::MagicalGlade],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: true, is_hero: false,
     abilities: &[
@@ -510,7 +510,7 @@ static MAGIC_FAMILIARS: UnitDefinition = UnitDefinition {
 // =============================================================================
 
 static FIRE_MAGES: UnitDefinition = UnitDefinition {
-    id: UNIT_FIRE_MAGES, name: "Fire Mages", level: 3, influence_cost: 9, armor: 4,
+    id: UNIT_FIRE_MAGES, name: "火焰法师", level: 3, influence_cost: 9, armor: 4,
     recruit_sites: &[RecruitSite::MageTower, RecruitSite::Monastery],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -522,7 +522,7 @@ static FIRE_MAGES: UnitDefinition = UnitDefinition {
 };
 
 static ICE_MAGES: UnitDefinition = UnitDefinition {
-    id: UNIT_ICE_MAGES, name: "Ice Mages", level: 3, influence_cost: 9, armor: 4,
+    id: UNIT_ICE_MAGES, name: "冰霜法师", level: 3, influence_cost: 9, armor: 4,
     recruit_sites: &[RecruitSite::MageTower, RecruitSite::Monastery],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -534,7 +534,7 @@ static ICE_MAGES: UnitDefinition = UnitDefinition {
 };
 
 static FIRE_GOLEMS: UnitDefinition = UnitDefinition {
-    id: UNIT_FIRE_GOLEMS, name: "Fire Golems", level: 3, influence_cost: 8, armor: 4,
+    id: UNIT_FIRE_GOLEMS, name: "火焰石魔", level: 3, influence_cost: 8, armor: 4,
     recruit_sites: &[RecruitSite::Keep, RecruitSite::MageTower],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -545,7 +545,7 @@ static FIRE_GOLEMS: UnitDefinition = UnitDefinition {
 };
 
 static ICE_GOLEMS: UnitDefinition = UnitDefinition {
-    id: UNIT_ICE_GOLEMS, name: "Ice Golems", level: 3, influence_cost: 8, armor: 4,
+    id: UNIT_ICE_GOLEMS, name: "冰霜石魔", level: 3, influence_cost: 8, armor: 4,
     recruit_sites: &[RecruitSite::Keep, RecruitSite::MageTower],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -556,7 +556,7 @@ static ICE_GOLEMS: UnitDefinition = UnitDefinition {
 };
 
 static SORCERERS: UnitDefinition = UnitDefinition {
-    id: UNIT_SORCERERS, name: "Sorcerers", level: 3, influence_cost: 9, armor: 4,
+    id: UNIT_SORCERERS, name: "术士", level: 3, influence_cost: 9, armor: 4,
     recruit_sites: &[RecruitSite::MageTower, RecruitSite::Monastery],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -567,7 +567,7 @@ static SORCERERS: UnitDefinition = UnitDefinition {
 };
 
 static CATAPULTS: UnitDefinition = UnitDefinition {
-    id: UNIT_CATAPULTS, name: "Catapults", level: 3, influence_cost: 9, armor: 4,
+    id: UNIT_CATAPULTS, name: "投石车", level: 3, influence_cost: 9, armor: 4,
     recruit_sites: &[RecruitSite::Keep, RecruitSite::City],
     copies: 3, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -578,7 +578,7 @@ static CATAPULTS: UnitDefinition = UnitDefinition {
 };
 
 static AMOTEP_GUNNERS: UnitDefinition = UnitDefinition {
-    id: UNIT_AMOTEP_GUNNERS, name: "Amotep Gunners", level: 3, influence_cost: 8, armor: 6,
+    id: UNIT_AMOTEP_GUNNERS, name: "阿莫特普炮手", level: 3, influence_cost: 8, armor: 6,
     recruit_sites: &[RecruitSite::Keep, RecruitSite::City],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -589,7 +589,7 @@ static AMOTEP_GUNNERS: UnitDefinition = UnitDefinition {
 };
 
 static AMOTEP_FREEZERS: UnitDefinition = UnitDefinition {
-    id: UNIT_AMOTEP_FREEZERS, name: "Amotep Freezers", level: 3, influence_cost: 8, armor: 6,
+    id: UNIT_AMOTEP_FREEZERS, name: "阿莫特普冷冻者", level: 3, influence_cost: 8, armor: 6,
     recruit_sites: &[RecruitSite::Keep, RecruitSite::City],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -600,7 +600,7 @@ static AMOTEP_FREEZERS: UnitDefinition = UnitDefinition {
 };
 
 static HEROES: UnitDefinition = UnitDefinition {
-    id: UNIT_HEROES, name: "Heroes", level: 3, influence_cost: 9, armor: 5,
+    id: UNIT_HEROES, name: "英雄", level: 3, influence_cost: 9, armor: 5,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep, RecruitSite::City],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -611,7 +611,7 @@ static HEROES: UnitDefinition = UnitDefinition {
 };
 
 static HERO_BLUE: UnitDefinition = UnitDefinition {
-    id: UNIT_HERO_BLUE, name: "Hero (Blue)", level: 3, influence_cost: 9, armor: 4,
+    id: UNIT_HERO_BLUE, name: "英雄（蓝）", level: 3, influence_cost: 9, armor: 4,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep, RecruitSite::City],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: true,
     abilities: &[
@@ -623,7 +623,7 @@ static HERO_BLUE: UnitDefinition = UnitDefinition {
 };
 
 static HERO_RED: UnitDefinition = UnitDefinition {
-    id: UNIT_HERO_RED, name: "Hero (Red)", level: 3, influence_cost: 9, armor: 4,
+    id: UNIT_HERO_RED, name: "英雄（红）", level: 3, influence_cost: 9, armor: 4,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep, RecruitSite::City],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: true,
     abilities: &[
@@ -635,7 +635,7 @@ static HERO_RED: UnitDefinition = UnitDefinition {
 };
 
 static HERO_GREEN: UnitDefinition = UnitDefinition {
-    id: UNIT_HERO_GREEN, name: "Hero (Green)", level: 3, influence_cost: 9, armor: 3,
+    id: UNIT_HERO_GREEN, name: "英雄（绿）", level: 3, influence_cost: 9, armor: 3,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep, RecruitSite::City],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: true,
     abilities: &[
@@ -647,7 +647,7 @@ static HERO_GREEN: UnitDefinition = UnitDefinition {
 };
 
 static HERO_WHITE: UnitDefinition = UnitDefinition {
-    id: UNIT_HERO_WHITE, name: "Hero (White)", level: 3, influence_cost: 9, armor: 6,
+    id: UNIT_HERO_WHITE, name: "英雄（白）", level: 3, influence_cost: 9, armor: 6,
     recruit_sites: &[RecruitSite::Village, RecruitSite::Keep, RecruitSite::City],
     copies: 1, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: true,
     abilities: &[
@@ -659,7 +659,7 @@ static HERO_WHITE: UnitDefinition = UnitDefinition {
 };
 
 static ALTEM_MAGES: UnitDefinition = UnitDefinition {
-    id: UNIT_ALTEM_MAGES, name: "Altem Mages", level: 4, influence_cost: 12, armor: 5,
+    id: UNIT_ALTEM_MAGES, name: "阿尔忒姆法师", level: 4, influence_cost: 12, armor: 5,
     recruit_sites: &[RecruitSite::City],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -672,7 +672,7 @@ static ALTEM_MAGES: UnitDefinition = UnitDefinition {
 };
 
 static ALTEM_GUARDIANS: UnitDefinition = UnitDefinition {
-    id: UNIT_ALTEM_GUARDIANS, name: "Altem Guardians", level: 4, influence_cost: 11, armor: 7,
+    id: UNIT_ALTEM_GUARDIANS, name: "阿尔忒姆守护者", level: 4, influence_cost: 11, armor: 7,
     recruit_sites: &[RecruitSite::City],
     copies: 3, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[
@@ -683,7 +683,7 @@ static ALTEM_GUARDIANS: UnitDefinition = UnitDefinition {
 };
 
 static DELPHANA_MASTERS: UnitDefinition = UnitDefinition {
-    id: UNIT_DELPHANA_MASTERS, name: "Delphana Masters", level: 4, influence_cost: 13, armor: 3,
+    id: UNIT_DELPHANA_MASTERS, name: "德尔法纳大师", level: 4, influence_cost: 13, armor: 3,
     recruit_sites: &[RecruitSite::City],
     copies: 2, reversed_reputation: false, restricted_from_free_recruit: false, is_hero: false,
     abilities: &[

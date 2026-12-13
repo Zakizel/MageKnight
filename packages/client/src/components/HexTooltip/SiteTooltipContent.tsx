@@ -63,7 +63,7 @@ interface GetSiteInfoOptions {
 
 function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo {
   const isNight = timeOfDay === TIME_OF_DAY_NIGHT;
-  // Check if any enemies on this hex are unrevealed
+  // Check if any enemy on this hex are unrevealed
   const hasUnrevealedEnemies = enemies?.some(e => !e.isRevealed) ?? false;
 
   // Get mine color for context (if applicable)
@@ -83,8 +83,8 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
   switch (site.siteType) {
     case SITE_DUNGEON:
       return {
-        name: "Dungeon",
-        fight: "1 Brown Enemy",
+        name: "地牢",
+        fight: "1 个棕色敌人",
         reward: site.isConquered
           ? "Fame only"
           : "Spell (gold/black) or Artifact (color)",
@@ -93,16 +93,16 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
 
     case SITE_TOMB:
       return {
-        name: "Tomb",
-        fight: "1 Red Draconum",
+        name: "墓穴",
+        fight: "1 只红色龙裔",
         reward: site.isConquered ? "Fame only" : "Spell + Artifact",
         special: ["Night rules", "No units"],
       };
 
     case SITE_MONSTER_DEN:
       return {
-        name: "Monster Den",
-        fight: "1 Brown Enemy",
+        name: "兽穴",
+        fight: "1 个棕色敌人",
         reward: (
           <>
             2{" "}
@@ -118,7 +118,7 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
 
     case SITE_SPAWNING_GROUNDS:
       return {
-        name: "Spawning Grounds",
+        name: "孵化场",
         fight: "2 Brown Enemies",
         reward: (
           <>
@@ -129,13 +129,13 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
             <CrystalIcon color="blue" size={16} />
           </>
         ),
-        special: ["Undefeated enemies stay"],
+        special: ["Undefeated enemy stay"],
       };
 
     case SITE_ANCIENT_RUINS:
       return {
-        name: "Ancient Ruins",
-        fight: "Yellow token: Altar or Enemies",
+        name: "古代遗迹",
+        fight: "黄色标记：祭坛或敌人",
         reward: "Varies by token",
         special: ["Altar: Pay 3 mana for 7 Fame"],
       };
@@ -143,14 +143,14 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
     case SITE_KEEP:
       if (site.isConquered) {
         return {
-          name: "Keep",
-          interaction: "Recruit units",
+          name: "保留",
+          interaction: "招募单位",
           special: ["+1 Hand limit (end turn here)"],
         };
       }
       // Unconquered keep
       return {
-        name: "Keep",
+        name: "保留",
         fight: hasUnrevealedEnemies
           ? isNight
             ? "1 Grey enemy (revealed on assault)"
@@ -162,13 +162,13 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
     case SITE_MAGE_TOWER:
       if (site.isConquered) {
         return {
-          name: "Mage Tower",
+          name: "法师塔",
           interaction: "Buy Spells: 7 Influence + mana matching spell",
         };
       }
       // Unconquered mage tower
       return {
-        name: "Mage Tower",
+        name: "法师塔",
         fight: hasUnrevealedEnemies
           ? isNight
             ? "1 Violet enemy (revealed on assault)"
@@ -183,7 +183,7 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
       if (site.isConquered) {
         return {
           name,
-          interaction: "Full city services",
+          interaction: "全城市服务",
         };
       }
       // Unconquered city
@@ -191,7 +191,7 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
         name,
         fight: hasUnrevealedEnemies
           ? isNight
-            ? "City garrison (revealed on assault)"
+            ? "城市驻军（攻城时揭示）"
             : "City garrison"
           : "City garrison",
         special: ["Fortified (Siege required)", "Assault: −1 Reputation"],
@@ -200,7 +200,7 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
 
     case SITE_DEEP_MINE:
       return {
-        name: "Deep Mine",
+        name: "深矿场",
         interaction: (
           <>
             End turn: Gain{" "}
@@ -214,16 +214,16 @@ function getSiteInfo({ site, timeOfDay, enemies }: GetSiteInfoOptions): SiteInfo
 
     case SITE_MAZE:
       return {
-        name: "Maze",
-        fight: "1 Brown Enemy",
-        reward: "Path reward (2/4/6 Move cost)",
+        name: "迷宫",
+        fight: "1 个棕色敌人",
+        reward: "路径奖励（2/4/6 移动消耗）",
         special: ["One unit allowed", "Enemy discarded after"],
       };
 
     case SITE_LABYRINTH:
       return {
-        name: "Labyrinth",
-        fight: "1 Red Draconum",
+        name: "迷宫",
+        fight: "1 只红色龙裔",
         reward: "Path reward + AA (2/4/6 Move)",
         special: ["One unit allowed", "Enemy discarded after"],
       };
@@ -257,7 +257,7 @@ export function SiteTooltipContent({
         <span className="site-tooltip__name">{info.name}</span>
         {site.isConquered && (
           <span className="site-tooltip__status site-tooltip__status--conquered">
-            Conquered
+            已征服
           </span>
         )}
       </div>

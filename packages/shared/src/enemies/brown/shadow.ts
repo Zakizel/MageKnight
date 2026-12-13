@@ -6,7 +6,7 @@ export const ENEMY_SHADOW = "shadow" as const;
 
 export const SHADOW: EnemyDefinition = {
   id: ENEMY_SHADOW,
-  name: "Shadow",
+  name: "暗影",
   color: ENEMY_COLOR_BROWN,
   attack: 4,
   attackElement: ELEMENT_COLD_FIRE,

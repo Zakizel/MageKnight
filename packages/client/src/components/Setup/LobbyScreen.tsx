@@ -30,29 +30,29 @@ const COPY_RESET_MS = 2000;
 function connectionLabel(status: ConnectionStatus | null): string {
   switch (status) {
     case "connected":
-      return "Connected";
+      return "已连接";
     case "reconnecting":
-      return "Reconnecting";
+      return "正在重连";
     case "connecting":
     case null:
-      return "Connecting";
+      return "连接中";
     case "error":
-      return "Connection error";
+      return "连接错误";
     case "disconnected":
-      return "Disconnected";
+      return "已断开";
   }
 }
 
 /** In words, because the title typeface draws the figure 1 like a capital I. */
-const COUNT_WORDS = ["no", "one", "two", "three", "four"] as const;
+const COUNT_WORDS = ["零", "一", "两", "三", "四"] as const;
 
 function getWaitingMessage(lobby: LobbyState, openSeats: number): string {
   if (openSeats > 0) {
-    return `Waiting for ${COUNT_WORDS[openSeats] ?? openSeats} more ${openSeats === 1 ? "player" : "players"}`;
+    return `等待 ${COUNT_WORDS[openSeats] ?? openSeats} 名玩家加入`;
   }
   // The last pick starts the game, so here at least one player is still choosing.
   const choosing = lobby.slots.filter((slot) => slot.heroId === null).length;
-  return `Waiting for ${COUNT_WORDS[choosing] ?? choosing} ${choosing === 1 ? "player" : "players"} to pick a hero`;
+  return `等待 ${COUNT_WORDS[choosing] ?? choosing} 名玩家选择英雄`;
 }
 
 export function LobbyScreen({
@@ -102,11 +102,11 @@ export function LobbyScreen({
     <div className="setup-screen">
       <header className="setup-spine">
         <div className="setup-spine__brand">
-          <b>Mage Knight</b>
-          <span>Online Lobby</span>
+          <b>魔法骑士</b>
+          <span>联机大厅</span>
         </div>
         <p className="setup-spine__room">
-          Room <b>{lobby.gameId}</b>
+          房间 <b>{lobby.gameId}</b>
         </p>
         <div className="setup-spine__context">
           <span className="setup-spine__context-value">
@@ -119,7 +119,7 @@ export function LobbyScreen({
             {connectionLabel(connectionStatus)}
           </span>
           <button type="button" className="setup-button setup-button--ghost" onClick={onLeave}>
-            Leave
+            离开
           </button>
         </div>
       </header>
@@ -130,7 +130,7 @@ export function LobbyScreen({
         <section className="setup-feature">
           <div role="status">
             <h1 className="setup-feature__title">
-              {hasHero ? getWaitingMessage(lobby, openSeats) : "Pick your hero"}
+              {hasHero ? getWaitingMessage(lobby, openSeats) : "选择你的英雄"}
             </h1>
           </div>
           {errorMessage && (
@@ -139,13 +139,12 @@ export function LobbyScreen({
             </div>
           )}
           <p className="setup-feature__premise">
-            The game starts by itself once everyone has a hero. Until then you can switch to any
-            hero nobody has taken.
+            所有人选定英雄后游戏自动开始。在此之前，你可以切换到任何尚未被占用的英雄。
           </p>
           {openSeats > 0 && (
             <div className="setup-lobby__invite">
               <div className="setup-field">
-                <label htmlFor="lobby-invite-link">Invite link</label>
+                <label htmlFor="lobby-invite-link">邀请链接</label>
                 <input
                   id="lobby-invite-link"
                   type="text"
@@ -159,7 +158,7 @@ export function LobbyScreen({
                 className="setup-button setup-button--primary"
                 onClick={handleCopyLink}
               >
-                <span aria-live="polite">{copied ? "Copied" : "Copy link"}</span>
+                <span aria-live="polite">{copied ? "已复制" : "复制链接"}</span>
               </button>
             </div>
           )}

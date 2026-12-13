@@ -20,7 +20,7 @@ import { UNIT_UTEM_CROSSBOWMEN } from "../ids.js";
 
 export const UTEM_CROSSBOWMEN: UnitDefinition = {
   id: UNIT_UTEM_CROSSBOWMEN,
-  name: "Utem Crossbowmen",
+  name: "乌泰姆弩手",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 6,

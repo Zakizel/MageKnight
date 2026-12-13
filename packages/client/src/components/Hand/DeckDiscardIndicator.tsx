@@ -61,7 +61,7 @@ export function DeckDiscardIndicator({ deckCount, discardCount, isHidden }: Deck
       <div className="floating-hand__deck" title={`${deckCount} cards in deck`}>
         <img
           src={assetUrl("atlas/cards/card_back.jpg")}
-          alt="Deck"
+          alt = "牌堆"
           className="floating-hand__deck-image"
         />
         <span className="floating-hand__deck-count">{deckCount}</span>

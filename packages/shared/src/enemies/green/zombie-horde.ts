@@ -7,7 +7,7 @@ export const ENEMY_ZOMBIE_HORDE = "zombie_horde" as const;
 
 export const ZOMBIE_HORDE: EnemyDefinition = {
   id: ENEMY_ZOMBIE_HORDE,
-  name: "Zombie Horde",
+  name: "僵尸大军",
   color: ENEMY_COLOR_GREEN,
   attack: 0, // Multiple attacks - use attacks array
   attackElement: ELEMENT_PHYSICAL,

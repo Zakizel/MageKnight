@@ -189,7 +189,7 @@ export function getEffectColors(
 
 /**
  * Format effect description into label + sublabel for pie menu display.
- * E.g., "Gain blue mana" -> { label: "Blue", sublabel: "Mana" }
+ * E.g., "Gain blue mana" -> { label: "蓝色", sublabel: "Mana" }
  * E.g., "+3 Attack" -> { label: "+3", sublabel: "Attack" }
  */
 export function formatEffectLabel(
@@ -197,7 +197,7 @@ export function formatEffectLabel(
 ): { label: string; sublabel?: string } {
   const desc = description.toLowerCase();
 
-  // Mana effects: "Gain X mana"
+  // Mana effects: "获得 X 法力"
   const manaMatch = desc.match(/gain (\w+) mana/);
   if (manaMatch && manaMatch[1]) {
     const color = manaMatch[1].charAt(0).toUpperCase() + manaMatch[1].slice(1);

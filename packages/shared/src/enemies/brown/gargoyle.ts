@@ -6,7 +6,7 @@ export const ENEMY_GARGOYLE = "gargoyle" as const;
 
 export const GARGOYLE: EnemyDefinition = {
   id: ENEMY_GARGOYLE,
-  name: "Gargoyle",
+  name: "石像鬼",
   color: ENEMY_COLOR_BROWN,
   attack: 5,
   attackElement: ELEMENT_PHYSICAL,

@@ -59,29 +59,29 @@ export interface UnitAbilityMenuProps {
 function formatAbilityTypeName(type: UnitAbilityType): string {
   switch (type) {
     case UNIT_ABILITY_ATTACK:
-      return "Attack";
+      return "攻击";
     case UNIT_ABILITY_BLOCK:
-      return "Block";
+      return "格挡";
     case UNIT_ABILITY_RANGED_ATTACK:
-      return "Ranged Attack";
+      return "远程攻击";
     case UNIT_ABILITY_SIEGE_ATTACK:
-      return "Siege Attack";
+      return "攻城攻击";
     case UNIT_ABILITY_MOVE:
-      return "Move";
+      return "移动";
     case UNIT_ABILITY_INFLUENCE:
-      return "Influence";
+      return "影响力";
     case UNIT_ABILITY_HEAL:
-      return "Heal";
+      return "治疗";
     case UNIT_ABILITY_SWIFT:
-      return "Swift";
+      return "迅捷";
     case UNIT_ABILITY_BRUTAL:
-      return "Brutal";
+      return "残暴";
     case UNIT_ABILITY_POISON:
-      return "Poison";
+      return "中毒";
     case UNIT_ABILITY_PARALYZE:
-      return "Paralyze";
+      return "麻痹";
     default:
-      return "Ability";
+      return "能力";
   }
 }
 
@@ -128,7 +128,7 @@ export function buildUnitAbilityItems(
     if (activation.abilityIndex >= definedAbilities.length) {
       items.push({
         index: activation.abilityIndex,
-        name: `Ability ${activation.abilityIndex + 1}`,
+        name: `能力${activation.abilityIndex + 1}`,
         canActivate: true,
         action: activation.action,
       });
@@ -231,7 +231,7 @@ export function UnitAbilityMenu({
         <button
           className="unit-ability-menu__close"
           onClick={onClose}
-          aria-label="Close"
+          aria-label="关闭"
         >
           ×
         </button>

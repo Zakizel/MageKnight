@@ -7,7 +7,7 @@ export const ENEMY_IRONCLADS = "ironclads" as const;
 
 export const IRONCLADS: EnemyDefinition = {
   id: ENEMY_IRONCLADS,
-  name: "Ironclads",
+  name: "铁甲兵",
   color: ENEMY_COLOR_GREEN,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

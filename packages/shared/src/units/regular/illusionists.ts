@@ -32,7 +32,7 @@ const ILLUSIONISTS_GAIN_WHITE_CRYSTAL = "illusionists_gain_white_crystal";
 
 export const ILLUSIONISTS: UnitDefinition = {
   id: UNIT_ILLUSIONISTS,
-  name: "Illusionists",
+  name: "幻术师",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 7,
@@ -46,14 +46,14 @@ export const ILLUSIONISTS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: ILLUSIONISTS_CANCEL_ATTACK,
-      displayName: "Cancel Enemy Attack",
+      displayName: "取消敌人攻击",
       manaCost: MANA_WHITE,
     },
     // Ability 3: Gain white crystal (free, no combat required)
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: ILLUSIONISTS_GAIN_WHITE_CRYSTAL,
-      displayName: "Gain White Crystal",
+      displayName: "获得白色水晶",
       requiresCombat: false,
     },
   ],

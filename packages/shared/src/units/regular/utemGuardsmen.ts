@@ -15,7 +15,7 @@ import { UNIT_UTEM_GUARDSMEN } from "../ids.js";
 
 export const UTEM_GUARDSMEN: UnitDefinition = {
   id: UNIT_UTEM_GUARDSMEN,
-  name: "Utem Guardsmen",
+  name: "乌泰姆卫兵",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 5,

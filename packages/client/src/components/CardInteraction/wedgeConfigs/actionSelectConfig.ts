@@ -58,7 +58,7 @@ export function buildActionSelectConfig(
   const basicColors = getActionColors("basic", !playability.canPlayBasic);
   wedges.push({
     id: "basic",
-    label: "Basic",
+    label: "基础",
     actionType: "basic",
     disabled: !playability.canPlayBasic,
     color: basicColors.fill,
@@ -111,7 +111,7 @@ export function buildActionSelectConfig(
       const manaColors = color === null ? getActionColors(CARD_ACTION_POWERED, false) : getManaColors(color as ManaColor);
       wedges.push({
         id: `${CARD_ACTION_POWERED}-${color ?? CARD_ACTION_FREE}`,
-        label: "Powered",
+        label: "充能",
         sublabel: color === null ? "Free" : `${capitalize(color)} Mana`,
         actionType: CARD_ACTION_POWERED,
         manaColor: color,
@@ -127,7 +127,7 @@ export function buildActionSelectConfig(
     const poweredColors = getActionColors("powered", !playability.canPlayPowered);
     wedges.push({
       id: "powered",
-      label: "Powered",
+      label: "充能",
       actionType: "powered",
       ...(singleManaColor !== undefined ? { manaColor: singleManaColor } : {}),
       disabled: !playability.canPlayPowered,

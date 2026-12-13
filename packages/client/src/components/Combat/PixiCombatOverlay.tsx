@@ -64,7 +64,7 @@ const SITE_SPRITE_MAP: Record<string, { col: number; row: number }> = {
   deep_mine: { col: 0, row: 1 },
   mine: { col: 0, row: 1 },
 
-  // Rampaging enemies
+  // Rampaging enemy
   orc_marauder: { col: 4, row: 2 },
   draconum: { col: 1, row: 1 },
 
@@ -140,12 +140,12 @@ export function PixiCombatOverlay({ combat }: PixiCombatOverlayProps) {
       return hex.site.siteType;
     }
 
-    // Check for rampaging enemies
+    // Check for rampaging enemy
     if (hex?.rampagingEnemies && hex.rampagingEnemies.length > 0) {
       return hex.rampagingEnemies[0];
     }
 
-    // Fallback: check combat enemies for green tokens (orc marauders)
+    // Fallback: check combat enemy for green tokens (orc marauders)
     if (combat.enemies.length > 0) {
       const greenEnemyIds = [
         "diggers",

@@ -6,7 +6,7 @@ export const ENEMY_SHROUDED_NECROMANCERS = "shrouded_necromancers" as const;
 
 export const SHROUDED_NECROMANCERS: EnemyDefinition = {
   id: ENEMY_SHROUDED_NECROMANCERS,
-  name: "Shrouded Necromancers",
+  name: "蒙纱死灵法师",
   color: ENEMY_COLOR_GREEN,
   attack: 0, // Summoners don't attack directly
   attackElement: ELEMENT_PHYSICAL,

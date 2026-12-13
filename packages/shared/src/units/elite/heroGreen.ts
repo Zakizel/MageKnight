@@ -30,7 +30,7 @@ const HERO_GREEN_HEAL = "hero_green_heal";
 
 export const HERO_GREEN: UnitDefinition = {
   id: UNIT_HERO_GREEN,
-  name: "Hero (Green/Physical)",
+  name: "英雄（绿/物理）",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,
@@ -44,14 +44,14 @@ export const HERO_GREEN: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_GREEN_INFLUENCE_REP,
-      displayName: "Influence 5 (+1 Reputation)",
+      displayName: "影响力 5（+1 声望）",
       requiresCombat: false,
     },
     // (Green Mana) Heal 4
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_GREEN_HEAL,
-      displayName: "Heal 4",
+      displayName: "治疗 4",
       manaCost: MANA_GREEN,
       requiresCombat: false,
     },

@@ -284,26 +284,26 @@ describe("GameOverOverlay & WaitingOverlay game-end behavior", () => {
       expect(dom.query('[data-testid="game-over-objective-banner"]')?.textContent).toBe(
         "Victory — All Cities Conquered!"
       );
-      expect(dom.query('[data-testid="game-over-headline"]')?.textContent).toBe("Tovak Wins!");
+      expect(dom.query('[data-testid="game-over-headline"]')?.textContent).toBe("托瓦克 获胜！");
 
       // Standings sorted by rankings: Tovak (#1, 42), Arythea (#2, 36), Goldyx (#3, 12)
       const standingsRows = dom.queryAll('[data-testid="game-over-standings-table"] tbody tr');
       expect(standingsRows.length).toBe(3);
       expect(standingsRows[0]?.textContent).toContain("#1");
-      expect(standingsRows[0]?.textContent).toContain("Tovak");
-      expect(standingsRows[0]?.textContent).toContain("Winner");
+      expect(standingsRows[0]?.textContent).toContain("托瓦克");
+      expect(standingsRows[0]?.textContent).toContain("胜者");
       expect(standingsRows[0]?.textContent).toContain("42");
       expect(standingsRows[1]?.textContent).toContain("#2");
-      expect(standingsRows[1]?.textContent).toContain("Arythea");
-      expect(standingsRows[1]?.textContent).toContain("You");
+      expect(standingsRows[1]?.textContent).toContain("艾丽丝娅");
+      expect(standingsRows[1]?.textContent).toContain("你");
       expect(standingsRows[1]?.textContent).toContain("36");
 
       // Achievements table shows categories & titles
       const achievementsText =
         dom.query('[data-testid="game-over-achievements-table"]')?.textContent ?? "";
-      expect(achievementsText).toContain("Greatest Knowledge");
+      expect(achievementsText).toContain("最渊博");
       expect(achievementsText).toContain("Title +3");
-      expect(achievementsText).toContain("Greatest Beating");
+      expect(achievementsText).toContain("最强战绩");
       expect(achievementsText).toContain("Title -3");
 
       // CityConquest module shows Tovak's Greatest City Conqueror (+5) + breakdown
@@ -339,22 +339,20 @@ describe("GameOverOverlay & WaitingOverlay game-end behavior", () => {
     );
 
     try {
-      expect(dom.query('[data-testid="game-over-objective-banner"]')?.textContent).toBe(
-        "Game Over — Mission Incomplete"
+      expect(dom.query('[data-testid="game-over-objective-banner"]')?.textContent).toBe("游戏结束 — 任务未完成"
       );
-      expect(dom.query('[data-testid="game-over-headline"]')?.textContent).toBe(
-        "Shared Victory (Tie)"
+      expect(dom.query('[data-testid="game-over-headline"]')?.textContent).toBe("平局（共享胜利）"
       );
       expect(dom.query(".game-over-card__subheadline")?.textContent).toBe(
-        "Arythea & Tovak tied for highest total score"
+        "艾丽丝娅 与 托瓦克 总分并列最高"
       );
 
       // Tied #1 and #1, followed by #3
       const standingsRows = dom.queryAll('[data-testid="game-over-standings-table"] tbody tr');
       expect(standingsRows[0]?.textContent).toContain("#1");
-      expect(standingsRows[0]?.textContent).toContain("Tied");
+      expect(standingsRows[0]?.textContent).toContain("平局");
       expect(standingsRows[1]?.textContent).toContain("#1");
-      expect(standingsRows[1]?.textContent).toContain("Tied");
+      expect(standingsRows[1]?.textContent).toContain("平局");
       expect(standingsRows[2]?.textContent).toContain("#3");
 
       const p0ModText =
@@ -443,7 +441,7 @@ describe("GameOverOverlay & WaitingOverlay game-end behavior", () => {
 
     try {
       expect(dom.query(".waiting-overlay")).not.toBeNull();
-      expect(dom.container.textContent).toContain("Waiting for tovak's turn");
+      expect(dom.container.textContent).toContain("等待 tovak 的回合");
 
       dom.render(
         <GameContext.Provider value={endedCtx}>
@@ -500,14 +498,13 @@ describe("GameOverOverlay & WaitingOverlay game-end behavior", () => {
     );
 
     try {
-      expect(dom.query('[data-testid="game-over-objective-banner"]')?.textContent).toBe(
-        "Game Over — Mission Incomplete"
+      expect(dom.query('[data-testid="game-over-objective-banner"]')?.textContent).toBe("游戏结束 — 任务未完成"
       );
       expect(dom.query('[data-testid="game-over-headline"]')?.textContent).toBe(
-        "Defeat — Arythea"
+        "失败 — 艾丽丝娅"
       );
       const row = dom.query('[data-testid="game-over-standing-player_0"]');
-      expect(row?.textContent).not.toContain("Winner");
+      expect(row?.textContent).not.toContain("胜者");
       expect(row?.classList.contains("game-over-table__row--winner")).toBe(false);
     } finally {
       dom.unmount();

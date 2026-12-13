@@ -45,7 +45,7 @@ export function SparingPowerDecision() {
   return (
     <div className="overlay">
       <div className="overlay__content choice-selection">
-        <h2 className="choice-selection__title">Sparing Power</h2>
+        <h2 className="choice-selection__title">克制之力</h2>
         <p style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}>
           Before your turn, choose to stash a card from your deck,
           or take all stored cards into your hand.
@@ -70,7 +70,7 @@ export function SparingPowerDecision() {
               fontWeight: 600,
               opacity: canStash ? 1 : 0.5,
             }}
-            title={canStash ? "Take top card of deck and store under tactic" : "Deck is empty"}
+            title={canStash ? "取牌库顶牌置于战术下" : "牌库已空"}
           >
             Stash
             <div style={{ fontSize: "0.7rem", fontWeight: 400, marginTop: "0.25rem" }}>
@@ -91,7 +91,7 @@ export function SparingPowerDecision() {
               fontSize: "1rem",
               fontWeight: 600,
             }}
-            title="Take all stored cards into hand (flips tactic)"
+            title="将所有储存牌收入手牌（翻面战术）"
           >
             Take
             <div style={{ fontSize: "0.7rem", fontWeight: 400, marginTop: "0.25rem" }}>

@@ -59,7 +59,7 @@ export function HexCostReductionOverlay() {
           Select Hex for Cost Reduction
         </h2>
         <p style={{ margin: "0 0 0.5rem", color: "#aaa", fontSize: "0.9rem" }}>
-          {player?.pending?.label ?? "Reduces terrain cost for a hex"}
+          {player?.pending?.label ?? "降低某地块的地形费用"}
         </p>
         <p style={{ margin: 0, color: "#888", fontSize: "0.85rem" }}>
           Click a highlighted hex

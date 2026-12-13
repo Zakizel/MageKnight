@@ -155,7 +155,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
     expect(formattedWire).toEqual({
       isWire: true,
       variant: "PlayCardBasic",
-      label: "Play March (basic)",
+      label: "打出 March（基础）",
       rawData: { hand_index: 0, card_id: CARD_MARCH },
     });
 
@@ -272,7 +272,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
 
     try {
       harness.sockets[0]!.open();
-      harness.dom.clickText("button", "Debug");
+      harness.dom.clickText("button", "调试");
 
       expect(harness.dom.query('[data-testid="debug-epoch"]')?.textContent).toBe("3");
       expect(harness.dom.query('[data-testid="debug-round"]')?.textContent).toBe("2 / 6");
@@ -290,31 +290,31 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
         "choice: Choose bonus [2 opts]"
       );
       expect(harness.dom.query('[data-testid="debug-combat"]')?.textContent).toContain(
-        "block (1 enemies, 1 wounds)"
+        "block (1 enemy, 1 wounds)"
       );
 
       const actionsText = harness.dom.query('[data-testid="debug-legal-actions"]')?.textContent ?? "";
-      expect(actionsText).toContain("Play March (basic)");
-      expect(actionsText).toContain("Move to (1,0)");
-      expect(actionsText).toContain("End Turn");
+      expect(actionsText).toContain("打出 March（基础）");
+      expect(actionsText).toContain("移动到 (1,0)");
+      expect(actionsText).toContain("结束回合");
 
       // Filter legal actions via trimmed rawData JSON match (not present in human label) and label match
-      harness.dom.setInputValue('input[aria-label="Filter legal actions"]', '  "hand_index":0  ');
+      harness.dom.setInputValue('input[aria-label="过滤合法行动"]', '  "hand_index":0  ');
       const rawFilteredText =
         harness.dom.query('[data-testid="debug-legal-actions"]')?.textContent ?? "";
-      expect(rawFilteredText).toContain("Play March (basic)");
-      expect(rawFilteredText).not.toContain("Move to (1,0)");
-      expect(rawFilteredText).not.toContain("End Turn");
+      expect(rawFilteredText).toContain("打出 March（基础）");
+      expect(rawFilteredText).not.toContain("移动到 (1,0)");
+      expect(rawFilteredText).not.toContain("结束回合");
       expect(harness.dom.container.textContent).toContain("Legal Actions (1 / 3)");
 
-      harness.dom.setInputValue('input[aria-label="Filter legal actions"]', "march");
+      harness.dom.setInputValue('input[aria-label="过滤合法行动"]', "march");
       const filteredText =
         harness.dom.query('[data-testid="debug-legal-actions"]')?.textContent ?? "";
-      expect(filteredText).toContain("Play March (basic)");
-      expect(filteredText).not.toContain("Move to (1,0)");
+      expect(filteredText).toContain("打出 March（基础）");
+      expect(filteredText).not.toContain("移动到 (1,0)");
       expect(harness.dom.container.textContent).toContain("Legal Actions (1 / 3)");
 
-      harness.dom.setInputValue('input[aria-label="Filter legal actions"]', "");
+      harness.dom.setInputValue('input[aria-label="过滤合法行动"]', "");
       expect(harness.dom.container.textContent).toContain("Legal Actions (3)");
 
       // Log to Console emits DebugReportV1, state, legalActions, and epoch
@@ -368,7 +368,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
 
     try {
       localSeedHarness.sockets[0]!.open();
-      localSeedHarness.dom.clickText("button", "Debug");
+      localSeedHarness.dom.clickText("button", "调试");
       expect(localSeedHarness.dom.query('[data-testid="debug-seed"]')?.textContent).toBe("5555");
 
       let copiedJson = "";
@@ -377,7 +377,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
           copiedJson = text;
         },
       });
-      await clickAsyncButton(localSeedHarness.dom, "Copy Bug Report");
+      await clickAsyncButton(localSeedHarness.dom, "复制错误报告");
       const parsed = JSON.parse(copiedJson) as DebugReportV1;
       expect(parsed.mode).toBe(SESSION_MODE_LOCAL);
       expect(parsed.seed).toBe(5555);
@@ -412,9 +412,8 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
         epoch: 1,
         events: [{ type: RUST_EVENT_GAME_STARTED, seed: 0, hero: HERO_ARYTHEA }],
       });
-      onlineRedactedHarness.dom.clickText("button", "Debug");
-      expect(onlineRedactedHarness.dom.query('[data-testid="debug-seed"]')?.textContent).toBe(
-        "Redacted (online)"
+      onlineRedactedHarness.dom.clickText("button", "调试");
+      expect(onlineRedactedHarness.dom.query('[data-testid="debug-seed"]')?.textContent).toBe("已隐去（联机）"
       );
       expect(onlineRedactedHarness.getCtx()?.seed).toBeNull();
     } finally {
@@ -439,7 +438,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
         epoch: 1,
         events: [{ type: RUST_EVENT_GAME_STARTED, seed: 6789, hero: HERO_ARYTHEA }],
       });
-      onlineSeedHarness.dom.clickText("button", "Debug");
+      onlineSeedHarness.dom.clickText("button", "调试");
       expect(onlineSeedHarness.dom.query('[data-testid="debug-seed"]')?.textContent).toBe("6789");
       expect(onlineSeedHarness.getCtx()?.seed).toBe(6789);
     } finally {
@@ -482,14 +481,14 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
 
     try {
       harness.sockets[0]!.open();
-      harness.dom.clickText("button", "Debug");
+      harness.dom.clickText("button", "调试");
 
       // Send a live action which produces an "action" entry + an "events" entry
       act(() => {
         harness.dom.query('[data-testid="send-test-action"]')?.click();
       });
 
-      harness.dom.clickText("button", "Event Log");
+      harness.dom.clickText("button", "事件日志");
       expect(harness.getCtx()?.sessionMode).toBe(SESSION_MODE_LOCAL);
       expect(harness.getCtx()?.actionLog.map((e) => e.type)).toEqual([
         ACTION_LOG_TYPE_EVENTS,
@@ -598,9 +597,8 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
         events: [{ type: RUST_EVENT_GAME_STARTED, seed: 0, hero: HERO_ARYTHEA }],
       });
 
-      onlineHarness.dom.clickText("button", "Debug");
-      expect(onlineHarness.dom.query('[data-testid="debug-seed"]')?.textContent).toBe(
-        "Redacted (online)"
+      onlineHarness.dom.clickText("button", "调试");
+      expect(onlineHarness.dom.query('[data-testid="debug-seed"]')?.textContent).toBe("已隐去（联机）"
       );
 
       let copiedJson = "";
@@ -609,10 +607,10 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
           copiedJson = text;
         },
       });
-      await clickAsyncButton(onlineHarness.dom, "Copy Bug Report");
+      await clickAsyncButton(onlineHarness.dom, "复制错误报告");
       const copySuccessFeedback = onlineHarness.dom.query('[data-testid="bug-report-feedback"]');
       expect(copySuccessFeedback?.getAttribute("role")).toBe("status");
-      expect(copySuccessFeedback?.textContent).toBe("Copied bug report JSON to clipboard.");
+      expect(copySuccessFeedback?.textContent).toBe("错误报告 JSON 已复制到剪贴板。");
 
       let downloadedJson = "";
       const origCreateObjectURL = globalThis.URL.createObjectURL;
@@ -630,7 +628,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
       try {
         await act(async () => {
           const buttons = onlineHarness.dom.queryAll("button");
-          buttons.find((b) => b.textContent?.trim() === "Download JSON")?.click();
+          buttons.find((b) => b.textContent?.trim() === "下载 JSON")?.click();
           await Promise.resolve();
         });
       } finally {
@@ -712,7 +710,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
 
     try {
       hotseatHarness.sockets[0]!.open();
-      hotseatHarness.dom.clickText("button", "Debug");
+      hotseatHarness.dom.clickText("button", "调试");
 
       act(() => {
         hotseatHarness.dom.query('[data-testid="send-test-action"]')?.click();
@@ -726,7 +724,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
           preContinueJson = text;
         },
       });
-      await clickAsyncButton(hotseatHarness.dom, "Copy Bug Report");
+      await clickAsyncButton(hotseatHarness.dom, "复制错误报告");
       expect(preContinueJson).not.toContain("secret_p1_card");
       expect(preContinueJson).not.toContain("secret_handoff_event");
       expect(preContinueJson).not.toContain("pendingHotseatUpdate");
@@ -756,7 +754,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
           postContinueJson = text;
         },
       });
-      await clickAsyncButton(hotseatHarness.dom, "Copy Bug Report");
+      await clickAsyncButton(hotseatHarness.dom, "复制错误报告");
       expect(postContinueJson).toContain("secret_p1_card");
       expect(postContinueJson).toContain("secret_handoff_event");
     } finally {
@@ -864,14 +862,14 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
     );
 
     try {
-      dom.clickText("button", "Debug");
+      dom.clickText("button", "调试");
 
       expect(dom.query('[data-testid="debug-seed"]')?.textContent).toBe("9001");
       const actionsText = dom.query('[data-testid="debug-legal-actions"]')?.textContent ?? "";
       expect(actionsText).toContain(debugActionStr);
       expect(actionsText).toContain('{"Move":{}}');
       expect(actionsText).toContain("Display-only (replay)");
-      expect(actionsText).not.toContain("Play Card Basic");
+      expect(actionsText).not.toContain("打出 卡牌 基础");
 
       // Exported replay report includes replay metadata and mode="replay"
       let copiedJson = "";
@@ -880,7 +878,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
           copiedJson = text;
         },
       });
-      await clickAsyncButton(dom, "Copy Bug Report");
+      await clickAsyncButton(dom, "复制错误报告");
       const report = JSON.parse(copiedJson) as DebugReportV1;
       expect(report.mode).toBe(SESSION_MODE_REPLAY);
       expect(report.connectionStatus).toBeNull();
@@ -894,14 +892,13 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
       });
 
       // Frame 0: Event Log shows only frame 0's batch; future frames stay out of the log
-      dom.clickText("button", "Event Log");
+      dom.clickText("button", "事件日志");
       expect(dom.query('[data-testid="event-log-stats"]')?.textContent).toContain(
         "1 entries (0 actions, 1 event batches)"
       );
-      expect(dom.query('[data-testid="event-log-stats"]')?.textContent).toContain(
-        "Read-only replay"
+      expect(dom.query('[data-testid="event-log-stats"]')?.textContent).toContain("只读回放"
       );
-      const clearBtn = dom.queryAll("button").find((b) => b.textContent?.trim() === "Clear") as
+      const clearBtn = dom.queryAll("button").find((b) => b.textContent?.trim() === "清除") as
         | HTMLButtonElement
         | undefined;
       expect(clearBtn?.disabled).toBe(true);
@@ -968,7 +965,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
     );
 
     try {
-      largeDom.clickText("button", "Debug");
+      largeDom.clickText("button", "调试");
       expect(largeDom.query('[data-testid="debug-seed"]')?.textContent).toBe("8888");
       largeDom.clickButton("replay-jump-end");
       expect(ctxRef.current?.actionLog).toHaveLength(ACTION_LOG_MAX_ENTRIES);
@@ -997,11 +994,11 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
 
     try {
       harness.sockets[0]!.open();
-      harness.dom.clickText("button", "Debug");
+      harness.dom.clickText("button", "调试");
 
       // Case 0: writeText rejects, execCommand("copy") fallback copies selected textarea value & removes element
       setClipboardMock(harness.dom.happyWindow, {
-        writeText: async () => Promise.reject(new Error("Clipboard permission denied")),
+        writeText: async () => Promise.reject(new Error("剪贴板权限被拒绝")),
       });
       let copiedTextareaValue = "";
       let selectedAll = false;
@@ -1036,32 +1033,32 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
       });
 
       // Case 1: navigator.clipboard.writeText rejects and no fallback succeeds
-      await clickAsyncButton(harness.dom, "Copy Bug Report");
+      await clickAsyncButton(harness.dom, "复制错误报告");
 
       const reportFeedback = harness.dom.query('[data-testid="bug-report-feedback"]');
       expect(reportFeedback?.getAttribute("role")).toBe("alert");
-      expect(reportFeedback?.textContent).toContain("Clipboard permission denied");
-      expect(reportFeedback?.textContent).toContain("Download JSON");
+      expect(reportFeedback?.textContent).toContain("剪贴板权限被拒绝");
+      expect(reportFeedback?.textContent).toContain("下载 JSON");
 
       // Case 2: navigator.clipboard is undefined
       setClipboardMock(harness.dom.happyWindow, undefined);
-      await clickAsyncButton(harness.dom, "Copy Bug Report");
+      await clickAsyncButton(harness.dom, "复制错误报告");
 
       const missingFeedback = harness.dom.query('[data-testid="bug-report-feedback"]');
       expect(missingFeedback?.getAttribute("role")).toBe("alert");
-      expect(missingFeedback?.textContent).toContain("Clipboard API is unavailable");
+      expect(missingFeedback?.textContent).toContain("当前环境不支持剪贴板 API");
 
       // Case 3: EventLogTab Copy Log rejection and success feedback
       setClipboardMock(harness.dom.happyWindow, {
-        writeText: async () => Promise.reject(new Error("Log copy denied")),
+        writeText: async () => Promise.reject(new Error("日志复制被拒绝")),
       });
-      harness.dom.clickText("button", "Event Log");
+      harness.dom.clickText("button", "事件日志");
       await clickAsyncButton(harness.dom, "Copy Log");
 
       const logFeedback = harness.dom.query('[data-testid="event-log-copy-feedback"]');
       expect(logFeedback?.getAttribute("role")).toBe("alert");
-      expect(logFeedback?.textContent).toContain("Log copy denied");
-      expect(logFeedback?.textContent).toContain("Download JSON");
+      expect(logFeedback?.textContent).toContain("日志复制被拒绝");
+      expect(logFeedback?.textContent).toContain("下载 JSON");
 
       let copiedLogText = "";
       setClipboardMock(harness.dom.happyWindow, {
@@ -1073,7 +1070,7 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
 
       const logSuccessFeedback = harness.dom.query('[data-testid="event-log-copy-feedback"]');
       expect(logSuccessFeedback?.getAttribute("role")).toBe("status");
-      expect(logSuccessFeedback?.textContent).toBe("Copied event log to clipboard.");
+      expect(logSuccessFeedback?.textContent).toBe("事件日志已复制到剪贴板。");
       expect(copiedLogText).toContain("gameStarted");
     } finally {
       harness.dispose();
@@ -1098,10 +1095,10 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
 
     try {
       harness.sockets[0]!.open();
-      harness.dom.clickText("button", "Debug");
+      harness.dom.clickText("button", "调试");
 
       // DisplayTab toggles
-      harness.dom.clickText("button", "Display");
+      harness.dom.clickText("button", "显示");
       expect(harness.getDisplaySettings()).toEqual({
         showCoordinates: false,
         showBoundaryEdges: false,
@@ -1122,12 +1119,12 @@ describe("Issue #1214: Read-only Rust Diagnostics Debug Panel", () => {
       });
 
       // AudioTab renders intact
-      harness.dom.clickText("button", "Audio");
+      harness.dom.clickText("button", "音频");
       const panelText = harness.dom.query('[data-testid="debug-panel"]')?.textContent ?? "";
-      expect(panelText).toContain("Sound Effects");
-      expect(panelText).toContain("Ambient Music");
-      expect(panelText).toContain("Mute");
-      expect(panelText).toContain("Play All");
+      expect(panelText).toContain("音效");
+      expect(panelText).toContain("环境音乐");
+      expect(panelText).toContain("静音");
+      expect(panelText).toContain("全部打出");
 
       // Drive keyboard navigation from actual DOM focus
       const sendKeyFromFocusedTab = (key: string) => {

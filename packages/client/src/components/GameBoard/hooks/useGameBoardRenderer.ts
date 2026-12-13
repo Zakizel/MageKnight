@@ -246,7 +246,7 @@ export function useGameBoardRenderer({
     backgroundRef.current.setNight(timeOfDay === TIME_OF_DAY_NIGHT);
   }, [isInitialized, timeOfDay, backgroundRef]);
 
-  // Map render effect: only re-runs when map structure, tiles, slots, enemies, or shields actually change
+  // Map render effect: only re-runs when map structure, tiles, slots, enemy, or shields actually change
   useEffect(() => {
     const currentMap = latestMapRef.current;
     if (!isInitialized || !currentMap || !layersRef.current || !worldRef.current) return;
@@ -344,7 +344,7 @@ export function useGameBoardRenderer({
         steps: [
           {
             id: "pan-to-tile",
-            description: "Pan camera to new tile",
+            description: "视角移到新地块",
             duration: newTilePosition ? CAMERA_PAN_DURATION : 0,
             execute: () => {
               if (newTilePosition) {
@@ -354,13 +354,13 @@ export function useGameBoardRenderer({
           },
           {
             id: "tile-animation",
-            description: "Tile reveal animation (tracer + drop + enemies)",
+            description: "地块揭示动画（轨迹 + 落子 + 敌人）",
             duration: EXPLORATION_TOTAL_DURATION,
             execute: () => {},
           },
           {
             id: "pan-to-hero",
-            description: "Pan camera back to hero",
+            description: "视角回到英雄",
             duration: heroPixelPosition ? CAMERA_PAN_DURATION : 0,
             execute: () => {
               if (heroPixelPosition) {

@@ -18,18 +18,18 @@ export function HotseatPassScreen({
   return (
     <div className="hotseat-pass" role="dialog" aria-modal="true" aria-labelledby="hotseat-pass-title">
       <div className="hotseat-pass__panel">
-        <p className="hotseat-pass__eyebrow">Hotseat handoff</p>
+        <p className="hotseat-pass__eyebrow">热座交接</p>
         <h2 id="hotseat-pass-title" className="hotseat-pass__title">
-          Pass to {heroName}
+          交给 {heroName}
         </h2>
         <p className="hotseat-pass__copy">
-          Private cards stay covered until the next player is ready.
+          私有手牌在下一位玩家就绪前保持盖住。
         </p>
-        <div className="hotseat-pass__seat" aria-label={`Active seat ${seatLabel}`}>
+        <div className="hotseat-pass__seat" aria-label={`当前座位 ${seatLabel}`}>
           {seatLabel}
         </div>
         <button type="button" className="hotseat-pass__button" onClick={onContinue} autoFocus>
-          Reveal turn
+          亮出回合
         </button>
       </div>
     </div>

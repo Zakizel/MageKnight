@@ -21,7 +21,7 @@ const UTEM_SWORDSMEN_ATTACK_OR_BLOCK_WOUND = "utem_swordsmen_attack_or_block_wou
 
 export const UTEM_SWORDSMEN: UnitDefinition = {
   id: UNIT_UTEM_SWORDSMEN,
-  name: "Utem Swordsmen",
+  name: "乌泰姆剑士",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 6,
@@ -35,7 +35,7 @@ export const UTEM_SWORDSMEN: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: UTEM_SWORDSMEN_ATTACK_OR_BLOCK_WOUND,
-      displayName: "Attack 6 OR Block 6 (wound self)",
+      displayName: "攻击 6 或 格挡 6（自身受创）",
     },
   ],
   copies: 2,

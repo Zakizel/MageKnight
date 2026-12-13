@@ -172,9 +172,9 @@ export function PixiCardSelectionOverlay({
     const count = selectedIndicesRef.current.size;
     let label: string;
     if (minSelect === maxSelect) {
-      label = `Select ${minSelect} card${minSelect !== 1 ? "s" : ""} (${count} selected)`;
+      label = `选择${minSelect} card${minSelect !== 1 ? "s" : ""} (${count} selected)`;
     } else {
-      label = `Select ${minSelect}-${maxSelect} cards (${count} selected)`;
+      label = `选择${minSelect}-${maxSelect} cards (${count} selected)`;
     }
     text.text = label;
   }, [minSelect, maxSelect]);
@@ -314,9 +314,9 @@ export function PixiCardSelectionOverlay({
     // === Selection info ===
     let infoLabel: string;
     if (minSelect === maxSelect) {
-      infoLabel = `Select ${minSelect} card${minSelect !== 1 ? "s" : ""} (0 selected)`;
+      infoLabel = `选择${minSelect} card${minSelect !== 1 ? "s" : ""} (0 selected)`;
     } else {
-      infoLabel = `Select ${minSelect}-${maxSelect} cards (0 selected)`;
+      infoLabel = `选择${minSelect}-${maxSelect} cards (0 selected)`;
     }
 
     const infoText = new Text({
@@ -462,7 +462,7 @@ export function PixiCardSelectionOverlay({
     } else {
       // Empty state
       const emptyText = new Text({
-        text: "No cards available to select.",
+        text: "没有可选择的牌。",
         style: {
           fontFamily: "Arial, sans-serif",
           fontSize: 14,
@@ -482,13 +482,13 @@ export function PixiCardSelectionOverlay({
     const buttons: { label: string; isPrimary: boolean; onClick: () => void }[] = [];
 
     if (onUndo) {
-      buttons.push({ label: "Cancel", isPrimary: false, onClick: () => onUndoRef.current?.() });
+      buttons.push({ label: "取消", isPrimary: false, onClick: () => onUndoRef.current?.() });
     }
     if (canSkip && onSkip) {
       buttons.push({ label: skipText, isPrimary: false, onClick: () => onSkipRef.current?.() });
     }
     buttons.push({
-      label: "Confirm",
+      label: "确认",
       isPrimary: true,
       onClick: () => {
         const count = selectedIndicesRef.current.size;

@@ -6,7 +6,7 @@ export const ENEMY_FIRE_DRAGON = "fire_dragon" as const;
 
 export const FIRE_DRAGON: EnemyDefinition = {
   id: ENEMY_FIRE_DRAGON,
-  name: "Fire Dragon",
+  name: "火焰巨龙",
   color: ENEMY_COLOR_RED,
   attack: 9,
   attackElement: ELEMENT_FIRE,

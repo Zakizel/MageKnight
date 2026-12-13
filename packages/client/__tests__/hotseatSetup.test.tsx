@@ -88,8 +88,8 @@ describe("hotseat setup", () => {
       <HotseatPassScreen playerId="player_1" hero="tovak" onContinue={() => {}} />
     );
 
-    expect(html).toContain("Pass to Tovak");
-    expect(html).toContain("Reveal turn");
+    expect(html).toContain("交给 托瓦克");
+    expect(html).toContain("亮出回合");
   });
 
   it("gates available heroes by enabled expansions", () => {
@@ -165,7 +165,7 @@ function mountPartyStep(scenarioFilter: SetupScenarioFilter = SETUP_FILTER_HOTSE
     />
   );
   const controls = setupControls(dom);
-  controls.click("Take your seats");
+  controls.click("入座");
   return { dom, launched, ...controls };
 }
 
@@ -173,10 +173,10 @@ describe("solo party step", () => {
   it("launches with the hero picked last", () => {
     const { dom, click, launched } = mountPartyStep(SETUP_FILTER_SOLO);
     try {
-      click("Arythea");
-      click("Tovak");
-      click("Review the muster");
-      click("March out");
+      click("艾丽丝娅");
+      click("托瓦克");
+      click("查看队伍");
+      click("出征");
       expect(launched.map((config) => config.heroIds)).toEqual([[HERO_TOVAK]]);
     } finally {
       dom.unmount();
@@ -192,14 +192,14 @@ describe("solo party step", () => {
         button(label).dispatchEvent(new MouseEvent(type, { bubbles: true }) as unknown as Event);
       });
     try {
-      act(() => button("Goldyx").focus());
-      expect(introduced()).toBe("Goldyx");
-      pointer("mouseover", "Tovak");
-      expect(introduced()).toBe("Tovak");
-      pointer("mouseout", "Tovak");
-      expect(introduced()).toBe("Goldyx");
-      act(() => button("Goldyx").blur());
-      expect(introduced()).toBe("Arythea");
+      act(() => button("戈尔迪克斯").focus());
+      expect(introduced()).toBe("戈尔迪克斯");
+      pointer("mouseover", "托瓦克");
+      expect(introduced()).toBe("托瓦克");
+      pointer("mouseout", "托瓦克");
+      expect(introduced()).toBe("戈尔迪克斯");
+      act(() => button("戈尔迪克斯").blur());
+      expect(introduced()).toBe("艾丽丝娅");
     } finally {
       dom.unmount();
     }
@@ -219,18 +219,18 @@ describe("creating an online room", () => {
     const dom = mountInDom(screen(false));
     const { button, click } = setupControls(dom);
     try {
-      click("Choose your hero");
-      click("Goldyx");
-      click("Create room");
+      click("选择你的英雄");
+      click("戈尔迪克斯");
+      click("创建房间");
       expect(requested.map((params) => params.heroId)).toEqual([HERO_GOLDYX]);
 
       dom.render(screen(true));
-      expect(button("Tovak").disabled).toBe(true);
-      expect(button("IAdventure").disabled).toBe(true);
+      expect(button("托瓦克").disabled).toBe(true);
+      expect(button("I冒险").disabled).toBe(true);
 
       dom.render(screen(false));
-      expect(button("Tovak").disabled).toBe(false);
-      expect(button("IAdventure").disabled).toBe(false);
+      expect(button("托瓦克").disabled).toBe(false);
+      expect(button("I冒险").disabled).toBe(false);
     } finally {
       dom.unmount();
     }
@@ -241,11 +241,11 @@ describe("hotseat party step", () => {
   it("lets the last player switch hero once every seat is filled", () => {
     const { dom, click, launched } = mountPartyStep();
     try {
-      click("Goldyx");
-      click("Tovak");
-      click("Arythea");
-      click("Review the muster");
-      click("March out");
+      click("戈尔迪克斯");
+      click("托瓦克");
+      click("艾丽丝娅");
+      click("查看队伍");
+      click("出征");
       expect(launched.map((config) => config.heroIds)).toEqual([[HERO_GOLDYX, HERO_ARYTHEA]]);
     } finally {
       dom.unmount();
@@ -255,12 +255,12 @@ describe("hotseat party step", () => {
   it("keeps the same player choosing when the current step is clicked", () => {
     const { dom, click, launched } = mountPartyStep();
     try {
-      click("Goldyx");
-      click("Tovak");
-      click("IIParty");
-      click("Arythea");
-      click("Review the muster");
-      click("March out");
+      click("戈尔迪克斯");
+      click("托瓦克");
+      click("II队伍");
+      click("艾丽丝娅");
+      click("查看队伍");
+      click("出征");
       expect(launched.map((config) => config.heroIds)).toEqual([[HERO_GOLDYX, HERO_ARYTHEA]]);
     } finally {
       dom.unmount();
@@ -271,13 +271,13 @@ describe("hotseat party step", () => {
     const { dom, button, click } = mountPartyStep();
     const introduced = () => dom.query("h1")?.textContent;
     try {
-      click("Goldyx");
-      click("Tovak");
-      expect(introduced()).toBe("Tovak");
-      act(() => button("Player 1").focus());
-      expect(introduced()).toBe("Goldyx");
-      act(() => button("Player 1").blur());
-      expect(introduced()).toBe("Tovak");
+      click("戈尔迪克斯");
+      click("托瓦克");
+      expect(introduced()).toBe("托瓦克");
+      act(() => button("玩家 1").focus());
+      expect(introduced()).toBe("戈尔迪克斯");
+      act(() => button("玩家 1").blur());
+      expect(introduced()).toBe("托瓦克");
     } finally {
       dom.unmount();
     }
@@ -286,12 +286,12 @@ describe("hotseat party step", () => {
   it("keeps the keyboard on a seat after clearing it", () => {
     const { dom, button, click } = mountPartyStep();
     try {
-      click("Goldyx");
-      click("Tovak");
-      act(() => button("Clear Player 1's hero").focus());
-      click("Clear Player 1's hero");
-      expect(document.activeElement?.textContent).toStartWith("Player 1");
-      expect(dom.query("h1")?.textContent).toBe("Arythea");
+      click("戈尔迪克斯");
+      click("托瓦克");
+      act(() => button("清除玩家 1的英雄").focus());
+      click("清除玩家 1的英雄");
+      expect(document.activeElement?.textContent).toStartWith("玩家 1");
+      expect(dom.query("h1")?.textContent).toBe("艾丽丝娅");
     } finally {
       dom.unmount();
     }
@@ -300,17 +300,17 @@ describe("hotseat party step", () => {
   it("locks the March step again when a seat is cleared", () => {
     const { dom, button, click } = mountPartyStep();
     try {
-      click("Goldyx");
-      click("Tovak");
-      click("Review the muster");
-      click("IIParty");
-      expect(button("IIIMarch").disabled).toBe(false);
+      click("戈尔迪克斯");
+      click("托瓦克");
+      click("查看队伍");
+      click("II队伍");
+      expect(button("III出征").disabled).toBe(false);
 
-      click("Clear Player 1's hero");
-      expect(button("IIIMarch").disabled).toBe(true);
+      click("清除玩家 1的英雄");
+      expect(button("III出征").disabled).toBe(true);
 
-      click("Norowas");
-      expect(button("IIIMarch").disabled).toBe(false);
+      click("诺罗瓦斯");
+      expect(button("III出征").disabled).toBe(false);
     } finally {
       dom.unmount();
     }

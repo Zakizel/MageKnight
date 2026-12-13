@@ -54,7 +54,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
     const action = info.beginInteractionAction;
     items.push({
       id: "interact",
-      label: "Interact with Site",
+      label: "与地点互动",
       icon: "\u{1F91D}", // Handshake
       shortcut: "I",
       className: "site-action-list__item--interact",
@@ -67,7 +67,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
     const action = info.enterAction;
     items.push({
       id: "enter",
-      label: "Enter Site",
+      label: "进入地点",
       icon: "\u2694\uFE0F", // Crossed swords
       shortcut: "E",
       className: "site-action-list__item--enter",
@@ -79,11 +79,11 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
   if (info.canHealAtSite) {
     const hasHero = info.healOptions.length > 0;
     const hasUnits = info.healUnitSiteActions.length > 0;
-    let label = "Heal...";
+    let label = "治疗……";
     if (hasHero && hasUnits) {
-      label = "Heal Hero / Units...";
+      label = "治疗英雄/单位……";
     } else if (hasUnits) {
-      label = "Heal Units...";
+      label = "治疗单位……";
     } else if (hasHero) {
       const maxHeal = info.healOptions[info.healOptions.length - 1]!;
       label = `Heal (up to ${maxHeal.healing} wound${maxHeal.healing > 1 ? "s" : ""})...`;
@@ -102,7 +102,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
   if (info.recruitActions.length > 0) {
     items.push({
       id: "recruit",
-      label: "Recruit Unit",
+      label: "招募单位",
       icon: "\u{1F6E1}\uFE0F", // Shield
       shortcut: "R",
       className: "site-action-list__item--recruit",
@@ -138,7 +138,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
   if (info.buyCityAAActions.length > 0 || info.canBuyCityAAFromDeck) {
     items.push({
       id: "buyCityAA",
-      label: "Buy Advanced Action",
+      label: "购买进阶行动",
       icon: "\u{1F4DA}", // Books
       shortcut: "T",
       className: "site-action-list__item--buy-aa",
@@ -151,7 +151,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
     const action = info.buyArtifactAction;
     items.push({
       id: "buyArtifact",
-      label: "Buy Artifact (12 Inf)",
+      label: "购买神器（12 影响力）",
       icon: "\u{2728}", // Sparkles
       shortcut: "A",
       className: "site-action-list__item--buy-artifact",
@@ -164,7 +164,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
     const action = info.addEliteAction;
     items.push({
       id: "addElite",
-      label: "Add Elite to Offer (2 Inf)",
+      label: "将精英加入报价（2 影响力）",
       icon: "\u{1F6E1}\uFE0F", // Shield
       shortcut: "U",
       className: "site-action-list__item--recruit",
@@ -177,7 +177,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
     const action = info.burnAction;
     items.push({
       id: "burn",
-      label: "Burn Monastery",
+      label: "焚毁修道院",
       icon: "\u{1F525}", // Fire
       shortcut: "B",
       className: "site-action-list__item--burn",
@@ -190,7 +190,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
     const action = info.plunderAction;
     items.push({
       id: "plunder",
-      label: "Plunder Village",
+      label: "劫掠村庄",
       icon: "\u{1F4B0}", // Money bag
       shortcut: "P",
       className: "site-action-list__item--plunder",
@@ -201,7 +201,7 @@ function buildActionItems(info: SiteActionInfo): ActionItem[] {
   // Always show Details option
   items.push({
     id: "details",
-    label: "Details",
+    label: "详情",
     icon: "\u{1F4CB}", // Clipboard
     shortcut: "D",
     className: "site-action-list__item--details",

@@ -116,7 +116,7 @@ export function buildOfferPaneCards(
         return {
           id: unitId,
           canAcquire: true,
-          acquireLabel: "Select",
+          acquireLabel: "选择",
           isElite,
           onAcquire: () => sendAction(unitRewardOpt.action),
         };
@@ -163,7 +163,7 @@ export function buildOfferPaneCards(
         return {
           id: spellId,
           canAcquire: true,
-          acquireLabel: "Select",
+          acquireLabel: "选择",
           onAcquire: () => sendAction(rewardOpt.action),
         };
       }
@@ -202,7 +202,7 @@ export function buildOfferPaneCards(
         return {
           id: aaId,
           canAcquire: true,
-          acquireLabel: "Select",
+          acquireLabel: "选择",
           onAcquire: () => sendAction(rewardOpt.action),
         };
       }
@@ -212,7 +212,7 @@ export function buildOfferPaneCards(
         return {
           id: aaId,
           canAcquire: true,
-          acquireLabel: "Select",
+          acquireLabel: "选择",
           onAcquire: () => sendAction(levelUpOpt.action),
         };
       }
@@ -231,7 +231,7 @@ export function buildOfferPaneCards(
         };
       }
 
-      return { id: aaId, canAcquire: false, acquireLabel: "Level-up only" };
+      return { id: aaId, canAcquire: false, acquireLabel: "仅限升级" };
     });
   }
 
@@ -572,9 +572,9 @@ export function PixiOfferView({ isVisible, onClose, initialTab = "units" }: Pixi
     const tabWidth = 100;
     const tabGap = 12;
     const tabs: { pane: OfferPane; label: string; key: string }[] = [
-      { pane: "units", label: "Units", key: "Q" },
-      { pane: "spells", label: "Spells", key: "W" },
-      { pane: "advancedActions", label: "Actions", key: "E" },
+      { pane: "units", label: "单位", key: "Q" },
+      { pane: "spells", label: "法术", key: "W" },
+      { pane: "advancedActions", label: "操作", key: "E" },
     ];
 
     const tabsStartX = (trayWidth - tabs.length * tabWidth - (tabs.length - 1) * tabGap) / 2;
@@ -643,7 +643,7 @@ export function PixiOfferView({ isVisible, onClose, initialTab = "units" }: Pixi
     acquireBtn.addChild(btnBg);
 
     const btnText = new Text({
-      text: "Acquire",
+      text: "获得",
       style: {
         fontFamily: "Arial, sans-serif",
         fontSize: 12,
@@ -665,7 +665,7 @@ export function PixiOfferView({ isVisible, onClose, initialTab = "units" }: Pixi
 
     // === Navigation hint ===
     const hintText = new Text({
-      text: "Q/W/E to switch  |  2 to close",
+      text: "Q/W/E 切换  |  2 关闭",
       style: {
         fontFamily: "Arial, sans-serif",
         fontSize: 11,

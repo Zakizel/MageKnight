@@ -100,7 +100,7 @@ export function GameView({ onReturnToMenu }: GameViewProps = {}) {
   const tacticOptions = useMemo(() => extractTacticOptions(legalActions), [legalActions]);
 
   if (!state) {
-    return <div className="loading">Loading game state...</div>;
+    return <div className="loading">正在加载游戏状态……</div>;
   }
   const isTacticSelectionActive = player && player.selectedTactic === null && tacticOptions.length > 0;
   const shouldDimForTactics = isTacticSelectionActive && isIntroComplete;

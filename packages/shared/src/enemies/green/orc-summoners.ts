@@ -6,7 +6,7 @@ export const ENEMY_ORC_SUMMONERS = "orc_summoners" as const;
 
 export const ORC_SUMMONERS: EnemyDefinition = {
   id: ENEMY_ORC_SUMMONERS,
-  name: "Orc Summoners",
+  name: "兽人召唤者",
   color: ENEMY_COLOR_GREEN,
   attack: 0, // Summoners don't attack directly
   attackElement: ELEMENT_PHYSICAL,

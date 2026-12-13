@@ -77,7 +77,7 @@ export interface WorldLayers {
  */
 export interface SpriteCache {
   tiles: Map<string, Sprite>;
-  enemies: Map<string, Sprite>;
+  enemy: Map<string, Sprite>;
   hexOverlays: Map<string, Graphics>;
 }
 

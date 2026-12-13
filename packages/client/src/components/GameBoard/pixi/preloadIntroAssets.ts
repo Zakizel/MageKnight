@@ -47,7 +47,7 @@ export async function preloadIntroAssets(
     }
   }
 
-  // Collect enemy token back URLs (we only need the back colors for unrevealed enemies)
+  // Collect enemy token back URLs (we only need the back colors for unrevealed enemy)
   const enemyColors = new Set<EnemyTokenColor>();
   for (const hex of Object.values(map.hexes)) {
     for (const enemy of hex.enemies) {

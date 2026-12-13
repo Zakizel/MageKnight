@@ -40,16 +40,16 @@ export function MarchReview({
         <h1 className="setup-feature__title">{scenario.title}</h1>
         <dl className="setup-feature__facts">
           <div>
-            <dt>Goal</dt>
+            <dt>目标</dt>
             <dd>{scenario.objective}</dd>
           </div>
           <div>
-            <dt>Length</dt>
+            <dt>时长</dt>
             <dd>{scenario.rounds}</dd>
           </div>
           {enabledExpansions.length > 0 && (
             <div>
-              <dt>With</dt>
+              <dt>同伴</dt>
               <dd>{enabledExpansions.map((id) => EXPANSION_DISPLAY_NAMES[id]).join(", ")}</dd>
             </div>
           )}
@@ -58,7 +58,7 @@ export function MarchReview({
 
       <HeroTile
         heroes={party}
-        label="Your party"
+        label="你的队伍"
         renderHero={(heroId, index, style) => (
           <div key={heroId} className="setup-hex is-seated" style={style}>
             <HeroHexFace heroId={heroId} note={party.length > 1 ? seatName(index) : null} />
@@ -73,10 +73,10 @@ export function MarchReview({
           disabled={!isLaunchable}
           onClick={onLaunch}
         >
-          March out
+          出征
         </button>
         <button type="button" className="setup-button setup-button--ghost" onClick={onBack}>
-          Change the party
+          更换队伍
         </button>
       </div>
 

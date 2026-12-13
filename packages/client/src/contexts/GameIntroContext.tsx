@@ -4,7 +4,7 @@
  * Coordinates the theatrical opening sequence when a game first loads:
  * 1. Tiles cascade onto the board (staggered by position)
  * 2. Enemies flip onto their hexes (after tiles settle)
- * 3. Hero emerges through portal (dramatic entrance after enemies)
+ * 3. Hero emerges through portal (dramatic entrance after enemy)
  * 4. Mana source dice reveal (players see available mana before choosing tactics)
  * 5. Tactic cards deal into hand (after mana source settles)
  * 6. UI elements settle in (end turn, deck/discard, carousel indicator)
@@ -183,7 +183,7 @@ export function GameIntroProvider({
       // Handle edge case: no enemies to animate
       if (enemyCount === 0) {
         // We'll emit enemies-complete right after tiles-complete
-        // but only if tiles exist (otherwise we already moved to enemies)
+        // but only if tiles exist (otherwise we already moved to enemy)
         if (tileCount > 0) {
           // Register a one-time listener to emit enemies-complete after tiles
           // Store in ref for cleanup on unmount

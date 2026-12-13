@@ -30,21 +30,21 @@ import "./GameOverOverlay.css";
 const OBJECTIVE_CITIES_CONQUERED = "cities_conquered";
 
 const ACHIEVEMENT_LABELS: Record<AchievementCategory, string> = {
-  [ACHIEVEMENT_GREATEST_KNOWLEDGE]: "Greatest Knowledge",
-  [ACHIEVEMENT_GREATEST_LOOT]: "Greatest Loot",
-  [ACHIEVEMENT_GREATEST_LEADER]: "Greatest Leader",
-  [ACHIEVEMENT_GREATEST_CONQUEROR]: "Greatest Conqueror",
-  [ACHIEVEMENT_GREATEST_ADVENTURER]: "Greatest Adventurer",
-  [ACHIEVEMENT_GREATEST_BEATING]: "Greatest Beating",
+  [ACHIEVEMENT_GREATEST_KNOWLEDGE]: "最渊博",
+  [ACHIEVEMENT_GREATEST_LOOT]: "最丰厚战利品",
+  [ACHIEVEMENT_GREATEST_LEADER]: "最伟大领袖",
+  [ACHIEVEMENT_GREATEST_CONQUEROR]: "最伟大征服者",
+  [ACHIEVEMENT_GREATEST_ADVENTURER]: "最伟大冒险者",
+  [ACHIEVEMENT_GREATEST_BEATING]: "最强战绩",
 };
 
 const MODULE_LABELS: Record<ScoringModuleType, string> = {
-  [SCORING_MODULE_CITY_CONQUEST]: "City Conquest",
-  [SCORING_MODULE_TIME_EFFICIENCY]: "Time Efficiency",
-  [SCORING_MODULE_OBJECTIVE_COMPLETION]: "Objective Completion",
-  [SCORING_MODULE_MINE]: "Mine Liberation",
-  [SCORING_MODULE_RELIC]: "Relic Hunting",
-  [SCORING_MODULE_FACTION]: "Faction Standing",
+  [SCORING_MODULE_CITY_CONQUEST]: "城市征服",
+  [SCORING_MODULE_TIME_EFFICIENCY]: "时间效率",
+  [SCORING_MODULE_OBJECTIVE_COMPLETION]: "目标完成",
+  [SCORING_MODULE_MINE]: "解放矿场",
+  [SCORING_MODULE_RELIC]: "遗物搜寻",
+  [SCORING_MODULE_FACTION]: "阵营地位",
   [SCORING_MODULE_VOLKARE]: "Volkare's Defeat",
 };
 
@@ -80,7 +80,7 @@ function formatObjectiveBanner(result: FinalScoreResult): {
     return null;
   }
   if (!result.objectiveCompleted) {
-    return { text: "Game Over — Mission Incomplete", succeeded: false };
+    return { text: "游戏结束 — 任务未完成", succeeded: false };
   }
   const isCityObjective = result.config.modules.some(
     (m) =>
@@ -229,18 +229,18 @@ function GameOverScoreboard({
   let subheadline: string | null = null;
   if (isSoloFailure) {
     const soloName = resolvePlayerName(players[0]!.id, players);
-    headline = `Defeat — ${soloName}`;
+    headline = `失败 — ${soloName}`;
   } else if (finalScore?.isTied) {
-    headline = "Shared Victory (Tie)";
+    headline = "平局（共享胜利）";
     const tiedNames = rankedEntries
       .filter((entry) => entry.isWinner)
       .map((entry) => entry.playerName);
     if (tiedNames.length > 0) {
-      subheadline = `${tiedNames.join(" & ")} tied for highest total score`;
+      subheadline = `${tiedNames.join(" 与 ")} 总分并列最高`;
     }
   } else if (winningPlayerId) {
     const winnerName = resolvePlayerName(winningPlayerId, players);
-    headline = players.length === 1 ? `Victory — ${winnerName}` : `${winnerName} Wins!`;
+    headline = players.length === 1 ? `胜利 — ${winnerName}` : `${winnerName} 获胜！`;
   }
 
   if (isMinimized) {
@@ -249,7 +249,7 @@ function GameOverScoreboard({
         className="game-over-minimized"
         data-testid="game-over-minimized-bar"
         role="region"
-        aria-label="Final game summary"
+        aria-label="游戏总结"
       >
         <span className="game-over-minimized__headline">{headline}</span>
         <div className="game-over-minimized__actions">
@@ -325,17 +325,17 @@ function GameOverScoreboard({
 
         {rankedEntries.length > 0 ? (
           <div className="game-over-card__body">
-            <section className="game-over-section" aria-label="Final Standings">
-              <h2 className="game-over-section__title">Final Standings</h2>
+            <section className="game-over-section" aria-label="最终排名">
+              <h2 className="game-over-section__title">最终排名</h2>
               <table className="game-over-table" data-testid="game-over-standings-table">
                 <thead>
                   <tr>
-                    <th>Rank</th>
-                    <th>Hero</th>
-                    <th className="game-over-table__num">Base Fame</th>
-                    {hasAchievements && <th className="game-over-table__num">Achievements</th>}
-                    {hasModules && <th className="game-over-table__num">Scenario Bonus</th>}
-                    <th className="game-over-table__num">Total</th>
+                    <th>排名</th>
+                    <th>英雄</th>
+                    <th className="game-over-table__num">基础声望</th>
+                    {hasAchievements && <th className="game-over-table__num">成就</th>}
+                    {hasModules && <th className="game-over-table__num">剧本加成</th>}
+                    <th className="game-over-table__num">总计</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -355,10 +355,10 @@ function GameOverScoreboard({
                         <td className="game-over-table__rank">#{entry.rank}</td>
                         <td className="game-over-table__hero">
                           <span>{entry.playerName}</span>
-                          {entry.isMe && <span className="game-over-badge game-over-badge--you">You</span>}
+                          {entry.isMe && <span className="game-over-badge game-over-badge--you">你</span>}
                           {entry.isWinner && (
                             <span className="game-over-badge game-over-badge--winner">
-                              {finalScore?.isTied ? "Tied" : "Winner"}
+                              {finalScore?.isTied ? "平局" : "胜者"}
                             </span>
                           )}
                         </td>
@@ -384,12 +384,12 @@ function GameOverScoreboard({
             </section>
 
             {hasAchievements && (
-              <section className="game-over-section" aria-label="Achievements Breakdown">
-                <h2 className="game-over-section__title">Achievements</h2>
+              <section className="game-over-section" aria-label="成就明细">
+                <h2 className="game-over-section__title">成就</h2>
                 <table className="game-over-table" data-testid="game-over-achievements-table">
                   <thead>
                     <tr>
-                      <th>Category</th>
+                      <th>类别</th>
                       {rankedEntries.map((entry) => (
                         <th key={entry.playerId} className="game-over-table__num">
                           {entry.playerName}
@@ -437,7 +437,7 @@ function GameOverScoreboard({
                   </tbody>
                   <tfoot>
                     <tr className="game-over-table__footer">
-                      <td>Total Achievements</td>
+                      <td>总成就</td>
                       {rankedEntries.map((entry) => (
                         <td key={entry.playerId} className="game-over-table__num">
                           {formatSignedPoints(
@@ -452,8 +452,8 @@ function GameOverScoreboard({
             )}
 
             {hasModules && (
-              <section className="game-over-section" aria-label="Scenario Modules Breakdown">
-                <h2 className="game-over-section__title">Scenario Scoring</h2>
+              <section className="game-over-section" aria-label="剧本模块明细">
+                <h2 className="game-over-section__title">剧本计分</h2>
                 <div className="game-over-modules" data-testid="game-over-modules">
                   {moduleTypes.map((moduleType) => (
                     <div
@@ -519,7 +519,7 @@ function GameOverScoreboard({
             )}
           </div>
         ) : (
-          <p className="game-over-card__empty">Final scores are unavailable for this session.</p>
+          <p className="game-over-card__empty">本局无法获取最终得分。</p>
         )}
 
         <footer className="game-over-card__footer">

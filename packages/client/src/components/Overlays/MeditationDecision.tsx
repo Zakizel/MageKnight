@@ -36,7 +36,7 @@ function placementLabel(
     const dest = onTop ? "Top" : "Bottom";
     return `${dest}: ${first} then ${second}`;
   }
-  return onTop ? "Top of Deck" : "Bottom of Deck";
+  return onTop ? "牌库顶部" : "牌库底部";
 }
 
 export function MeditationDecision() {
@@ -120,7 +120,7 @@ export function MeditationDecision() {
       return (
         <div className="overlay overlay--meditation-placement">
           <div className="overlay__content">
-            <h3>Meditation selection complete</h3>
+            <h3>冥想选择完成</h3>
             <div className="overlay__buttons">
               <button
                 className="btn btn--primary"
@@ -140,7 +140,7 @@ export function MeditationDecision() {
     return (
       <div className="overlay overlay--meditation-placement">
         <div className="overlay__content">
-          <h3>Place cards on top or bottom of deck?</h3>
+          <h3>将牌置于牌库顶部还是底部？</h3>
           <div className="overlay__buttons">
             {placeTopActions.map((action, i) => (
               <button

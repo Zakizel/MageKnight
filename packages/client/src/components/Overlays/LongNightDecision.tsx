@@ -51,7 +51,7 @@ export function LongNightDecision() {
   return (
     <div className="overlay">
       <div className="overlay__content choice-selection">
-        <h2 className="choice-selection__title">Long Night</h2>
+        <h2 className="choice-selection__title">长夜</h2>
         <p style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}>
           Your Deed deck emptied while drawing up to your hand limit ({handCount} / {drawLimit}).
           Activate Long Night to shuffle your discard pile, put {refillCount} card{refillCount === 1 ? "" : "s"} into your deck, and continue drawing?
@@ -72,7 +72,7 @@ export function LongNightDecision() {
                 fontSize: "1rem",
                 fontWeight: 600,
               }}
-              title="Flip Long Night, shuffle discard pile, put up to 3 cards in deck, and keep drawing"
+              title = "翻转长夜，洗乱弃牌堆，将至多 3 张牌置于牌库，并继续抽牌"
             >
               Activate Long Night
               <div style={{ fontSize: "0.7rem", fontWeight: 400, marginTop: "0.25rem" }}>
@@ -95,7 +95,7 @@ export function LongNightDecision() {
                 fontSize: "1rem",
                 fontWeight: 600,
               }}
-              title="Keep Long Night unflipped and stop drawing"
+              title="保持长夜不翻面并停止抽牌"
             >
               Skip
               <div style={{ fontSize: "0.7rem", fontWeight: 400, marginTop: "0.25rem" }}>

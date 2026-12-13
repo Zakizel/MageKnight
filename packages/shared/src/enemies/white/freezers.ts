@@ -7,7 +7,7 @@ export const ENEMY_FREEZERS = "freezers" as const;
 
 export const FREEZERS: EnemyDefinition = {
   id: ENEMY_FREEZERS,
-  name: "Freezers",
+  name: "冷冻者",
   color: ENEMY_COLOR_WHITE,
   attack: 3,
   attackElement: ELEMENT_ICE,

@@ -25,7 +25,7 @@ export const AMOTEP_FREEZERS_FREEZE = "amotep_freezers_freeze" as const;
 
 export const AMOTEP_FREEZERS: UnitDefinition = {
   id: UNIT_AMOTEP_FREEZERS,
-  name: "Amotep Freezers",
+  name: "阿莫特普冷冻者",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 8,
@@ -40,7 +40,7 @@ export const AMOTEP_FREEZERS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: AMOTEP_FREEZERS_FREEZE,
-      displayName: "Freeze enemy",
+      displayName: "冻结敌人",
       manaCost: MANA_BLUE,
     },
   ],

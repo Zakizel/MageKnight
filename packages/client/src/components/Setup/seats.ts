@@ -21,12 +21,12 @@ export interface SeatRow {
 }
 
 export function seatName(index: number): string {
-  return `Player ${index + 1}`;
+  return `玩家 ${index + 1}`;
 }
 
 /** Nameplate line for a hero someone in the room has picked. */
 export function onlineSeatNote(index: number, mySeatIndex: number): string {
-  return index === mySeatIndex ? "You" : seatName(index);
+  return index === mySeatIndex ? "你" : seatName(index);
 }
 
 /** The seats of an online room, where each player picks on their own device. */
@@ -36,9 +36,9 @@ export function onlineSeatRows(
 ): SeatRow[] {
   return slots.map(({ playerId, heroId }, index) => {
     const isMine = index === mySeatIndex;
-    const waitingNote = playerId || isMine ? "Choosing a hero" : "Open seat";
+    const waitingNote = playerId || isMine ? "选择英雄" : "空座位";
     return {
-      name: isMine ? `${seatName(index)} (you)` : seatName(index),
+      name: isMine ? `${seatName(index)}（你）` : seatName(index),
       note: heroId ? getHeroDisplayName(heroId) : waitingNote,
       isActive: isMine,
     };

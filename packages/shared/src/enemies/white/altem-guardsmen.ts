@@ -7,7 +7,7 @@ export const ENEMY_ALTEM_GUARDSMEN = "altem_guardsmen" as const;
 
 export const ALTEM_GUARDSMEN: EnemyDefinition = {
   id: ENEMY_ALTEM_GUARDSMEN,
-  name: "Altem Guardsmen",
+  name: "阿尔忒姆卫兵",
   color: ENEMY_COLOR_WHITE,
   attack: 5,
   attackElement: ELEMENT_PHYSICAL,

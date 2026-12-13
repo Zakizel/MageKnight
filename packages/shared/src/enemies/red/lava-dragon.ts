@@ -7,7 +7,7 @@ export const ENEMY_LAVA_DRAGON = "lava_dragon" as const;
 
 export const LAVA_DRAGON: EnemyDefinition = {
   id: ENEMY_LAVA_DRAGON,
-  name: "Lava Dragon",
+  name: "熔岩巨龙",
   color: ENEMY_COLOR_RED,
   attack: 6,
   attackElement: ELEMENT_FIRE,

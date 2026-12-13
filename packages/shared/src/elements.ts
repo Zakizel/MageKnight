@@ -48,19 +48,19 @@ export interface AttackElementDescription {
  */
 export const ATTACK_ELEMENT_DESCRIPTIONS: Partial<Record<Element, AttackElementDescription>> = {
   [ELEMENT_FIRE]: {
-    name: "Fire Attack",
-    shortDesc: "Ice/ColdFire Block efficient",
+    name: "火焰攻击",
+    shortDesc: "冰霜/冷火格挡可完全抵消",
     fullDesc: "Only Ice and Cold Fire Blocks are efficient when blocking this attack. Physical and Fire Blocks are halved.",
     icon: "fire",
   },
   [ELEMENT_ICE]: {
-    name: "Ice Attack",
-    shortDesc: "Fire/ColdFire Block efficient",
+    name: "冰霜攻击",
+    shortDesc: "火焰/冷火格挡可完全抵消",
     fullDesc: "Only Fire and Cold Fire Blocks are efficient when blocking this attack. Physical and Ice Blocks are halved.",
     icon: "ice",
   },
   [ELEMENT_COLD_FIRE]: {
-    name: "Cold Fire Attack",
+    name: "冷火攻击",
     shortDesc: "only ColdFire Block efficient",
     fullDesc: "Only Cold Fire Blocks are efficient when blocking this attack. Physical, Fire, and Ice Blocks are all halved.",
     icon: "cold_fire",

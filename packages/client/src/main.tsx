@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { loadAtlas } from "./utils/cardAtlas";
+import { setAssetsBaseUrlForSession } from "./assets/assetPaths";
 import { preloadAllSpriteSheets } from "./components/PixiCard/PixiCardCanvas";
 import "./styles/index.css";
 import "./styles/animations/tile-reveal.css";
@@ -24,6 +25,11 @@ const rootElement = document.getElementById("root");
 if (!rootElement) {
   throw new Error("Root element not found");
 }
+
+// Serve game assets from the Qiniu CDN. Must run before loadAtlas(), which
+// fetches atlas.json through assetUrl(). Bun's dev server does not inject
+// VITE_ASSETS_BASE_URL into import.meta.env, so the session override is used.
+setAssetsBaseUrlForSession("https://superzerodevoss.himrr.com/mageknight/v1/assets");
 
 // Atlas metadata is small and needed for sprite lookups. The large sheets are
 // warmed after first render so setup is visible while the cache fills.

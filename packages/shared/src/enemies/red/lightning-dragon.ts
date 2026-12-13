@@ -11,7 +11,7 @@ export const ENEMY_LIGHTNING_DRAGON = "lightning_dragon" as const;
 
 export const LIGHTNING_DRAGON: EnemyDefinition = {
   id: ENEMY_LIGHTNING_DRAGON,
-  name: "Lightning Dragon",
+  name: "闪电巨龙",
   color: ENEMY_COLOR_RED,
   attack: 6,
   attackElement: ELEMENT_COLD_FIRE,

@@ -107,8 +107,8 @@ export function ClientStateTab() {
     setFeedback(
       formatClipboardFeedback(
         result,
-        "Copied bug report JSON to clipboard.",
-        "Use Download JSON or Log to Console instead."
+        "错误报告 JSON 已复制到剪贴板。",
+        "请改用「下载 JSON」或「输出到控制台」。"
       )
     );
   };
@@ -122,7 +122,7 @@ export function ClientStateTab() {
     link.download = `mage-knight-debug-report-${Date.now()}.json`;
     link.click();
     URL.revokeObjectURL(url);
-    setFeedback({ isError: false, message: "Downloaded DebugReportV1 JSON." });
+    setFeedback({ isError: false, message: "已下载 DebugReportV1 JSON。" });
   };
 
   const handleLogToConsole = () => {
@@ -133,7 +133,7 @@ export function ClientStateTab() {
     console.log("=== EPOCH ===", epoch);
     setFeedback({
       isError: false,
-      message: "Logged DebugReportV1, state, legalActions, and epoch to console.",
+      message: "已把 DebugReportV1、state、legalActions 和 epoch 输出到控制台。",
     });
   };
 
@@ -146,7 +146,7 @@ export function ClientStateTab() {
 
   const combat = state.combat;
   const combatSummary = combat
-    ? `${combat.phase} (${combat.enemies.length} enemies, ${combat.woundsThisCombat} wounds${
+    ? `${combat.phase} (${combat.enemies.length} enemy, ${combat.woundsThisCombat} wounds${
         combat.isAtFortifiedSite ? ", fortified" : ""
       })`
     : "None";
@@ -155,7 +155,7 @@ export function ClientStateTab() {
     seed !== null
       ? String(seed)
       : sessionMode === SESSION_MODE_ONLINE
-        ? "Redacted (online)"
+        ? "已隐去（联机）"
         : "Unavailable";
 
   const roundLabel =
@@ -166,82 +166,82 @@ export function ClientStateTab() {
   return (
     <div className="debug-panel__client-state">
       <section className="debug-panel__section">
-        <h4>Rust State Summary</h4>
+        <h4>Rust 状态摘要</h4>
         <dl className="debug-panel__summary-grid">
-          <dt>Mode</dt>
+          <dt>模式</dt>
           <dd>
             {sessionMode}
             {launchMode && launchMode !== sessionMode ? ` (${launchMode})` : ""}
           </dd>
 
-          <dt>{replay ? "Replay Frame" : "Connection"}</dt>
+          <dt>{replay ? "回放帧" : "连接"}</dt>
           <dd>
             {replay
               ? `${replay.frameIndex + 1} / ${replay.totalFrames} (${replay.runMetadata.outcome})`
               : (connectionStatus ?? "N/A")}
           </dd>
 
-          <dt>Epoch</dt>
+          <dt>纪元</dt>
           <dd data-testid="debug-epoch">{epoch}</dd>
 
-          <dt>Round</dt>
+          <dt>轮次</dt>
           <dd data-testid="debug-round">{roundLabel}</dd>
 
-          <dt>Phase</dt>
+          <dt>阶段</dt>
           <dd data-testid="debug-phase">
             {state.phase} / {state.roundPhase} / {state.timeOfDay}
           </dd>
 
-          <dt>Current Player</dt>
+          <dt>当前玩家</dt>
           <dd data-testid="debug-current-player">{state.currentPlayerId}</dd>
 
-          <dt>My Player</dt>
+          <dt>我的玩家</dt>
           <dd>
             {myPlayerId}
             {viewerPlayerId && viewerPlayerId !== myPlayerId ? ` (viewer: ${viewerPlayerId})` : ""}
           </dd>
 
-          <dt>Seed</dt>
+          <dt>种子</dt>
           <dd data-testid="debug-seed">{seedLabel}</dd>
 
           {scenarioId && (
             <>
-              <dt>Scenario</dt>
+              <dt>剧本</dt>
               <dd data-testid="debug-scenario">{scenarioId}</dd>
             </>
           )}
 
-          <dt>Pending</dt>
+          <dt>待处理</dt>
           <dd data-testid="debug-pending">{pendingSummary}</dd>
 
-          <dt>Combat</dt>
+          <dt>战斗</dt>
           <dd data-testid="debug-combat">{combatSummary}</dd>
         </dl>
       </section>
 
       <section className="debug-panel__section">
-        <h4>Diagnostics Export</h4>
+        <h4>诊断导出</h4>
         <div className="debug-panel__row">
           <button
             type="button"
             onClick={() => {
               void handleCopyBugReport();
             }}
-            title="Copy DebugReportV1 JSON to clipboard"
+            title="复制 DebugReportV1 JSON 到剪贴板"
           >
-            Copy Bug Report
+            复制错误报告
           </button>
           <button
             type="button"
             onClick={handleDownloadReport}
-            title="Download DebugReportV1 JSON snapshot"
+            title="下载 DebugReportV1 JSON 快照"
           >
-            Download JSON
+            下载 JSON
           </button>
           <button
             type="button"
             onClick={handleLogToConsole}
-            title="Log Rust state, legalActions, and epoch to browser console"
+            title = "将 Rust 状态、legalActions 和 epoch 输出到浏览器控制台"
           >
             Log to Console
           </button>
@@ -260,16 +260,16 @@ export function ClientStateTab() {
             className="debug-panel__filter"
             value={actionFilter}
             onChange={(e) => setActionFilter(e.target.value)}
-            placeholder="Filter legal actions..."
-            aria-label="Filter legal actions"
+            placeholder="过滤合法行动……"
+            aria-label="过滤合法行动"
           />
         </div>
 
         <div className="debug-panel__actions-list" data-testid="debug-legal-actions">
           {legalActions.length === 0 ? (
-            <div className="debug-panel__empty">No legal actions available.</div>
+            <div className="debug-panel__empty">没有可用的合法行动。</div>
           ) : filteredCount === 0 ? (
-            <div className="debug-panel__empty">No matching legal actions.</div>
+            <div className="debug-panel__empty">无匹配的合法行动。</div>
           ) : (
             Array.from(groupedActions.entries()).map(([variant, items]) => (
               <div key={variant} className="debug-panel__action-group">

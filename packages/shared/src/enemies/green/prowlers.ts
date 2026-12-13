@@ -5,7 +5,7 @@ export const ENEMY_PROWLERS = "prowlers" as const;
 
 export const PROWLERS: EnemyDefinition = {
   id: ENEMY_PROWLERS,
-  name: "Prowlers",
+  name: "游荡者",
   color: ENEMY_COLOR_GREEN,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

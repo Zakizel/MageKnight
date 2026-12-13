@@ -6,7 +6,7 @@ export const ENEMY_MONKS = "monks" as const;
 
 export const MONKS: EnemyDefinition = {
   id: ENEMY_MONKS,
-  name: "Monks",
+  name: "僧侣",
   color: ENEMY_COLOR_VIOLET,
   attack: 5,
   attackElement: ELEMENT_PHYSICAL,

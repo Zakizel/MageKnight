@@ -7,7 +7,7 @@ export const ENEMY_CRYSTAL_SPRITES = "crystal_sprites" as const;
 
 export const CRYSTAL_SPRITES: EnemyDefinition = {
   id: ENEMY_CRYSTAL_SPRITES,
-  name: "Crystal Sprites",
+  name: "水晶精灵",
   color: ENEMY_COLOR_GREEN,
   attack: 1, // Legacy field (first attack value)
   attackElement: ELEMENT_ICE,

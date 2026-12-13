@@ -31,7 +31,7 @@ export function HotkeyHelp({ isOpen, onClose }: HotkeyHelpProps) {
     <div className="hotkey-help__overlay" onClick={onClose}>
       <div className="hotkey-help__modal" onClick={(e) => e.stopPropagation()}>
         <div className="hotkey-help__header">
-          <h2 className="hotkey-help__title">Keyboard Shortcuts</h2>
+          <h2 className="hotkey-help__title">键盘快捷键</h2>
           <button className="hotkey-help__close" onClick={onClose}>
             &times;
           </button>
@@ -39,62 +39,62 @@ export function HotkeyHelp({ isOpen, onClose }: HotkeyHelpProps) {
 
         <div className="hotkey-help__content">
           <section className="hotkey-help__section">
-            <h3 className="hotkey-help__section-title">View Modes</h3>
+            <h3 className="hotkey-help__section-title">视图模式</h3>
             <div className="hotkey-help__grid">
               <div className="hotkey-help__key">1</div>
-              <div className="hotkey-help__desc">Focus view (large hand)</div>
+              <div className="hotkey-help__desc">专注视图（大手牌）</div>
               <div className="hotkey-help__key">2</div>
-              <div className="hotkey-help__desc">Ready view (hand peeking)</div>
+              <div className="hotkey-help__desc">备战视图（偷看手牌）</div>
               <div className="hotkey-help__key">3</div>
-              <div className="hotkey-help__desc">Map view (full map, hand hidden)</div>
+              <div className="hotkey-help__desc">地图视图（完整地图，隐藏手牌）</div>
               <div className="hotkey-help__key">4</div>
-              <div className="hotkey-help__desc">Offers view (units, spells, advanced actions)</div>
+              <div className="hotkey-help__desc">报价视图（单位、法术、进阶行动）</div>
             </div>
           </section>
 
           <section className="hotkey-help__section">
-            <h3 className="hotkey-help__section-title">Hand Carousel</h3>
+            <h3 className="hotkey-help__section-title">手牌轮盘</h3>
             <div className="hotkey-help__grid">
               <div className="hotkey-help__key">Q</div>
-              <div className="hotkey-help__desc">Tactics pane</div>
+              <div className="hotkey-help__desc">战术面板</div>
               <div className="hotkey-help__key">W</div>
-              <div className="hotkey-help__desc">Cards pane</div>
+              <div className="hotkey-help__desc">卡牌面板</div>
               <div className="hotkey-help__key">E</div>
-              <div className="hotkey-help__desc">Units pane</div>
+              <div className="hotkey-help__desc">单位面板</div>
             </div>
           </section>
 
           <section className="hotkey-help__section">
-            <h3 className="hotkey-help__section-title">Offers Carousel</h3>
+            <h3 className="hotkey-help__section-title">报价轮盘</h3>
             <div className="hotkey-help__grid">
               <div className="hotkey-help__key">Q</div>
-              <div className="hotkey-help__desc">Unit offers</div>
+              <div className="hotkey-help__desc">单位报价</div>
               <div className="hotkey-help__key">W</div>
-              <div className="hotkey-help__desc">Spell offers</div>
+              <div className="hotkey-help__desc">法术报价</div>
               <div className="hotkey-help__key">E</div>
-              <div className="hotkey-help__desc">Advanced action offers</div>
+              <div className="hotkey-help__desc">进阶行动报价</div>
             </div>
           </section>
 
           <section className="hotkey-help__section">
-            <h3 className="hotkey-help__section-title">Camera</h3>
+            <h3 className="hotkey-help__section-title">视角</h3>
             <div className="hotkey-help__grid">
-              <div className="hotkey-help__key">Arrow Keys</div>
-              <div className="hotkey-help__desc">Pan camera</div>
-              <div className="hotkey-help__key">Scroll</div>
-              <div className="hotkey-help__desc">Zoom in/out</div>
-              <div className="hotkey-help__key">Right-click drag</div>
-              <div className="hotkey-help__desc">Pan camera</div>
+              <div className="hotkey-help__key">方向键</div>
+              <div className="hotkey-help__desc">平移视角</div>
+              <div className="hotkey-help__key">滚动</div>
+              <div className="hotkey-help__desc">缩放</div>
+              <div className="hotkey-help__key">右键拖拽</div>
+              <div className="hotkey-help__desc">平移视角</div>
             </div>
           </section>
 
           <section className="hotkey-help__section">
-            <h3 className="hotkey-help__section-title">Actions</h3>
+            <h3 className="hotkey-help__section-title">操作</h3>
             <div className="hotkey-help__grid">
               <div className="hotkey-help__key">Ctrl+Z</div>
-              <div className="hotkey-help__desc">Undo last action</div>
+              <div className="hotkey-help__desc">撤销上一步</div>
               <div className="hotkey-help__key">Esc</div>
-              <div className="hotkey-help__desc">Close menus/dialogs</div>
+              <div className="hotkey-help__desc">关闭菜单/对话框</div>
             </div>
           </section>
         </div>

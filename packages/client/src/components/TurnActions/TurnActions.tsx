@@ -26,7 +26,7 @@ export interface TurnActionsProps {
 
 export interface TurnSealState {
   readonly action?: LegalAction;
-  readonly label: "Forfeit" | "End Turn";
+  readonly label: "认输" | "结束回合";
   readonly title: string;
   readonly disabled: boolean;
 }
@@ -44,8 +44,8 @@ export function resolveTurnSealState(
   const action = isForfeit ? turnOptions.forfeitTurnAction : turnOptions.endTurnAction;
   return {
     action,
-    label: isForfeit ? "Forfeit" : "End Turn",
-    title: isForfeit ? "Forfeit your turn" : "End your turn",
+    label: isForfeit ? "认输" : "结束回合",
+    title: isForfeit ? "认输本回合" : "结束你的回合",
     disabled: !isMyTurn || !hasTactic || action == null,
   };
 }
@@ -233,7 +233,7 @@ export function TurnActions({ onOpenHealing }: TurnActionsProps = {}) {
               className="turn-actions__btn turn-actions__btn--tactic"
               onClick={handleActivateTactic}
               type="button"
-              title="Take another turn after this one"
+              title="此回合之后再行动一次"
             >
               Right Moment
             </button>
@@ -243,9 +243,9 @@ export function TurnActions({ onOpenHealing }: TurnActionsProps = {}) {
               className="turn-actions__btn turn-actions__btn--tactic-dark"
               onClick={handleActivateTactic}
               type="button"
-              title="Shuffle discard, put 3 cards back in deck"
+              title="洗弃牌堆，将 3 张牌放回牌库"
             >
-              Long Night
+              长夜
             </button>
           )}
           {canActivateMidnightMeditation && (
@@ -253,7 +253,7 @@ export function TurnActions({ onOpenHealing }: TurnActionsProps = {}) {
               className="turn-actions__btn turn-actions__btn--tactic-dark"
               onClick={handleActivateTactic}
               type="button"
-              title="Shuffle hand cards into deck, draw same amount"
+              title="将手牌洗入牌库并抽同样数量"
             >
               Meditation
             </button>
@@ -265,11 +265,11 @@ export function TurnActions({ onOpenHealing }: TurnActionsProps = {}) {
               className="turn-actions__btn turn-actions__btn--heal"
               onClick={onOpenHealing}
               type="button"
-              title="Allocate healing points to hero wounds or wounded units"
+              title="将治疗点分配给英雄创伤或受伤单位"
               data-testid="open-healing-btn"
             >
               {siteActions.canHealAtSite
-                ? "Heal..."
+                ? "治疗……"
                 : `Heal Unit (${player.healingPoints} HP)`}
             </button>
           )}
@@ -280,7 +280,7 @@ export function TurnActions({ onOpenHealing }: TurnActionsProps = {}) {
               className="turn-actions__btn turn-actions__btn--rest"
               onClick={handleDeclareRest}
               type="button"
-              title="Declare rest - discard cards to cycle your deck"
+              title="宣告休整——弃牌以循环牌库"
             >
               Rest
             </button>
@@ -292,7 +292,7 @@ export function TurnActions({ onOpenHealing }: TurnActionsProps = {}) {
               onClick={handleAnnounceEndOfRound}
               type="button"
               data-testid="announce-end-of-round-btn"
-              title="Announce end of round and pass"
+              title="宣布轮次结束并传递"
             >
               Announce Round End
             </button>
@@ -304,7 +304,7 @@ export function TurnActions({ onOpenHealing }: TurnActionsProps = {}) {
             onClick={handleUndo}
             disabled={!isMyTurn || !canUndo}
             type="button"
-            title="Undo last action (Ctrl+Z)"
+            title = "撤销上一步操作（Ctrl+Z）"
             data-testid="undo-btn"
           >
             ↩

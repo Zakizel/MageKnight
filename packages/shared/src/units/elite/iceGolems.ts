@@ -21,7 +21,7 @@ import { UNIT_ICE_GOLEMS } from "../ids.js";
 
 export const ICE_GOLEMS: UnitDefinition = {
   id: UNIT_ICE_GOLEMS,
-  name: "Ice Golems",
+  name: "冰霜石魔",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 8,

@@ -5,7 +5,7 @@ export const ENEMY_ORC_SKIRMISHERS = "orc_skirmishers" as const;
 
 export const ORC_SKIRMISHERS: EnemyDefinition = {
   id: ENEMY_ORC_SKIRMISHERS,
-  name: "Orc Skirmishers",
+  name: "兽人游骑兵",
   color: ENEMY_COLOR_GREEN,
   attack: 0, // Multiple attacks - use attacks array
   attackElement: ELEMENT_PHYSICAL,

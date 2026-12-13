@@ -65,11 +65,11 @@ export function PlayerListPanel() {
     <div className={className}>
       {/* Turn indicator */}
       <div className="player-list-panel__indicator" role="status" aria-live="polite">
-        {isMyTurn ? "YOUR TURN" : `Waiting for ${currentPlayer?.hero ?? "player"}...`}
+        {isMyTurn ? "你的回合" : `等待 ${currentPlayer?.hero ?? "玩家"}…`}
       </div>
 
       {/* Player entries in turn order */}
-      <div className="player-list-panel__entries" role="list" aria-label="Players in turn order">
+      <div className="player-list-panel__entries" role="list" aria-label="玩家回合顺序">
         {playerList.map(player => (
           <PlayerEntry
             key={player.id}

@@ -6,7 +6,7 @@ export const ENEMY_THUGS_GRAY = "thugs_gray" as const;
 
 export const THUGS_GRAY: EnemyDefinition = {
   id: ENEMY_THUGS_GRAY,
-  name: "Thugs",
+  name: "恶棍",
   color: ENEMY_COLOR_GRAY,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

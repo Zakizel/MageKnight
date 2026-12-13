@@ -31,7 +31,7 @@ export function buildBannerProtectionModel(
 
   return {
     isActive,
-    title: pending?.label || "Banner of Protection",
+    title: pending?.label || "防护战旗",
     removeAllLabel: pending?.options[0] || "Remove All Wounds (Destroy Banner)",
     keepLabel: pending?.options[1] || "Keep Wounds (Keep Banner)",
     removeAllAction: options.removeAllAction,
@@ -60,8 +60,7 @@ export function BannerProtectionView({
       <div className="overlay__content choice-selection">
         <h2 className="choice-selection__title">{model.title}</h2>
         <p style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}>
-          Choose whether to destroy Banner of Protection to remove all wounds
-          received this turn.
+          选择是否摧毁防护战旗以移除本回合受到的所有创伤。
         </p>
         <div
           className="choice-selection__options"

@@ -6,7 +6,7 @@ export const ENEMY_ELEMENTAL_PRIESTS = "elemental_priests" as const;
 
 export const ELEMENTAL_PRIESTS: EnemyDefinition = {
   id: ENEMY_ELEMENTAL_PRIESTS,
-  name: "Elemental Priests",
+  name: "元素祭司",
   color: ENEMY_COLOR_GREEN,
   attack: 0, // Multiple attacks - use attacks array
   attackElement: ELEMENT_PHYSICAL,

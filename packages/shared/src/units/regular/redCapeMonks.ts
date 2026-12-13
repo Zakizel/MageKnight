@@ -19,7 +19,7 @@ import { UNIT_RED_CAPE_MONKS } from "../ids.js";
 
 export const RED_CAPE_MONKS: UnitDefinition = {
   id: UNIT_RED_CAPE_MONKS,
-  name: "Red Cape Monks",
+  name: "红袍僧侣",
   type: UNIT_TYPE_REGULAR,
   level: 2,
   influence: 7,

@@ -10,7 +10,7 @@ import "./ActivityFeed.css";
 const MAX_MESSAGES = 50;
 
 const CHRONICLE_PANEL_ID = "activity-feed-chronicle" as const;
-const CHRONICLE_TOGGLE_LABEL = "Chronicle" as const;
+const CHRONICLE_TOGGLE_LABEL = "编年史" as const;
 const CHRONICLE_EMPTY = "Nothing to report yet." as const;
 
 export function ActivityFeed() {
@@ -71,14 +71,14 @@ export function ActivityFeed() {
     .join(" ");
 
   return (
-    <aside className={feedClass} aria-label="Game chronicle">
+    <aside className={feedClass} aria-label="游戏编年史">
       <button
         type="button"
         className="activity-feed__toggle"
         onClick={toggle}
         aria-expanded={!collapsed}
         aria-controls={CHRONICLE_PANEL_ID}
-        title="Toggle chronicle (keyboard L)"
+        title="切换编年史（键盘 L）"
       >
         <span className="activity-feed__toggle-label">{CHRONICLE_TOGGLE_LABEL}</span>
         <kbd className="activity-feed__toggle-kbd" aria-hidden="true">

@@ -16,7 +16,7 @@ export const ENEMY_DRAGON_SUMMONER = "dragon_summoner" as const;
  */
 export const DRAGON_SUMMONER: EnemyDefinition = {
   id: ENEMY_DRAGON_SUMMONER,
-  name: "Dragon Summoner",
+  name: "巨龙召唤者",
   color: ENEMY_COLOR_RED,
   attack: 0, // Multiple attacks - use attacks array
   attackElement: ELEMENT_PHYSICAL,

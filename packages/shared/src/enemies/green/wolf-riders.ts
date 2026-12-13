@@ -6,7 +6,7 @@ export const ENEMY_WOLF_RIDERS = "wolf_riders" as const;
 
 export const WOLF_RIDERS: EnemyDefinition = {
   id: ENEMY_WOLF_RIDERS,
-  name: "Wolf Riders",
+  name: "狼骑",
   color: ENEMY_COLOR_GREEN,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

@@ -27,7 +27,7 @@ const SCOUTS_EXTENDED_MOVE = "scouts_extended_move";
 
 export const SCOUTS: UnitDefinition = {
   id: UNIT_SCOUTS,
-  name: "Scouts",
+  name: "斥候",
   type: UNIT_TYPE_REGULAR,
   level: 1,
   influence: 4,
@@ -47,14 +47,14 @@ export const SCOUTS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: SCOUTS_SCOUT_PEEK,
-      displayName: "Scout (Reveal nearby tokens)",
+      displayName: "斥候（揭示附近标记）",
       requiresCombat: false,
     },
     // Move 2 with extended reveal (can reveal tiles at distance 2 instead of 1)
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: SCOUTS_EXTENDED_MOVE,
-      displayName: "Move 2 (Extended Explore)",
+      displayName: "移动 2（扩展探索）",
       requiresCombat: false,
     },
   ],

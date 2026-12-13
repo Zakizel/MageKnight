@@ -26,7 +26,7 @@ export interface EnemyTooltipContentProps {
   showHeader?: boolean;
   /** Starting index for animation delay (for chaining with other content) */
   startIndex?: number;
-  /** Whether these are rampaging enemies */
+  /** Whether these are rampaging enemy */
   isRampaging?: boolean;
 }
 
@@ -60,7 +60,7 @@ export function EnemyTooltipContent({
   startIndex = 0,
   isRampaging = false,
 }: EnemyTooltipContentProps) {
-  // Filter to only revealed enemies with token IDs
+  // Filter to only revealed enemy with token IDs
   const revealedEnemies = enemies.filter((e) => e.isRevealed && e.tokenId);
   const unrevealedCount = enemies.filter((e) => !e.isRevealed).length;
   const enemyBaseIndex = startIndex + (showHeader ? 1 : 0);
@@ -96,9 +96,9 @@ export function EnemyTooltipContent({
                     className="enemy-tooltip__token-back"
                   />
                 )}
-                <span className="enemy-tooltip__enemy-name">Unknown Enemy</span>
+                <span className="enemy-tooltip__enemy-name">未知敌人</span>
                 {isRampaging && (
-                  <span className="enemy-tooltip__rampaging-badge">Rampaging</span>
+                  <span className="enemy-tooltip__rampaging-badge">狂暴</span>
                 )}
               </div>
             </div>
@@ -127,7 +127,7 @@ export function EnemyTooltipContent({
               )}
               <span className="enemy-tooltip__enemy-name">{definition.name}</span>
               {isRampaging && (
-                <span className="enemy-tooltip__rampaging-badge">Rampaging</span>
+                <span className="enemy-tooltip__rampaging-badge">狂暴</span>
               )}
             </div>
 
@@ -139,7 +139,7 @@ export function EnemyTooltipContent({
                       <GameIcon
                         type={getAttackIconType(definition.attackElement)}
                         size={20}
-                        title="Attack"
+                        title="攻击"
                       />
                     </span>
                     <span className="enemy-tooltip__stat-value">?</span>
@@ -152,7 +152,7 @@ export function EnemyTooltipContent({
                           <GameIcon
                             type={getAttackIconType(group.element)}
                             size={20}
-                            title="Attack"
+                            title="攻击"
                           />
                         </span>
                         <span className="enemy-tooltip__stat-value">
@@ -169,13 +169,13 @@ export function EnemyTooltipContent({
               </span>
               <span className="enemy-tooltip__stat">
                 <span className="enemy-tooltip__stat-icon">
-                  <GameIcon type="armor" size={20} title="Armor" />
+                  <GameIcon type="armor" size={20} title="护甲" />
                 </span>
                 <span className="enemy-tooltip__stat-value">{definition.armor}</span>
               </span>
               <span className="enemy-tooltip__stat">
                 <span className="enemy-tooltip__stat-icon">
-                  <GameIcon type="fame" size={20} title="Fame" />
+                  <GameIcon type="fame" size={20} title="声望" />
                 </span>
                 <span className="enemy-tooltip__stat-value">{definition.fame}</span>
               </span>
@@ -207,13 +207,13 @@ export function EnemyTooltipContent({
 
             {hasResistances && (
               <div className="enemy-tooltip__resistances">
-                <span className="enemy-tooltip__resistance-label">Resists:</span>
+                <span className="enemy-tooltip__resistance-label">抗性：</span>
                 {definition.resistances.includes("physical") && (
-                  <span className="enemy-tooltip__resistance">Physical</span>
+                  <span className="enemy-tooltip__resistance">物理</span>
                 )}
                 {definition.resistances.includes("fire") && (
                   <span className="enemy-tooltip__resistance enemy-tooltip__resistance--fire">
-                    Fire
+                    火焰
                   </span>
                 )}
                 {definition.resistances.includes("ice") && (

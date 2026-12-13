@@ -4,7 +4,7 @@
  * Wired to Rust LegalActions — all combat actions are derived from the
  * legalActions[] array via useCombatActions().
  *
- * No modal - enemies appear as large tokens floating over the board,
+ * No modal - enemy appear as large tokens floating over the board,
  * player hand stays visible at bottom.
  */
 
@@ -80,15 +80,15 @@ function CombatManaDisplay() {
   };
 
   const crystalEntries: { color: BasicManaColor; label: string }[] = [
-    { color: MANA_RED, label: "Red Crystal" },
-    { color: MANA_BLUE, label: "Blue Crystal" },
-    { color: MANA_GREEN, label: "Green Crystal" },
-    { color: MANA_WHITE, label: "White Crystal" },
+    { color: MANA_RED, label: "红色水晶" },
+    { color: MANA_BLUE, label: "蓝色水晶" },
+    { color: MANA_GREEN, label: "绿色水晶" },
+    { color: MANA_WHITE, label: "白色水晶" },
   ];
 
   return (
     <div className="combat-mana">
-      <div className="combat-mana__label">Mana</div>
+      <div className="combat-mana__label">法力</div>
       <div className="combat-mana__content">
         {/* Crystals */}
         {hasCrystals && (
@@ -100,7 +100,7 @@ function CombatManaDisplay() {
                 <span
                   key={color}
                   className={`combat-mana__crystal combat-mana__crystal--${color}${isClickable ? " combat-mana__crystal--clickable" : ""}`}
-                  title={isClickable ? `Convert ${label} to mana token` : label}
+                  title={isClickable ? `将 ${label} 转化为法力标记` : label}
                   onClick={() => handleCrystalClick(color)}
                   role={isClickable ? "button" : undefined}
                   tabIndex={isClickable ? 0 : undefined}
@@ -157,18 +157,18 @@ function AccumulatorDisplay() {
     // When a declared attack is active, always show the accumulator (even at 0)
     if (relevantAttack === 0 && !hasDeclaredAttack) return null;
 
-    // Check if any living enemies are fortified (need siege to hit in ranged phase)
+    // Check if any living enemy are fortified (need siege to hit in ranged phase)
     const combat = state.combat;
     const hasFortifiedEnemy = combat.enemies.some(e =>
       !e.isDefeated && (e.abilities.includes("fortified") || combat.isAtFortifiedSite)
     );
 
     // In ranged/siege phase, show Ranged and Siege separately when:
-    // - There are fortified enemies (so player knows they need siege)
+    // - There are fortified enemy (so player knows they need siege)
     // - Or player has both types (so they understand what they have)
     const showSeparateRangedSiege = isRangedSiege && (hasFortifiedEnemy || (totalRanged > 0 && totalSiege > 0));
 
-    // Check if any enemies have resistances that would halve some of our attack
+    // Check if any enemy have resistances that would halve some of our attack
     const hasFireResistantEnemy = state.combat.enemies.some(e => e.resistances.includes("fire") && !e.isDefeated);
     const hasIceResistantEnemy = state.combat.enemies.some(e => e.resistances.includes("ice") && !e.isDefeated);
 
@@ -190,17 +190,17 @@ function AccumulatorDisplay() {
           {/* Ranged section */}
           <div className="combat-hud__attack-type">
             <span className="combat-hud__accumulator-value">{totalRanged}</span>
-            <span className="combat-hud__accumulator-label">Ranged</span>
+            <span className="combat-hud__accumulator-label">远程</span>
           </div>
 
           <div className="combat-hud__attack-divider" />
 
-          {/* Siege section - highlight if fortified enemies present */}
+          {/* Siege section - highlight if fortified enemy present */}
           <div className={`combat-hud__attack-type ${hasFortifiedEnemy && totalSiege === 0 ? "combat-hud__attack-type--warning" : ""}`}>
             <span className="combat-hud__accumulator-value">{totalSiege}</span>
-            <span className="combat-hud__accumulator-label">Siege</span>
+            <span className="combat-hud__accumulator-label">攻城</span>
             {hasFortifiedEnemy && totalSiege === 0 && (
-              <span className="combat-hud__siege-hint">needed for 🏰</span>
+              <span className="combat-hud__siege-hint">🏰所需</span>
             )}
           </div>
 
@@ -225,7 +225,7 @@ function AccumulatorDisplay() {
       );
     }
 
-    // Standard single-value display (attack phase or no fortified enemies)
+    // Standard single-value display (attack phase or no fortified enemy)
     return (
       <div className="combat-hud__accumulator combat-hud__accumulator--attack">
         {hasDeclaredAttack ? (
@@ -234,14 +234,14 @@ function AccumulatorDisplay() {
               {relevantAttack} <span className="combat-hud__progress-separator">/</span> {declaredAttackArmorNeeded}
             </span>
             <span className="combat-hud__accumulator-label">
-              {isRangedSiege ? "Ranged" : "Attack"} vs Armor
+              {isRangedSiege ? "远程" : "攻击"} 对抗护甲
             </span>
           </>
         ) : (
           <>
             <span className="combat-hud__accumulator-value">{relevantAttack}</span>
             <span className="combat-hud__accumulator-label">
-              {isRangedSiege ? "Ranged" : "Attack"}
+              {isRangedSiege ? "远程" : "攻击"}
             </span>
           </>
         )}
@@ -278,7 +278,7 @@ function AccumulatorDisplay() {
         {/* Resistance warning */}
         {(hasFireResistantEnemy && elements.fire > 0) || (hasIceResistantEnemy && elements.ice > 0) ? (
           <div className="combat-hud__resistance-warning">
-            ⚠️ Some enemies resist elemental attacks
+            ⚠️ 部分敌人免疫元素攻击
           </div>
         ) : null}
       </div>
@@ -296,7 +296,7 @@ function AccumulatorDisplay() {
     return (
       <div className="combat-hud__accumulator combat-hud__accumulator--block">
         <span className="combat-hud__accumulator-value">{acc.block}</span>
-        <span className="combat-hud__accumulator-label">Block</span>
+        <span className="combat-hud__accumulator-label">格挡</span>
 
         {/* Elemental block breakdown */}
         {hasElementalBlock && (
@@ -456,7 +456,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
       );
 
       // Damage: find hero/unit actions for this enemy (by enemy index)
-      const enemyIndex = index; // enemies array is in order
+      const enemyIndex = index; // enemy array is in order
       const damageToHero = combatActions.damageToHeroOptions.find(
         d => d.enemyIndex === enemyIndex
       );
@@ -467,7 +467,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
       // SubsetSelect: map index to enemy (non-defeated, in combat order)
       const subsetSelectAction = combatActions.subsetSelectOptions.find(
         s => {
-          // Map subset index to eligible enemies (non-defeated, ordered)
+          // Map subset index to eligible enemy (non-defeated, ordered)
           const eligible = enemies.filter(e => !e.isDefeated);
           const eligibleIndex = eligible.findIndex(e => e.instanceId === enemy.instanceId);
           return eligibleIndex === s.index;
@@ -549,7 +549,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
       {/* PixiJS Screen Effects - damage/block/attack flashes */}
       <PixiScreenEffects activeEffect={activeEffect} effectKey={effectKey} />
 
-      <div className="combat-scene__top-tray" aria-label="Combat mana and dice">
+      <div className="combat-scene__top-tray" aria-label="战斗法力与骰子">
         <div className="combat-scene__mana-resources">
           <CombatManaDisplay />
         </div>
@@ -603,7 +603,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
         </div>
       </div>
 
-      <div className="combat-scene__dock" aria-label="Combat status and actions">
+      <div className="combat-scene__dock" aria-label="战斗状态与行动">
         <AccumulatorDisplay />
         <div className="combat-scene__dock-actions">
           {combatActions.convertMoveToAttack.length > 0 && !combatActions.isSelectingTargets && (
@@ -615,7 +615,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
                   onClick={() => sendAction(opt.action)}
                   type="button"
                 >
-                  Convert {opt.movePoints} Move → {opt.attackType === "ranged" ? "Ranged" : opt.attackType === "siege" ? "Siege" : "Attack"}
+                  将 {opt.movePoints} 点移动转化为 {opt.attackType === "ranged" ? "Ranged" : opt.attackType === "siege" ? "Siege" : "Attack"}
                 </button>
               ))}
             </div>
@@ -627,7 +627,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
               onClick={() => sendAction(combatActions.subsetConfirmAction!)}
               type="button"
             >
-              Confirm targets
+              确认目标
             </button>
           )}
 
@@ -640,7 +640,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
               }}
               type="button"
             >
-              Resolve attack
+              结算攻击
             </button>
           )}
 
@@ -653,7 +653,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
                   onClick={() => sendAction(opt.action)}
                   type="button"
                 >
-                  Convert {opt.influencePoints} influence → block
+                  将 {opt.influencePoints} 点影响力转化为格挡
                 </button>
               ))}
             </div>
@@ -665,7 +665,7 @@ function CombatOverlayInner({ combat }: CombatOverlayProps) {
               onClick={() => sendAction(combatActions.payHeroesAssaultAction!)}
               type="button"
             >
-              Pay Heroes Assault
+              支付英雄攻城影响力
             </button>
           )}
 

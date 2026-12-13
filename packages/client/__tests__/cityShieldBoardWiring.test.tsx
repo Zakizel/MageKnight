@@ -206,7 +206,7 @@ describe("useGameBoardRenderer shield layer behavior", () => {
       await flushAsyncRender();
 
       expect(layers.shields.children).toHaveLength(1);
-      expect(readShieldInitials(layers)).toEqual(["A", "T", "T"]);
+      expect(readShieldInitials(layers)).toEqual(["艾", "托", "托"]);
       const initialStack = layers.shields.children[0]!;
       expect(
         (initialStack.children[1] as Container).children.some(
@@ -255,7 +255,7 @@ describe("useGameBoardRenderer shield layer behavior", () => {
 
       expect(layers.shields.children).toHaveLength(1);
       expect(layers.shields.children[0]).not.toBe(initialStack);
-      expect(readShieldInitials(layers)).toEqual(["T", "A", "A"]);
+      expect(readShieldInitials(layers)).toEqual(["托", "艾", "艾"]);
     } finally {
       try {
         await harness.cleanup();
@@ -331,7 +331,7 @@ describe("useGameBoardRenderer shield layer behavior", () => {
         `shield-token-0-${PLAYER_0}`,
         `shield-token-1-${PLAYER_1}`,
       ]);
-      expect(readShieldInitials(layers)).toEqual(["A", "T"]);
+      expect(readShieldInitials(layers)).toEqual(["艾", "托"]);
 
       // A subsequent render with unchanged map & players reuses the committed shield stack.
       await act(async () => {
@@ -620,7 +620,7 @@ describe("useGameBoardRenderer shield layer behavior", () => {
       expect(faceLoadCount).toBe(2);
       expect(layers.enemies.children).toHaveLength(1);
       expect(revealingHolder.ref?.current.size).toBe(0);
-      expect(readShieldInitials(layers)).toEqual(["A", "T"]);
+      expect(readShieldInitials(layers)).toEqual(["艾", "托"]);
 
       // Resolving the stale cancelled exploration face load must not append a second enemy sprite.
       await act(async () => {
@@ -699,16 +699,15 @@ describe("PixiHexGrid HexTooltip player prop wiring", () => {
 
       const leaderRow = shieldsSection!.querySelector(`[data-player-id="${PLAYER_1}"]`);
       expect(leaderRow).not.toBeNull();
-      expect(leaderRow!.textContent).toContain("Tovak");
+      expect(leaderRow!.textContent).toContain("托瓦克");
       expect(leaderRow!.textContent).not.toContain(PLAYER_1);
-      expect(leaderRow!.querySelector('[data-role="leader"]')?.textContent).toBe("Leader");
+      expect(leaderRow!.querySelector('[data-role="leader"]')?.textContent).toBe("领袖");
 
       const participantRow = shieldsSection!.querySelector(`[data-player-id="${PLAYER_0}"]`);
       expect(participantRow).not.toBeNull();
-      expect(participantRow!.textContent).toContain("Arythea");
+      expect(participantRow!.textContent).toContain("艾丽丝娅");
       expect(participantRow!.textContent).not.toContain(PLAYER_0);
-      expect(participantRow!.querySelector('[data-role="participant"]')?.textContent).toBe(
-        "Participant"
+      expect(participantRow!.querySelector('[data-role="participant"]')?.textContent).toBe("参与者"
       );
     } finally {
       try {

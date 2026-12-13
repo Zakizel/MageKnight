@@ -13,7 +13,7 @@ export function DisplayTab() {
   return (
     <>
       <section className="debug-panel__section">
-        <h4>Map Display</h4>
+        <h4>地图显示</h4>
         <div className="debug-panel__row">
           <label className="debug-panel__checkbox-label">
             <input

@@ -15,7 +15,7 @@ import { MANA_BLUE, MANA_RED } from "../../ids.js";
 
 export const CATAPULTS: UnitDefinition = {
   id: UNIT_CATAPULTS,
-  name: "Catapults",
+  name: "投石车",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,

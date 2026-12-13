@@ -7,7 +7,7 @@ interface PlayerEntryProps {
   isLocalPlayer: boolean;
 }
 
-const FLIPPED_TOKEN_TOOLTIP = "Round Order token flipped — next turn skipped";
+const FLIPPED_TOKEN_TOOLTIP = "回合顺序标记已翻转——跳过下一回合";
 
 export function PlayerEntry({ player, isActive, isLocalPlayer }: PlayerEntryProps) {
   const isTokenFlipped = player.roundOrderTokenFlipped;
@@ -19,7 +19,7 @@ export function PlayerEntry({ player, isActive, isLocalPlayer }: PlayerEntryProp
     isTokenFlipped && "player-entry--token-flipped",
   ].filter(Boolean).join(" ");
 
-  const statusText = isActive ? "Active Turn" : "Waiting";
+  const statusText = isActive ? "当前回合" : "等待中";
   const title = isTokenFlipped
     ? `${player.hero} - ${statusText} (${FLIPPED_TOKEN_TOOLTIP})`
     : `${player.hero} - ${statusText}`;
@@ -35,31 +35,31 @@ export function PlayerEntry({ player, isActive, isLocalPlayer }: PlayerEntryProp
       <span className="player-entry__hero">{player.hero}</span>
 
       {/* Level */}
-      <span className="player-entry__stat player-entry__stat--level" title="Level">
+      <span className="player-entry__stat player-entry__stat--level" title="等级">
         <span className="player-entry__icon">⬡</span>
         <span className="player-entry__value">{player.level}</span>
       </span>
 
       {/* Fame */}
-      <span className="player-entry__stat player-entry__stat--fame" title="Fame">
+      <span className="player-entry__stat player-entry__stat--fame" title="声望">
         <span className="player-entry__icon">★</span>
         <span className="player-entry__value">{player.fame}</span>
       </span>
 
       {/* Armor */}
-      <span className="player-entry__stat player-entry__stat--armor" title="Armor">
+      <span className="player-entry__stat player-entry__stat--armor" title="护甲">
         <span className="player-entry__icon">🛡</span>
         <span className="player-entry__value">{player.armor}</span>
       </span>
 
       {/* Move Points */}
-      <span className="player-entry__stat player-entry__stat--move" title="Move Points">
+      <span className="player-entry__stat player-entry__stat--move" title="移动点">
         <span className="player-entry__icon">→</span>
         <span className="player-entry__value">{player.movePoints}</span>
       </span>
 
       {/* Influence Points */}
-      <span className="player-entry__stat player-entry__stat--influence" title="Influence">
+      <span className="player-entry__stat player-entry__stat--influence" title="影响力">
         <span className="player-entry__icon">♦</span>
         <span className="player-entry__value">{player.influencePoints}</span>
       </span>
@@ -70,13 +70,13 @@ export function PlayerEntry({ player, isActive, isLocalPlayer }: PlayerEntryProp
           className="player-entry__badge player-entry__badge--flipped"
           title={FLIPPED_TOKEN_TOOLTIP}
         >
-          SKIP NEXT
+          跳过下回合
         </span>
       )}
 
       {/* YOU badge for local player */}
       {isLocalPlayer && (
-        <span className="player-entry__badge">YOU</span>
+        <span className="player-entry__badge">你</span>
       )}
     </div>
   );

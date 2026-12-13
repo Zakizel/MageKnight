@@ -230,7 +230,7 @@ function animateTileIntro(
 /**
  * Animate tile reveal during exploration
  *
- * Similar to intro animation with callback for sequencing enemies after tile lands.
+ * Similar to intro animation with callback for sequencing enemy after tile lands.
  */
 function animateTileReveal(
   data: TileAnimData,

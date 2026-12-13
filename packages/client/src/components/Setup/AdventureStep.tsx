@@ -37,7 +37,7 @@ export function AdventureStep({
   playerCount,
   mapTiles,
   isLaunchable,
-  nextLabel = "Take your seats",
+  nextLabel = "入座",
   enabledExpansions,
   onToggleExpansion,
   onSelectScenario,
@@ -60,16 +60,16 @@ export function AdventureStep({
     (_, index) => scenario.minPlayers + index
   );
   const facts = [
-    { term: "Goal", value: scenario.objective },
-    { term: "Length", value: scenario.rounds },
-    { term: "Time", value: scenario.tableLength },
+    { term: "目标", value: scenario.objective },
+    { term: "时长", value: scenario.rounds },
+    { term: "时长", value: scenario.tableLength },
   ];
 
   return (
     <main className="setup-beat setup-adventure">
       {mapTiles && <ScenarioMapPreview tiles={mapTiles} />}
 
-      <nav className="setup-adventure__list" aria-label="Scenarios">
+      <nav className="setup-adventure__list" aria-label="剧本">
         {groups.map((group) => {
           const label = categoryLabels[group.category] ?? group.category;
           return (
@@ -95,7 +95,7 @@ export function AdventureStep({
         })}
       </nav>
 
-      <section className="setup-feature" aria-label="Scenario detail">
+      <section className="setup-feature" aria-label="剧本详情">
         <h1 className="setup-feature__title">{scenario.title}</h1>
         <p className="setup-feature__premise">{scenario.premise}</p>
 
@@ -109,8 +109,8 @@ export function AdventureStep({
         </dl>
 
         {playerCounts.length > 1 && (
-          <div className="setup-feature__option" role="group" aria-label="Number of players">
-            <span className="setup-feature__option-label">Players</span>
+          <div className="setup-feature__option" role="group" aria-label="玩家人数">
+            <span className="setup-feature__option-label">玩家</span>
             {playerCounts.map((count) => (
               <button
                 key={`count-${count}`}
@@ -127,8 +127,8 @@ export function AdventureStep({
         )}
 
         {enabledExpansions && onToggleExpansion && (
-          <div className="setup-feature__option" role="group" aria-label="Expansions">
-            <span className="setup-feature__option-label">Expansions</span>
+          <div className="setup-feature__option" role="group" aria-label="扩展包">
+            <span className="setup-feature__option-label">扩展包</span>
             {ALL_EXPANSIONS.map((expansionId) => {
               const enabled = enabledExpansions.includes(expansionId);
               return (

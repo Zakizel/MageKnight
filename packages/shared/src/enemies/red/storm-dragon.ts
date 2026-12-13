@@ -11,7 +11,7 @@ export const ENEMY_STORM_DRAGON = "storm_dragon" as const;
 
 export const STORM_DRAGON: EnemyDefinition = {
   id: ENEMY_STORM_DRAGON,
-  name: "Storm Dragon",
+  name: "风暴巨龙",
   color: ENEMY_COLOR_RED,
   attack: 4,
   attackElement: ELEMENT_ICE,

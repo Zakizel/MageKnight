@@ -7,7 +7,7 @@ export const ENEMY_EARTH_ELEMENTAL = "earth_elemental" as const;
 
 export const EARTH_ELEMENTAL: EnemyDefinition = {
   id: ENEMY_EARTH_ELEMENTAL,
-  name: "Earth Elemental",
+  name: "大地元素",
   color: ENEMY_COLOR_BROWN,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

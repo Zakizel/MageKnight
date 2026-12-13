@@ -216,7 +216,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
             className="healing-allocation__close"
             onClick={onClose}
             disabled={isSubmitting}
-            aria-label="Close healing dialog"
+            aria-label="关闭治疗对话框"
           >
             &times;
           </button>
@@ -225,7 +225,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
         {/* Budget Summary Strip */}
         <div className="healing-allocation__budget">
           <div className="healing-allocation__stat">
-            <span className="healing-allocation__stat-label">Healing Points</span>
+            <span className="healing-allocation__stat-label">治疗点</span>
             <span className="healing-allocation__stat-value healing-allocation__stat-value--heal">
               {evaluation.allocatedPoints} / {budget.totalAvailablePoints} HP
             </span>
@@ -238,7 +238,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
 
           {budget.mode === "site" && (
             <div className="healing-allocation__stat">
-              <span className="healing-allocation__stat-label">Influence Cost</span>
+              <span className="healing-allocation__stat-label">影响力费用</span>
               <span className="healing-allocation__stat-value healing-allocation__stat-value--influence">
                 {evaluation.influenceCost} / {budget.effectiveInfluence}
               </span>
@@ -262,7 +262,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
             {/* Hero Wounds Row */}
             {budget.heroWoundsInHand > 0 && (
               <div className="healing-allocation__section">
-                <h3 className="healing-allocation__section-title">Hero</h3>
+                <h3 className="healing-allocation__section-title">英雄</h3>
                 <div
                   className={`healing-allocation__row ${
                     draft.heroWounds > 0 ? "healing-allocation__row--active" : ""
@@ -288,7 +288,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
                       className="healing-allocation__step-btn"
                       onClick={() => handleAdjustHero(-1)}
                       disabled={draft.heroWounds <= 0 || isSubmitting}
-                      aria-label="Decrease hero wounds healed"
+                      aria-label="减少英雄创伤治疗量"
                     >
                       -
                     </button>
@@ -300,7 +300,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
                       className="healing-allocation__step-btn"
                       onClick={() => handleAdjustHero(1)}
                       disabled={!canIncrementHero}
-                      aria-label="Increase hero wounds healed"
+                      aria-label="增加英雄创伤治疗量"
                     >
                       +
                     </button>
@@ -312,7 +312,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
             {/* Wounded Units Section */}
             {budget.woundedUnits.length > 0 && (
               <div className="healing-allocation__section">
-                <h3 className="healing-allocation__section-title">Wounded Units</h3>
+                <h3 className="healing-allocation__section-title">受伤单位</h3>
                 {budget.woundedUnits.map((unit) => {
                   const allocated = draft.unitHeals[unit.instanceId] ?? 0;
                   const canIncrementUnit =
@@ -360,7 +360,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
                                 : "healing-allocation__badge--wound"
                             }`}
                           >
-                            {unit.isPoisoned ? "Poisoned (2 wounds)" : "1 wound"}
+                            {unit.isPoisoned ? "中毒（2 创伤）" : "1 wound"}
                           </span>
                           {unit.state !== UNIT_STATE_READY && (
                             <span className="healing-allocation__badge healing-allocation__badge--spent">
@@ -435,7 +435,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
               onClick={onClose}
               disabled={isSubmitting}
             >
-              Cancel
+              取消
             </button>
             <button
               type="button"
@@ -444,7 +444,7 @@ function HealingAllocationDialog({ onClose }: { onClose: () => void }) {
               disabled={!evaluation.canConfirm || isSubmitting}
               data-testid="confirm-healing-btn"
             >
-              {isSubmitting ? "Healing..." : "Confirm Healing"}
+              {isSubmitting ? "治疗……" : "确认治疗"}
             </button>
           </div>
         </div>

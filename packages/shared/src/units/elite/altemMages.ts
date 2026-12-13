@@ -26,7 +26,7 @@ const ALTEM_MAGES_ATTACK_MODIFIER = "altem_mages_attack_modifier";
 
 export const ALTEM_MAGES: UnitDefinition = {
   id: UNIT_ALTEM_MAGES,
-  name: "Altem Mages",
+  name: "阿尔忒姆法师",
   type: UNIT_TYPE_ELITE,
   level: 4,
   influence: 12,
@@ -38,7 +38,7 @@ export const ALTEM_MAGES: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: ALTEM_MAGES_GAIN_TWO_MANA,
-      displayName: "Gain 2 Mana Tokens",
+      displayName: "获得 2 个法力标记",
       requiresCombat: false,
     },
     // Ability 2: Cold Fire Attack 5 OR Cold Fire Block 5 (free, combat)
@@ -46,13 +46,13 @@ export const ALTEM_MAGES: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: ALTEM_MAGES_COLD_FIRE_ATTACK_OR_BLOCK,
-      displayName: "Cold Fire Attack OR Block 5",
+      displayName: "冷火攻击或格挡 5",
     },
     // Ability 3: (Black Mana) Attack modifier - Cold Fire or Siege
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: ALTEM_MAGES_ATTACK_MODIFIER,
-      displayName: "All Attacks: Cold Fire or +Siege",
+      displayName: "所有攻击：冷火 或 +攻城",
       manaCost: MANA_BLACK,
     },
   ],

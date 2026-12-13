@@ -7,7 +7,7 @@ export const ENEMY_ELVEN_PROTECTORS = "elven_protectors" as const;
 
 export const ELVEN_PROTECTORS: EnemyDefinition = {
   id: ENEMY_ELVEN_PROTECTORS,
-  name: "Elven Protectors",
+  name: "精灵守护者",
   color: ENEMY_COLOR_GREEN,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

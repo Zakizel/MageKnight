@@ -33,7 +33,7 @@ export function GladeWoundDecision() {
   return (
     <div className="overlay">
       <div className="overlay__content choice-selection">
-        <h2 className="choice-selection__title">Magical Glade</h2>
+        <h2 className="choice-selection__title">魔法林地</h2>
         <p style={{ color: "#999", marginBottom: "1rem", textAlign: "center" }}>
           You may discard one wound card
         </p>

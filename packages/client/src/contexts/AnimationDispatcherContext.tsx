@@ -29,7 +29,7 @@ export type AnimationEvent =
   | "intro-start"           // Intro sequence begins (triggers tile animations)
   | "tiles-complete"        // All tile animations finished
   | "hero-complete"         // Hero reveal animation finished
-  | "enemies-complete"      // All enemy animations finished
+  | "enemies-complete"      // All enemies animations finished
   | "mana-source-complete"  // Mana source dice reveal finished (before tactics)
   | "tactics-complete"      // Tactic dealing animation finished
   | "ui-settle-start"       // UI elements begin animating in (deck, seal)

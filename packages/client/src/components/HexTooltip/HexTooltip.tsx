@@ -1,5 +1,5 @@
 /**
- * HexTooltip - Unified tooltip for hex information (sites, enemies)
+ * HexTooltip - Unified tooltip for hex information (sites, enemy)
  *
  * Disney animation principles:
  * - Page unfold/flip reveal

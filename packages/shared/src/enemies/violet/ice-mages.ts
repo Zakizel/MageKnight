@@ -6,7 +6,7 @@ export const ENEMY_ICE_MAGES = "ice_mages" as const;
 
 export const ICE_MAGES: EnemyDefinition = {
   id: ENEMY_ICE_MAGES,
-  name: "Ice Mages",
+  name: "冰霜法师",
   color: ENEMY_COLOR_VIOLET,
   attack: 5,
   attackElement: ELEMENT_ICE,

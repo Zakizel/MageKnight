@@ -47,31 +47,31 @@ interface ElementInfoEntry {
 
 const ELEMENT_INFO: Record<string, ElementInfoEntry> = {
   physical: {
-    name: "Physical",
+    name: "物理",
     color: "#9ca3af",
-    blockTip: "Any Block type is fully efficient.",
+    blockTip: "任意格挡类型均可完全抵消。",
   },
   fire: {
-    name: "Fire",
+    name: "火焰",
     color: "#ef4444",
-    blockTip: "Ice or ColdFire Block is fully efficient. Other Block types are halved.",
+    blockTip: "冰或冷火格挡可完全抵消，其他格挡类型减半。",
   },
   ice: {
-    name: "Ice",
+    name: "冰霜",
     color: "#3b82f6",
-    blockTip: "Fire or ColdFire Block is fully efficient. Other Block types are halved.",
+    blockTip: "火或冷火格挡可完全抵消，其他格挡类型减半。",
   },
   cold_fire: {
-    name: "ColdFire",
+    name: "冷火",
     color: "#a855f7",
-    blockTip: "Only ColdFire Block is fully efficient. All other Block types are halved.",
+    blockTip: "只有冷火格挡可完全抵消，其他所有格挡类型减半。",
   },
 };
 
 const DEFAULT_ELEMENT_INFO: ElementInfoEntry = {
-  name: "Physical",
+  name: "物理",
   color: "#9ca3af",
-  blockTip: "Any Block type is fully efficient.",
+  blockTip: "任意格挡类型均可完全抵消。",
 };
 
 function getAttackIconType(element: Element): GameIconType {
@@ -125,7 +125,7 @@ export function EnemyDetailPanel({ enemy, onClose }: EnemyDetailPanelProps) {
             />
             <div className="enemy-detail-header-text">
               <h2 className="enemy-detail-name">{enemy.name}</h2>
-              <span className="enemy-detail-esc-hint">Press ESC to close</span>
+              <span className="enemy-detail-esc-hint">按 ESC 关闭</span>
             </div>
           </div>
           <button className="enemy-detail-close" onClick={onClose} type="button">
@@ -162,10 +162,10 @@ export function EnemyDetailPanel({ enemy, onClose }: EnemyDetailPanelProps) {
               </div>
               <span className="enemy-detail-stat-label">
                 {hasMultipleAttacks
-                  ? "Attacks"
+                  ? "攻击"
                   : primaryElement !== "physical"
                     ? primaryElementInfo.name
-                    : "Attack"}
+                    : "攻击"}
               </span>
             </div>
           </div>
@@ -188,14 +188,14 @@ export function EnemyDetailPanel({ enemy, onClose }: EnemyDetailPanelProps) {
               ) : (
                 <span className="enemy-detail-stat-value">{enemy.armor}</span>
               )}
-              <span className="enemy-detail-stat-label">Armor</span>
+              <span className="enemy-detail-stat-label">护甲</span>
             </div>
           </div>
           <div className="enemy-detail-stat">
             <GameIcon type="fame" className="enemy-detail-stat-icon" />
             <div className="enemy-detail-stat-content">
               <span className="enemy-detail-stat-value">{enemy.fame}</span>
-              <span className="enemy-detail-stat-label">Fame</span>
+              <span className="enemy-detail-stat-label">声望</span>
             </div>
           </div>
         </div>
@@ -204,7 +204,7 @@ export function EnemyDetailPanel({ enemy, onClose }: EnemyDetailPanelProps) {
         {nonPhysicalElements.length > 0 && (
           <div className="enemy-detail-section">
             <h3 className="enemy-detail-section-title">
-              {nonPhysicalElements.length > 1 ? "Attack Elements" : "Attack"}
+              {nonPhysicalElements.length > 1 ? "攻击元素" : "Attack"}
             </h3>
             {nonPhysicalElements.map((element) => {
               const elementInfo = ELEMENT_INFO[element] ?? DEFAULT_ELEMENT_INFO;
@@ -225,7 +225,7 @@ export function EnemyDetailPanel({ enemy, onClose }: EnemyDetailPanelProps) {
         {/* Abilities */}
         {enemy.abilities.length > 0 && (
           <div className="enemy-detail-section">
-            <h3 className="enemy-detail-section-title">Abilities</h3>
+            <h3 className="enemy-detail-section-title">能力</h3>
             <div className="enemy-detail-abilities">
               {enemy.abilities.map((ability) => {
                 const desc = ABILITY_DESCRIPTIONS[ability as EnemyAbilityType];
@@ -256,7 +256,7 @@ export function EnemyDetailPanel({ enemy, onClose }: EnemyDetailPanelProps) {
         {/* Resistances */}
         {hasResistances && (
           <div className="enemy-detail-section">
-            <h3 className="enemy-detail-section-title">Resistances</h3>
+            <h3 className="enemy-detail-section-title">抗性</h3>
             <div className="enemy-detail-resistances">
               {activeResistances.map((resistance) => {
                 const desc = RESISTANCE_DESCRIPTIONS[resistance];

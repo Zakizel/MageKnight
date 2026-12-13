@@ -91,7 +91,7 @@ export function buildManaSearchModel(
   if (options.initiateAction != null && pending == null) {
     return {
       mode: "initiate",
-      title: "Mana Search",
+      title: "法力搜寻",
       maxSelectable: MAX_MANA_SEARCH_DICE,
       selectedCount: 0,
       dice: [],
@@ -101,7 +101,7 @@ export function buildManaSearchModel(
 
   return {
     mode: "hidden",
-    title: "Mana Search",
+    title: "法力搜寻",
     maxSelectable: MAX_MANA_SEARCH_DICE,
     selectedCount: 0,
     dice: [],
@@ -141,9 +141,9 @@ export function ManaSearchView({ model, epoch, onDispatch }: ManaSearchViewProps
           boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
           zIndex: 100,
         }}
-        title="Reroll up to 2 source dice (Mana Search)"
+        title="最多重掷 2 个来源骰（法力搜寻）"
       >
-        Mana Search
+        法力搜寻
       </button>
     );
   }
@@ -245,7 +245,7 @@ export function ManaSearchView({ model, epoch, onDispatch }: ManaSearchViewProps
                 fontWeight: 500,
               }}
             >
-              Cancel
+              取消
             </button>
           )}
         </div>

@@ -51,7 +51,7 @@ export function JoinGame({
   const [isLookingUp, setIsLookingUp] = useState(Boolean(initialParsedCode && !initialLobby));
   const [isJoining, setIsJoining] = useState(false);
   const [error, setError] = useState<string | null>(
-    initialError ?? (initialGameId && !initialParsedCode ? "Invalid room code in link." : null)
+    initialError ?? (initialGameId && !initialParsedCode ? "链接中的房间码无效。" : null)
   );
   const selectedHeroRef = useRef<HeroId | null>(selectedHero);
   const mountedRef = useRef(true);
@@ -248,7 +248,7 @@ export function JoinGame({
   // Stage 1: Room code / invite link entry (or loading direct link)
   if (!lobby) {
     return (
-      <MenuScene title="Join Game">
+      <MenuScene title="加入房间">
         <form className="setup-join" onSubmit={handleCodeSubmit}>
           {error && (
             <div className="setup-alert" role="alert">
@@ -256,7 +256,7 @@ export function JoinGame({
             </div>
           )}
           <div className="setup-field">
-            <label htmlFor="join-room-code">Room code or invite link</label>
+            <label htmlFor="join-room-code">房间码或邀请链接</label>
             <input
               id="join-room-code"
               type="text"
@@ -274,14 +274,14 @@ export function JoinGame({
               className="setup-button setup-button--primary"
               disabled={isLookingUp || !codeInput.trim()}
             >
-              {isLookingUp ? "Finding room" : "Find room"}
+              {isLookingUp ? "正在查找房间" : "查找房间"}
             </button>
             <button
               type="button"
               className="setup-button setup-button--ghost"
               onClick={onBackToMenu}
             >
-              Main Menu
+              主菜单
             </button>
           </div>
         </form>
@@ -293,7 +293,7 @@ export function JoinGame({
 
   if (isStarted || mySeatIndex < 0) {
     return (
-      <MenuScene title={isStarted ? "Game Started" : "Room Full"}>
+      <MenuScene title={isStarted ? "游戏开始" : "房间已满"}>
         <div className="setup-join">
           <p>
             {isStarted
@@ -313,7 +313,7 @@ export function JoinGame({
               className="setup-button setup-button--ghost"
               onClick={onBackToMenu}
             >
-              Main Menu
+              主菜单
             </button>
           </div>
         </div>
@@ -326,11 +326,11 @@ export function JoinGame({
     <div className="setup-screen">
       <header className="setup-spine">
         <div className="setup-spine__brand">
-          <b>Mage Knight</b>
-          <span>Join Game</span>
+          <b>魔法骑士</b>
+          <span>加入房间</span>
         </div>
         <p className="setup-spine__room">
-          Room <b>{lobby.gameId}</b>
+          房间 <b>{lobby.gameId}</b>
         </p>
         <div className="setup-spine__context">
           <span className="setup-spine__context-value">
@@ -342,7 +342,7 @@ export function JoinGame({
             disabled={isJoining}
             onClick={onBackToMenu}
           >
-            Main Menu
+            主菜单
           </button>
         </div>
       </header>
@@ -376,7 +376,7 @@ export function JoinGame({
           <p className="setup-party__status" role="status">
             {selectedHero
               ? `You'll join as ${seatName(mySeatIndex)}.`
-              : "Pick a hero nobody has taken."}
+              : "请选择一位尚未被占用的英雄。"}
           </p>
           <div className="setup-join__actions">
             <button
@@ -385,7 +385,7 @@ export function JoinGame({
               disabled={!selectedHero || isJoining}
               onClick={handleJoinSubmit}
             >
-              {isJoining ? "Joining" : "Join game"}
+              {isJoining ? "正在加入" : "加入游戏"}
             </button>
             <button
               type="button"

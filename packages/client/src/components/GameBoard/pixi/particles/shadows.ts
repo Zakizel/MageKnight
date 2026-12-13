@@ -80,7 +80,7 @@ export class DropShadow {
 }
 
 /**
- * Simple circular drop shadow for small objects like enemies
+ * Simple circular drop shadow for small objects like enemy
  */
 export class CircleShadow {
   private graphics: Graphics;

@@ -22,7 +22,7 @@ import { UNIT_THUGS } from "../ids.js";
 
 export const THUGS: UnitDefinition = {
   id: UNIT_THUGS,
-  name: "Thugs",
+  name: "恶棍",
   type: UNIT_TYPE_REGULAR,
   level: 1,
   influence: 5,
@@ -34,13 +34,13 @@ export const THUGS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: "thugs_attack",
-      displayName: "Attack 3 (Reputation -1)",
+      displayName: "攻击 3（声誉 -1）",
       requiresCombat: true,
     },
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: "thugs_influence",
-      displayName: "Influence 4 (Reputation -1)",
+      displayName: "影响力 4（声誉 -1）",
       requiresCombat: false,
     },
   ],

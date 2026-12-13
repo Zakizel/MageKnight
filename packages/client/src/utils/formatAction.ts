@@ -21,40 +21,58 @@ function humanizeVariant(name: string): string {
   return name.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
+
+/**
+ * Chinese display names for legal-action variants that reach the UI directly.
+ * These are protocol identifiers, so they are never translated in place.
+ */
+const ACTION_NAMES_ZH: Record<string, string> = {
+  "BurnMonastery": "焚毁修道院",
+  "BeginInteraction": "开始互动",
+  "DeclareRest": "宣告休整",
+  "ForfeitTurn": "放弃回合",
+  "EndTurn": "结束回合",
+  "Explore": "探索",
+  "ChallengeRampaging": "挑战狂暴敌人",
+  "ActivateUnit": "激活单位",
+  "Undo": "撤销",
+  "CancelCooperativeProposal": "取消协同攻城",
+};
+
 /** Format a LegalAction into a concise human-readable label. */
 export function formatAction(action: LegalAction): string {
   if (typeof action === "string") {
     switch (action) {
       case "EndTurn":
-        return "End Turn";
+        return "结束回合";
       case "BeginInteraction":
-        return "Begin Interaction";
+        return "开始互动";
       case "DeclareRest":
-        return "Declare Rest";
+        return "宣告休整";
       case "ForfeitTurn":
-        return "Forfeit Turn";
+        return "放弃回合";
       case ACTION_CANCEL_COOPERATIVE_PROPOSAL:
-        return "Cancel cooperative assault";
+        return "取消协同攻城";
       default:
-        return humanizeVariant(action);
+        return ACTION_NAMES_ZH[action] ?? humanizeVariant(action);
     }
   }
 
   if (ACTION_PROPOSE_COOPERATIVE_ASSAULT in action) {
     const coord = action.ProposeCooperativeAssault.hex_coord;
-    return `Propose cooperative assault (${coord.q},${coord.r})`;
+    return `提议协同攻城 (${coord.q},${coord.r})`;
   }
   if (ACTION_RESPOND_TO_COOPERATIVE_PROPOSAL in action) {
     return action.RespondToCooperativeProposal.accept
-      ? "Accept cooperative assault"
-      : "Decline cooperative assault";
+      ? "接受协同攻城"
+      : "拒绝协同攻城";
   }
 
   if ("PlayCardBasic" in action) {
-    return `Play ${humanizeId(action.PlayCardBasic.card_id)} (basic)`;
+    return `打出 ${humanizeId(action.PlayCardBasic.card_id)}（基础）`;
   }
   if ("PlayCardPowered" in action) {
-    return `Play ${humanizeId(action.PlayCardPowered.card_id)} (${action.PlayCardPowered.mana_color} powered)`;
+    return `打出 ${humanizeId(action.PlayCardPowered.card_id)}（${action.PlayCardPowered.mana_color} 充能）`;
   }
   if ("PlayCardSideways" in action) {
     const sideways = action.PlayCardSideways.sideways_as;
@@ -62,48 +80,48 @@ export function formatAction(action: LegalAction): string {
     return `${humanizeId(action.PlayCardSideways.card_id)} sideways${suffix}`;
   }
   if ("SelectTactic" in action) {
-    return `Tactic: ${humanizeId(action.SelectTactic.tactic_id)}`;
+    return `战术：${humanizeId(action.SelectTactic.tactic_id)}`;
   }
   if ("Move" in action) {
     const t = action.Move.target;
-    return `Move to (${t.q},${t.r})`;
+    return `移动到 (${t.q},${t.r})`;
   }
   if ("Explore" in action) {
-    return "Explore";
+    return "探索";
   }
   if ("ResolveChoice" in action) {
-    return `Choose option ${action.ResolveChoice.choice_index}`;
+    return `选择选项 ${action.ResolveChoice.choice_index}`;
   }
   if ("ChallengeRampaging" in action) {
-    return "Challenge rampaging";
+    return "挑战狂暴敌人";
   }
   if ("UseSkill" in action) {
-    return `Skill: ${humanizeId(action.UseSkill.skill_id)}`;
+    return `技能：${humanizeId(action.UseSkill.skill_id)}`;
   }
   if ("RecruitUnit" in action) {
-    return `Recruit ${humanizeId(action.RecruitUnit.unit_id)}`;
+    return `招募 ${humanizeId(action.RecruitUnit.unit_id)}`;
   }
   if ("ActivateUnit" in action) {
-    return "Activate unit";
+    return "激活单位";
   }
   if ("BuySpell" in action) {
-    return `Buy spell: ${humanizeId(action.BuySpell.card_id)}`;
+    return `购买法术：${humanizeId(action.BuySpell.card_id)}`;
   }
   if ("LearnAdvancedAction" in action) {
-    return `Learn AA: ${humanizeId(action.LearnAdvancedAction.card_id)}`;
+    return `学习进阶行动：${humanizeId(action.LearnAdvancedAction.card_id)}`;
   }
   if ("ChooseLevelUpSkill" in action) {
     const { skill_index, from_common_pool } = action.ChooseLevelUpSkill;
-    return `Level skill #${skill_index}${from_common_pool ? " (common)" : ""}`;
+    return `升级技能 #${skill_index}${from_common_pool ? "（公共）" : ""}`;
   }
   if ("ChooseLevelUpAdvancedAction" in action) {
-    return `Level AA: ${humanizeId(action.ChooseLevelUpAdvancedAction.advanced_action_id)}`;
+    return `升级进阶行动：${humanizeId(action.ChooseLevelUpAdvancedAction.advanced_action_id)}`;
   }
 
   // Fallback: humanize variant name + first string field value
   const type = actionType(action);
   const data = actionData(action);
-  const label = humanizeVariant(type);
+  const label = ACTION_NAMES_ZH[type] ?? humanizeVariant(type);
   if (data) {
     const firstVal = Object.values(data).find((v) => typeof v === "string");
     if (firstVal) return `${label}: ${humanizeId(firstVal)}`;

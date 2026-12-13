@@ -6,7 +6,7 @@ export const ENEMY_DEATH_DRAGON = "death_dragon" as const;
 
 export const DEATH_DRAGON: EnemyDefinition = {
   id: ENEMY_DEATH_DRAGON,
-  name: "Death Dragon",
+  name: "死亡巨龙",
   color: ENEMY_COLOR_RED,
   attack: 7,
   attackElement: ELEMENT_PHYSICAL,

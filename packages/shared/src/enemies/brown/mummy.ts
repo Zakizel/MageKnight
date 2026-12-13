@@ -7,7 +7,7 @@ export const ENEMY_MUMMY = "mummy" as const;
 
 export const MUMMY: EnemyDefinition = {
   id: ENEMY_MUMMY,
-  name: "Mummy",
+  name: "木乃伊",
   color: ENEMY_COLOR_BROWN,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

@@ -14,20 +14,20 @@ function soundSrc(file: string): string {
 
 // All available sound files (for debug panel)
 export const AVAILABLE_SOUNDS = [
-  { id: "card_hover", label: "Card Slide 1", src: soundSrc("card_hover.wav") },
-  { id: "card_slide_2", label: "Card Slide 2", src: soundSrc("card_slide_2.wav") },
-  { id: "card_playing_0", label: "Card Playing 0", src: soundSrc("card_playing_0.wav") },
-  { id: "card_playing_1", label: "Card Playing 1", src: soundSrc("card_playing_1.wav") },
-  { id: "card_playing_2", label: "Card Playing 2", src: soundSrc("card_playing_2.wav") },
-  { id: "card_playing_3", label: "Card Playing 3", src: soundSrc("card_playing_3.wav") },
-  { id: "card_playing_4", label: "Card Playing 4", src: soundSrc("card_playing_4.wav") },
-  { id: "card_deal_1", label: "Card Deal 1", src: soundSrc("card_deal_1.wav") },
-  { id: "card_deal_2", label: "Card Deal 2", src: soundSrc("card_deal_2.wav") },
-  { id: "card_deal_3", label: "Card Deal 3", src: soundSrc("card_deal_3.wav") },
-  { id: "card_deal_4", label: "Card Deal 4", src: soundSrc("card_deal_4.wav") },
-  { id: "card_deal_5", label: "Card Deal 5", src: soundSrc("card_deal_5.wav") },
-  { id: "card_play", label: "Card Slap 1", src: soundSrc("card_play.wav") },
-  { id: "card_slap_2", label: "Card Slap 2", src: soundSrc("card_slap_2.wav") },
+  { id: "card_hover", label: "滑牌 1", src: soundSrc("card_hover.wav") },
+  { id: "card_slide_2", label: "滑牌 2", src: soundSrc("card_slide_2.wav") },
+  { id: "card_playing_0", label: "出牌 0", src: soundSrc("card_playing_0.wav") },
+  { id: "card_playing_1", label: "出牌 1", src: soundSrc("card_playing_1.wav") },
+  { id: "card_playing_2", label: "出牌 2", src: soundSrc("card_playing_2.wav") },
+  { id: "card_playing_3", label: "出牌 3", src: soundSrc("card_playing_3.wav") },
+  { id: "card_playing_4", label: "出牌 4", src: soundSrc("card_playing_4.wav") },
+  { id: "card_deal_1", label: "发牌 1", src: soundSrc("card_deal_1.wav") },
+  { id: "card_deal_2", label: "发牌 2", src: soundSrc("card_deal_2.wav") },
+  { id: "card_deal_3", label: "发牌 3", src: soundSrc("card_deal_3.wav") },
+  { id: "card_deal_4", label: "发牌 4", src: soundSrc("card_deal_4.wav") },
+  { id: "card_deal_5", label: "发牌 5", src: soundSrc("card_deal_5.wav") },
+  { id: "card_play", label: "拍牌 1", src: soundSrc("card_play.wav") },
+  { id: "card_slap_2", label: "拍牌 2", src: soundSrc("card_slap_2.wav") },
 ] as const;
 
 export type SoundId = typeof AVAILABLE_SOUNDS[number]["id"];

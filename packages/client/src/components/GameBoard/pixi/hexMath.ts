@@ -89,7 +89,7 @@ export function calculateBounds(positions: PixelPosition[]): {
 }
 
 /**
- * Position enemies in a grid pattern within a hex
+ * Position enemy in a grid pattern within a hex
  */
 export function getEnemyOffset(
   index: number,
@@ -106,7 +106,7 @@ export function getEnemyOffset(
       y: (row - 0.5) * tokenSize * 0.7,
     };
   }
-  // For 5+ enemies, arrange in a tighter grid
+  // For 5+ enemy, arrange in a tighter grid
   const cols = 3;
   const row = Math.floor(index / cols);
   const col = index % cols;

@@ -1054,9 +1054,9 @@ export function computeHealingBudget(
 
   const siteName =
     siteType === RECRUIT_SITE_VILLAGE
-      ? "Village"
+      ? "村庄"
       : siteType === RECRUIT_SITE_MONASTERY
-        ? "Monastery"
+        ? "修道院"
         : null;
 
   return {

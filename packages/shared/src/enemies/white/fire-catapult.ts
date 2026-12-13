@@ -6,7 +6,7 @@ export const ENEMY_FIRE_CATAPULT = "fire_catapult" as const;
 
 export const FIRE_CATAPULT: EnemyDefinition = {
   id: ENEMY_FIRE_CATAPULT,
-  name: "Fire Catapult",
+  name: "火焰投石车",
   color: ENEMY_COLOR_WHITE,
   attack: 8,
   attackElement: ELEMENT_FIRE,

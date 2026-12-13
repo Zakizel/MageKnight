@@ -124,7 +124,7 @@ export function ReplayLoadScreen({ onLoad }: ReplayLoadScreenProps) {
 
   return (
     <div className="replay-load-screen">
-      <h1 className="replay-load-screen__title">Replay Viewer</h1>
+      <h1 className="replay-load-screen__title">回放查看器</h1>
       <div className="replay-load-screen__content">
 
         {/* Server artifact picker */}
@@ -146,7 +146,7 @@ export function ReplayLoadScreen({ onLoad }: ReplayLoadScreenProps) {
               onClick={handleLoadFromServer}
               disabled={fetchingArtifact || artifactList.length === 0}
             >
-              {fetchingArtifact ? "Loading..." : "Load"}
+              {fetchingArtifact ? "加载中……" : "Load"}
             </button>
           </div>
         )}
@@ -161,7 +161,7 @@ export function ReplayLoadScreen({ onLoad }: ReplayLoadScreenProps) {
         {/* Divider between methods */}
         {!artifact && !listLoading && (
           <div className="replay-load-screen__divider">
-            <span>or upload a file</span>
+            <span>或上传文件</span>
           </div>
         )}
 
@@ -186,20 +186,20 @@ export function ReplayLoadScreen({ onLoad }: ReplayLoadScreenProps) {
           <div className="replay-load-screen__metadata">
             <p className="replay-load-screen__file-name">{fileName}</p>
             <div className="replay-load-screen__meta-row">
-              <span className="replay-load-screen__meta-label">Seed</span>
+              <span className="replay-load-screen__meta-label">种子</span>
               <span className="replay-load-screen__meta-value">{artifact.run.seed}</span>
             </div>
             <div className="replay-load-screen__meta-row">
-              <span className="replay-load-screen__meta-label">Steps</span>
+              <span className="replay-load-screen__meta-label">步骤</span>
               <span className="replay-load-screen__meta-value">{artifact.run.steps}</span>
             </div>
             <div className="replay-load-screen__meta-row">
-              <span className="replay-load-screen__meta-label">Outcome</span>
+              <span className="replay-load-screen__meta-label">结果</span>
               <span className="replay-load-screen__meta-value">{artifact.run.outcome}</span>
             </div>
             {artifact.run.reason && (
               <div className="replay-load-screen__meta-row">
-                <span className="replay-load-screen__meta-label">Reason</span>
+                <span className="replay-load-screen__meta-label">原因</span>
                 <span className="replay-load-screen__meta-value">{artifact.run.reason}</span>
               </div>
             )}

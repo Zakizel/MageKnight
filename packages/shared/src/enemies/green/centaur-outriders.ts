@@ -6,7 +6,7 @@ export const ENEMY_CENTAUR_OUTRIDERS = "centaur_outriders" as const;
 
 export const CENTAUR_OUTRIDERS: EnemyDefinition = {
   id: ENEMY_CENTAUR_OUTRIDERS,
-  name: "Centaur Outriders",
+  name: "半人马游骑兵",
   color: ENEMY_COLOR_GREEN,
   attack: 3,
   attackElement: ELEMENT_PHYSICAL,

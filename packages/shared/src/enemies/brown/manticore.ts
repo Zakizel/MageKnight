@@ -7,7 +7,7 @@ export const ENEMY_MANTICORE = "manticore" as const;
 
 export const MANTICORE: EnemyDefinition = {
   id: ENEMY_MANTICORE,
-  name: "Manticore",
+  name: "曼提科",
   color: ENEMY_COLOR_BROWN,
   attack: 4,
   attackElement: ELEMENT_PHYSICAL,

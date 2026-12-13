@@ -6,7 +6,7 @@ export const ENEMY_MEDUSA = "medusa" as const;
 
 export const MEDUSA: EnemyDefinition = {
   id: ENEMY_MEDUSA,
-  name: "Medusa",
+  name: "美杜莎",
   color: ENEMY_COLOR_BROWN,
   attack: 6,
   attackElement: ELEMENT_PHYSICAL,

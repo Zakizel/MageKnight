@@ -21,9 +21,9 @@ export interface SetupSpineStep {
 }
 
 const SETUP_SPINE_STEPS: readonly SetupSpineStep[] = [
-  { key: SETUP_STEP_ADVENTURE, numeral: "I", label: "Adventure" },
-  { key: SETUP_STEP_PARTY, numeral: "II", label: "Party" },
-  { key: SETUP_STEP_MARCH, numeral: "III", label: "March" },
+  { key: SETUP_STEP_ADVENTURE, numeral: "I", label: "冒险" },
+  { key: SETUP_STEP_PARTY, numeral: "II", label: "队伍" },
+  { key: SETUP_STEP_MARCH, numeral: "III", label: "出征" },
 ] as const;
 
 interface SetupSpineProps {
@@ -43,7 +43,7 @@ export function SetupSpine({
   maxStep,
   scenarioTitle,
   steps = SETUP_SPINE_STEPS,
-  subtitle = "The Muster",
+  subtitle = "集结",
   isLocked = false,
   onGoToStep,
   onBackToMenu,
@@ -51,11 +51,11 @@ export function SetupSpine({
   return (
     <header className="setup-spine">
       <div className="setup-spine__brand">
-        <b>Mage Knight</b>
+        <b>魔法骑士</b>
         <span>{subtitle}</span>
       </div>
 
-      <nav className="setup-spine__steps" aria-label="Setup progress">
+      <nav className="setup-spine__steps" aria-label="设置进度">
         {steps.map((spineStep, index) => {
           const state =
             index === stepIndex ? "is-active" : index < stepIndex ? "is-done" : "";
@@ -92,7 +92,7 @@ export function SetupSpine({
             disabled={isLocked}
             onClick={onBackToMenu}
           >
-            Main Menu
+            主菜单
           </button>
         )}
       </div>

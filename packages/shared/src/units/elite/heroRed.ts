@@ -30,7 +30,7 @@ const HERO_RED_COLD_FIRE_ATTACK = "hero_red_cold_fire_attack";
 
 export const HERO_RED: UnitDefinition = {
   id: UNIT_HERO_RED,
-  name: "Hero (Red/Fire)",
+  name: "英雄（红/火）",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,
@@ -44,14 +44,14 @@ export const HERO_RED: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_RED_INFLUENCE_REP,
-      displayName: "Influence 5 (+1 Reputation)",
+      displayName: "影响力 5（+1 声望）",
       requiresCombat: false,
     },
     // (Red Mana) Cold Fire Attack 6
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERO_RED_COLD_FIRE_ATTACK,
-      displayName: "Cold Fire Attack 6",
+      displayName: "冷火攻击 6",
       manaCost: MANA_RED,
     },
   ],

@@ -84,17 +84,17 @@ export function EventLogTab() {
     setCopyFeedback(
       formatClipboardFeedback(
         result,
-        "Copied event log to clipboard.",
-        "Expand entries below or use Client State → Download JSON."
+        "事件日志已复制到剪贴板。",
+        "展开下方条目，或使用「客户端状态 → 下载 JSON」。"
       )
     );
   };
 
   const formatEventsSummary = (events: readonly RustEvent[]): string => {
-    if (events.length === 0) return "No events";
+    if (events.length === 0) return "无事件";
     if (events.length === 1) {
       const event = events[0];
-      return event ? event.type : "Unknown event";
+      return event ? event.type : "未知事件";
     }
     const first = events[0];
     return `${first?.type || "Unknown"} +${events.length - 1} more`;
@@ -146,7 +146,7 @@ export function EventLogTab() {
       <div className="event-log-tab__controls">
         <label
           className="event-log-tab__toggle"
-          title={isReplay ? "Replay event log is read-only" : undefined}
+          title={isReplay ? "回放事件日志为只读" : undefined}
         >
           <input
             type="checkbox"
@@ -182,9 +182,9 @@ export function EventLogTab() {
           type="button"
           onClick={clearActionLog}
           disabled={isReplay}
-          title={isReplay ? "Replay event log is read-only" : undefined}
+          title={isReplay ? "回放事件日志为只读" : undefined}
         >
-          Clear
+          清除
         </button>
       </div>
 
@@ -192,14 +192,14 @@ export function EventLogTab() {
 
       <div className="event-log-tab__stats" data-testid="event-log-stats">
         {actionLog.length} entries ({actionCount} actions, {eventBatchCount} event batches)
-        {isReplay && <span className="debug-panel__badge debug-panel__badge--replay">Read-only replay</span>}
+        {isReplay && <span className="debug-panel__badge debug-panel__badge--replay">只读回放</span>}
       </div>
 
       <div className="event-log-tab__log" ref={logContainerRef}>
         {actionLog.length === 0 ? (
           <div className="event-log-tab__empty">
             {isReplay
-              ? "No events recorded in the loaded replay frames yet."
+              ? "已加载的回放帧中暂无事件。"
               : "No log entries yet. Perform actions to see them logged here."}
           </div>
         ) : (

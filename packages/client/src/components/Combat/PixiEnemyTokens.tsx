@@ -54,7 +54,7 @@ export function PixiEnemyTokens({ enemies, onEnemyClick }: PixiEnemyTokensProps)
   const textureKey = enemies.map((enemy) => enemy.enemy.enemyId).join("|");
   const [loadedTextureKey, setLoadedTextureKey] = useState<string | null>(null);
   const texturesLoaded = loadedTextureKey === textureKey;
-  // Track which enemies have already played their entry animation
+  // Track which enemy have already played their entry animation
   const animatedEnemiesRef = useRef<Set<string>>(new Set());
 
   // Stable callback ref
@@ -313,7 +313,7 @@ export function PixiEnemyTokens({ enemies, onEnemyClick }: PixiEnemyTokensProps)
         });
       });
 
-      // Entry animation (slam in from above) - only for newly added enemies
+      // Entry animation (slam in from above) - only for newly added enemy
       const hasAnimated = animatedEnemiesRef.current.has(enemy.instanceId);
       if (!hasAnimated) {
         tokenContainer.alpha = 0;

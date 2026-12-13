@@ -69,21 +69,21 @@ type CooperativeAssaultViewModel =
 const HIDDEN_MODEL: CooperativeAssaultViewModel = { mode: "hidden" };
 
 function formatCityLabel(coord: HexCoord, cityColor: string | null | undefined): string {
-  return `${cityColor ? formatCityName(cityColor) : "City"} (${coord.q}, ${coord.r})`;
+  return `${cityColor ? formatCityName(cityColor) : "城市"} (${coord.q}, ${coord.r})`;
 }
 
 function formatEnemyCount(count: number): string {
-  return count === 1 ? "1 enemy" : `${count} enemies`;
+  return count === 1 ? "1 个敌人" : `${count} 个敌人`;
 }
 
 function formatParticipantStatus(status: CooperativeParticipantStatus): string {
   switch (status) {
     case "initiator":
-      return "Initiator";
+      return "发起者";
     case "accepted":
-      return "Accepted";
+      return "已接受";
     case "pending":
-      return "Awaiting response";
+      return "等待回应";
   }
 }
 
@@ -217,7 +217,7 @@ export function buildCooperativeAssaultModel(
     const summary = participants
       .map(
         (p) =>
-          `${p.heroName}${p.isSelf ? " (You)" : ""}: ${formatEnemyCount(p.enemyCount)}`,
+          `${p.heroName}${p.isSelf ? "（你）" : ""}: ${formatEnemyCount(p.enemyCount)}`,
       )
       .join(" · ");
 
@@ -261,7 +261,7 @@ function ParticipantStatusList({
         >
           <span className="coop-assault-panel__participant-name">
             {participant.heroName}
-            {participant.isSelf ? " (You)" : ""}
+            {participant.isSelf ? "（你）" : ""}
           </span>
           <span className="coop-assault-panel__participant-detail">
             <span>{formatEnemyCount(participant.enemyCount)}</span>
@@ -452,25 +452,25 @@ function CooperativeAssaultView({
         <div className="overlay__content coop-assault-panel">
           <div className="coop-assault-panel__header">
             <span className="coop-assault-panel__eyebrow">
-              Cooperative City Assault
+              协同攻城
             </span>
             <h2 id="coop-response-title" className="coop-assault-panel__title">
-              Assault Invitation: {model.cityName}
+              攻城邀请：{model.cityName}
             </h2>
             <p className="coop-assault-panel__subtitle">
-              {model.initiatorHeroName} proposes a joint assault on {model.cityName}.
+              {model.initiatorHeroName} 提议对 {model.cityName} 发起协同攻城。
             </p>
           </div>
 
           <div className="coop-assault-panel__section">
             <span className="coop-assault-panel__section-title">
-              Proposed Enemy Split
+              提议的敌人分配
             </span>
             <ParticipantStatusList participants={model.participants} />
           </div>
 
           <p className="coop-assault-panel__note">
-            If all invitees accept, your Round Order token flips and you skip your next turn.
+            若所有受邀者接受，你的回合顺序标记将翻转，并跳过你的下一回合。
           </p>
 
           <div className="coop-assault-panel__actions">
@@ -485,7 +485,7 @@ function CooperativeAssaultView({
                   }
                 }}
               >
-                Decline
+                拒绝
               </button>
             )}
             {model.acceptAction && (
@@ -499,7 +499,7 @@ function CooperativeAssaultView({
                   }
                 }}
               >
-                Accept Assault
+                接受攻城
               </button>
             )}
           </div>
@@ -523,13 +523,13 @@ function CooperativeAssaultView({
         <div className="overlay__content coop-assault-panel">
           <div className="coop-assault-panel__header">
             <span className="coop-assault-panel__eyebrow">
-              Cooperative City Assault
+              协同攻城
             </span>
             <h2 id="coop-pending-title" className="coop-assault-panel__title">
               Proposal Pending: {model.cityName}
             </h2>
             <p className="coop-assault-panel__subtitle">
-              Waiting for invited allies to accept or decline your assault proposal.
+              正在等待受邀盟友接受或拒绝你的攻城提议。
             </p>
           </div>
 
@@ -584,7 +584,7 @@ function CooperativeAssaultView({
         className="coop-assault-launcher"
         data-testid="coop-propose-open-btn"
         onClick={() => updateProposeModalOpen(true)}
-        title="Propose a cooperative city assault with adjacent allies"
+        title="提议与相邻盟友协同攻城"
       >
         Co-op Assault
       </button>
@@ -609,19 +609,19 @@ function CooperativeAssaultView({
       >
         <div className="coop-assault-panel__header">
           <span className="coop-assault-panel__eyebrow">
-            Cooperative City Assault
+            协同攻城
           </span>
           <h2 id="coop-propose-title" className="coop-assault-panel__title">
-            Propose Assault: {activeCity.cityName}
+            提议攻城：{activeCity.cityName}
           </h2>
           <p className="coop-assault-panel__subtitle">
-            Choose how the garrison enemies will be split among participants.
+            选择驻军敌人如何分配给各参与者。
           </p>
         </div>
 
         {model.cityGroups.length > 1 && (
           <div className="coop-assault-panel__section">
-            <span className="coop-assault-panel__section-title">Target City</span>
+            <span className="coop-assault-panel__section-title">目标城市</span>
             <div className="coop-assault-panel__city-tabs">
               {model.cityGroups.map((group) => (
                 <button
@@ -644,18 +644,18 @@ function CooperativeAssaultView({
 
         <div className="coop-assault-panel__meta">
           <span>
-            <span className="coop-assault-panel__meta-label">Garrison:</span>
+            <span className="coop-assault-panel__meta-label">驻军：</span>
             {formatEnemyCount(activeCity.garrisonCount)}
           </span>
           <span>
-            <span className="coop-assault-panel__meta-label">Invited:</span>
+            <span className="coop-assault-panel__meta-label">已邀请：</span>
             {activeCity.invitedHeroes.join(", ")}
           </span>
         </div>
 
         <div className="coop-assault-panel__section">
           <span className="coop-assault-panel__section-title">
-            Enemy Distribution
+            敌人分配
           </span>
           <div className="coop-assault-panel__distributions">
             {activeCity.distributions.map((dist, idx) => {
@@ -683,7 +683,7 @@ function CooperativeAssaultView({
             data-testid="coop-propose-close-btn"
             onClick={() => updateProposeModalOpen(false)}
           >
-            Close
+            关闭
           </button>
           <button
             type="button"
@@ -691,7 +691,7 @@ function CooperativeAssaultView({
             data-testid="coop-propose-submit-btn"
             onClick={() => onDispatch(activeDistribution.action, epoch)}
           >
-            Send Proposal
+            发送提议
           </button>
         </div>
       </div>

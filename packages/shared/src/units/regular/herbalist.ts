@@ -24,7 +24,7 @@ const HERBALIST_GAIN_MANA = "herbalist_gain_mana";
 
 export const HERBALIST: UnitDefinition = {
   id: UNIT_HERBALIST,
-  name: "Herbalist",
+  name: "草药师",
   type: UNIT_TYPE_REGULAR,
   level: 1,
   influence: 3,
@@ -38,14 +38,14 @@ export const HERBALIST: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERBALIST_READY_UNIT,
-      displayName: "Ready a Level I/II Unit",
+      displayName: "准备一个 I/II 级单位",
       requiresCombat: false,
     },
     // Gain green mana token (free, no combat required)
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: HERBALIST_GAIN_MANA,
-      displayName: "Gain Green Mana",
+      displayName: "获得绿色法力",
       requiresCombat: false,
     },
   ],

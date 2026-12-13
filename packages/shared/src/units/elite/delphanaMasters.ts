@@ -32,7 +32,7 @@ export const DELPHANA_MASTERS_STRIP_DEFENSES = "delphana_masters_strip_defenses"
 
 export const DELPHANA_MASTERS: UnitDefinition = {
   id: UNIT_DELPHANA_MASTERS,
-  name: "Delphana Masters",
+  name: "德尔法纳大师",
   type: UNIT_TYPE_ELITE,
   level: 4,
   influence: 13,
@@ -43,25 +43,25 @@ export const DELPHANA_MASTERS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: DELPHANA_MASTERS_CANCEL_ATTACK,
-      displayName: "Cancel Attack",
+      displayName: "取消攻击",
       manaCost: MANA_BLUE,
     },
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: DELPHANA_MASTERS_DESTROY_IF_BLOCKED,
-      displayName: "Destroy if Blocked",
+      displayName: "若被格挡则摧毁",
       manaCost: MANA_RED,
     },
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: DELPHANA_MASTERS_REDUCE_ARMOR,
-      displayName: "Armor -5",
+      displayName: "护甲 -5",
       manaCost: MANA_GREEN,
     },
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: DELPHANA_MASTERS_STRIP_DEFENSES,
-      displayName: "Strip Defenses",
+      displayName: "剥离防御",
       manaCost: MANA_WHITE,
     },
   ],

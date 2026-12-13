@@ -26,7 +26,7 @@ const ICE_MAGES_GAIN_MANA_CRYSTAL = "ice_mages_gain_mana_crystal";
 
 export const ICE_MAGES: UnitDefinition = {
   id: UNIT_ICE_MAGES,
-  name: "Ice Mages",
+  name: "冰霜法师",
   type: UNIT_TYPE_ELITE,
   level: 3,
   influence: 9,
@@ -41,7 +41,7 @@ export const ICE_MAGES: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: ICE_MAGES_GAIN_MANA_CRYSTAL,
-      displayName: "Gain Blue Mana + Crystal",
+      displayName: "获得蓝色法力 + 水晶",
       requiresCombat: false,
     },
   ],

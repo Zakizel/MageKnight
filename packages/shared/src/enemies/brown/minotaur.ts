@@ -6,7 +6,7 @@ export const ENEMY_MINOTAUR = "minotaur" as const;
 
 export const MINOTAUR: EnemyDefinition = {
   id: ENEMY_MINOTAUR,
-  name: "Minotaur",
+  name: "牛头人",
   color: ENEMY_COLOR_BROWN,
   attack: 5,
   attackElement: ELEMENT_PHYSICAL,

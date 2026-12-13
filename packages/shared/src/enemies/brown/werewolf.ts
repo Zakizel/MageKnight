@@ -6,7 +6,7 @@ export const ENEMY_WEREWOLF = "werewolf" as const;
 
 export const WEREWOLF: EnemyDefinition = {
   id: ENEMY_WEREWOLF,
-  name: "Werewolf",
+  name: "狼人",
   color: ENEMY_COLOR_BROWN,
   attack: 7,
   attackElement: ELEMENT_PHYSICAL,

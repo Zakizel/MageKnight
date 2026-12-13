@@ -6,7 +6,7 @@ export const ENEMY_WATER_ELEMENTAL = "water_elemental" as const;
 
 export const WATER_ELEMENTAL: EnemyDefinition = {
   id: ENEMY_WATER_ELEMENTAL,
-  name: "Water Elemental",
+  name: "水元素",
   color: ENEMY_COLOR_BROWN,
   attack: 6,
   attackElement: ELEMENT_ICE,

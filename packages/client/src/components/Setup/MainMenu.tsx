@@ -20,30 +20,30 @@ export function MainMenu({
 }: MainMenuProps) {
   const choices = [
     {
-      title: "Solo Game",
-      description: "Play alone against the Dummy player.",
+      title: "单人游戏",
+      description: "独自对战 Dummy 玩家。",
       onSelect: onSelectSolo,
     },
     {
-      title: "Create Game",
-      description: "Open an online room for 2–4 players.",
+      title: "创建房间",
+      description: "为 2–4 名玩家开一个在线房间。",
       onSelect: onSelectCreate,
     },
     {
-      title: "Join Game",
-      description: "Enter a room code or paste an invite link.",
+      title: "加入房间",
+      description: "输入房间码或粘贴邀请链接。",
       onSelect: onSelectJoin,
     },
     {
-      title: "Local Hotseat",
-      description: "Pass and play for 2–4 on one device.",
+      title: "本地热座",
+      description: "2–4 人在同一设备上轮流玩。",
       onSelect: onSelectHotseat,
     },
   ];
 
   return (
-    <MenuScene title="Mage Knight">
-      <ul className="setup-menu__choices" aria-label="Game modes">
+    <MenuScene title="魔法骑士">
+      <ul className="setup-menu__choices" aria-label="游戏模式">
         {choices.map(({ title, description, onSelect }) => (
           <li key={title}>
             <button type="button" className="setup-menu__choice" onClick={onSelect}>

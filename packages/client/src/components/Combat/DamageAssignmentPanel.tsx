@@ -67,7 +67,7 @@ export function DamageAssignmentPanel({
       <div className="damage-assignment-panel__content">
         {/* Header */}
         <div className="damage-assignment-panel__header">
-          <h3 className="damage-assignment-panel__title">Assign Damage</h3>
+          <h3 className="damage-assignment-panel__title">分配伤害</h3>
           <div className="damage-assignment-panel__enemy-info">
             <span className="damage-assignment-panel__enemy-name">
               {enemyName}
@@ -85,11 +85,11 @@ export function DamageAssignmentPanel({
           <div className="damage-assignment-panel__units-section">
             <div className="damage-assignment-panel__section-header">
               <span className="damage-assignment-panel__section-title">
-                Assign to Unit
+                分配给单位
               </span>
               <span className="damage-assignment-panel__section-hint">
                 {heroAction
-                  ? "Units absorb damage before your hero"
+                  ? "单位先于英雄承受伤害"
                   : "Damage must be assigned to this unit"}
               </span>
             </div>
@@ -122,10 +122,10 @@ export function DamageAssignmentPanel({
           <div className="damage-assignment-panel__units-section">
             <div className="damage-assignment-panel__section-header">
               <span className="damage-assignment-panel__section-title">
-                Unlock Thugs
+                解锁恶棍
               </span>
               <span className="damage-assignment-panel__section-hint">
-                Pay 2 Influence to allow Thugs to absorb damage
+                支付 2 点影响力以让恶棍吸收伤害
               </span>
             </div>
 
@@ -151,12 +151,12 @@ export function DamageAssignmentPanel({
         {heroAction && (
           <div className="damage-assignment-panel__hero-section">
             <div className="damage-assignment-panel__hero-header">
-              <span className="damage-assignment-panel__hero-title">Hero Damage</span>
+              <span className="damage-assignment-panel__hero-title">英雄伤害</span>
             </div>
             <div className="damage-assignment-panel__hero-breakdown">
               <div className="damage-assignment-panel__hero-stat">
                 <span className="damage-assignment-panel__hero-label">
-                  Hero armor:
+                  英雄护甲：
                 </span>
                 <span className="damage-assignment-panel__hero-value">
                   {player?.armor ?? 2}
@@ -174,7 +174,7 @@ export function DamageAssignmentPanel({
             onClick={onCancel}
             data-testid="damage-cancel-btn"
           >
-            Cancel
+            取消
           </button>
           {heroAction && (
             <button
@@ -183,7 +183,7 @@ export function DamageAssignmentPanel({
               onClick={() => onSendAction(heroAction)}
               data-testid="damage-take-all-btn"
             >
-              Take Damage to Hero
+              对英雄造成伤害
             </button>
           )}
         </div>

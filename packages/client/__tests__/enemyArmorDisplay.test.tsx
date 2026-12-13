@@ -63,7 +63,7 @@ function createEnemyCardData(
 function getArmorStatContent(body: Document["body"]): HTMLElement {
   const stats = Array.from(body.querySelectorAll(".enemy-detail-stat"));
   const armorStat = stats.find((el) =>
-    el.querySelector(".enemy-detail-stat-label")?.textContent?.trim() === "Armor"
+    el.querySelector(".enemy-detail-stat-label")?.textContent?.trim() === "护甲"
   );
   expect(armorStat).toBeDefined();
   const content = armorStat!.querySelector(".enemy-detail-stat-content") as HTMLElement | null;
@@ -182,7 +182,7 @@ describe("EnemyDetailPanel effective armor display", () => {
 
       const attackStat = body.querySelector(".enemy-detail-stat--attacks");
       expect(attackStat).not.toBeNull();
-      expect(attackStat?.querySelector(".enemy-detail-stat-label")?.textContent?.trim()).toBe("Attacks");
+      expect(attackStat?.querySelector(".enemy-detail-stat-label")?.textContent?.trim()).toBe("攻击");
 
       const attackValues = Array.from(
         body.querySelectorAll(".enemy-detail-attack-group .enemy-detail-stat-value")
@@ -192,7 +192,7 @@ describe("EnemyDetailPanel effective armor display", () => {
       const elementLabels = Array.from(
         body.querySelectorAll(".enemy-detail-element-badge")
       ).map((el) => el.textContent?.trim());
-      expect(elementLabels).toEqual(["Fire", "Ice"]);
+      expect(elementLabels).toEqual(["火焰", "冰霜"]);
     } finally {
       mounted.unmount();
     }

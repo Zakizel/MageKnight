@@ -69,7 +69,7 @@ describe("hero lore", () => {
       const opening = openingSentences(flavorText, LORE_LIMIT);
       expect(flavorText.startsWith(opening)).toBe(true);
       expect(opening.length).toBeLessThanOrEqual(LORE_LIMIT);
-      expect(opening).toMatch(/[.?!]$/);
+      expect(opening).toMatch(/[.?!。！？]$/);
     }
   });
 
@@ -81,20 +81,20 @@ describe("hero lore", () => {
 describe("hero step", () => {
   it("skips the player list when one person is choosing", () => {
     const html = renderMuster();
-    expect(html).not.toContain('aria-label="Players"');
-    expect(html).toContain("Pick a hero to continue.");
+    expect(html).not.toContain('aria-label="玩家"');
+    expect(html).toContain("请选择一个英雄以继续。");
   });
 
   it("marks heroes other players have taken", () => {
     const html = renderMuster({ seats: [HERO_ARYTHEA, null], activeSeatIndex: 1 });
-    expect(html).toContain('aria-label="Players"');
-    expect(html).toContain("Player 2, pick a hero.");
+    expect(html).toContain('aria-label="玩家"');
+    expect(html).toContain("玩家 2，请选择英雄。");
     expect(html.match(/aria-disabled="true"/g)).toHaveLength(1);
   });
 
   it("explains the invite when creating an online room", () => {
     expect(renderMuster({ onlineRoomSize: ROOM_SIZE })).toContain(
-      "The others pick theirs when they join."
+      "选择你的英雄。其他人加入时再各自挑选。"
     );
     const html = renderMuster({
       onlineRoomSize: ROOM_SIZE,
@@ -102,7 +102,7 @@ describe("hero step", () => {
       allSelected: true,
       isSubmitting: true,
     });
-    expect(html).toContain("Creating room");
+    expect(html).toContain("正在创建房间");
     expect(html).toContain("disabled");
   });
 });
@@ -122,8 +122,8 @@ describe("march step", () => {
       />
     );
     expect(html).toContain(scenario.title);
-    expect(html).toContain("Player 2");
-    expect(html).toContain("<dt>With</dt>");
+    expect(html).toContain("玩家 2");
+    expect(html).toContain("<dt>同伴</dt>");
     expect(html).toContain("starting_");
   });
 });

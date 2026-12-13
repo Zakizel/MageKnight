@@ -258,9 +258,9 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
     });
 
     try {
-      expect(mounted.dom.container.textContent).toContain("Banner of Protection");
+      expect(mounted.dom.container.textContent).toContain("防护战旗");
       expect(mounted.dom.container.textContent).toContain("Remove all 1 wound");
-      expect(mounted.dom.container.textContent).toContain("Keep wounds");
+      expect(mounted.dom.container.textContent).toContain("Keep wounds (keep Banner of Protection)");
 
       mounted.dom.clickButton("banner-protection-remove-btn");
       mounted.flush();
@@ -337,8 +337,8 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
               hand: [CARD_WOUND, "rage", "swiftness"],
               pending: {
                 kind: PENDING_KIND_TRAINING,
-                label: "Training: Choose a card to throw away",
-                options: ["Throw away Wound", "Throw away Rage", "Throw away Swiftness"],
+                label: "训练：选择一张要弃的牌",
+                options: ["Throw away Wound", "弃掉 狂怒", "弃掉 迅捷"],
                 cardIds: [CARD_WOUND, "rage", "swiftness"],
               },
             }),
@@ -358,7 +358,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
                   pending: {
                     kind: PENDING_KIND_TRAINING,
                     label: "Training: Choose an Advanced Action (to discard)",
-                    options: ["Gain Blood Rage", "Gain Fire Bolt"],
+                    options: ["获得 血怒", "获得 火矢"],
                     cardIds: ["blood_rage", "fire_bolt"],
                   },
                 }),
@@ -387,16 +387,16 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
     });
 
     try {
-      expect(mounted.dom.container.textContent).toContain("Training: Choose a card to throw away");
+      expect(mounted.dom.container.textContent).toContain("训练：选择一张要弃的牌");
       expect(mounted.dom.queryButton("training-option-0")).toBeNull();
-      expect(mounted.dom.container.textContent).toContain("Throw away Rage");
-      expect(mounted.dom.container.textContent).toContain("Throw away Swiftness");
+      expect(mounted.dom.container.textContent).toContain("弃掉 狂怒");
+      expect(mounted.dom.container.textContent).toContain("弃掉 迅捷");
 
       mounted.dom.clickButton("training-option-1");
       mounted.flush();
 
-      expect(mounted.dom.container.textContent).toContain("Gain Blood Rage");
-      expect(mounted.dom.container.textContent).toContain("Gain Fire Bolt");
+      expect(mounted.dom.container.textContent).toContain("获得 血怒");
+      expect(mounted.dom.container.textContent).toContain("获得 火矢");
 
       mounted.dom.clickButton("training-option-0");
       mounted.flush();
@@ -427,7 +427,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
               pending: {
                 kind: PENDING_KIND_BOOK_OF_WISDOM,
                 label: "Book of Wisdom: Choose a card to throw away",
-                options: ["Throw away Wound", "Throw away Book of Wisdom", "Throw away Rage"],
+                options: ["Throw away Wound", "Throw away Book of Wisdom", "弃掉 狂怒"],
                 cardIds: [CARD_WOUND, "book_of_wisdom", "rage"],
               },
             }),
@@ -447,7 +447,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
                   pending: {
                     kind: PENDING_KIND_BOOK_OF_WISDOM,
                     label: "Book of Wisdom: Choose a Spell",
-                    options: ["Gain Fireball", "Gain Flame Wall"],
+                    options: ["获得 Fireball", "获得 Flame Wall"],
                     cardIds: ["fireball", "flame_wall"],
                   },
                 }),
@@ -478,13 +478,13 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
     try {
       expect(mounted.dom.queryButton("book-of-wisdom-option-0")).toBeNull();
       expect(mounted.dom.queryButton("book-of-wisdom-option-1")).toBeNull();
-      expect(mounted.dom.container.textContent).toContain("Throw away Rage");
+      expect(mounted.dom.container.textContent).toContain("弃掉 狂怒");
 
       mounted.dom.clickButton("book-of-wisdom-option-2");
       mounted.flush();
 
-      expect(mounted.dom.container.textContent).toContain("Gain Fireball");
-      expect(mounted.dom.container.textContent).toContain("Gain Flame Wall");
+      expect(mounted.dom.container.textContent).toContain("获得 Fireball");
+      expect(mounted.dom.container.textContent).toContain("获得 Flame Wall");
 
       mounted.dom.clickButton("book-of-wisdom-option-1");
       mounted.flush();
@@ -521,7 +521,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
                   pending: {
                     kind: PENDING_KIND_MANA_SEARCH,
                     label: "Select dice to reroll",
-                    options: ["Blue die", "Green die"],
+                    options: ["蓝色 骰子", "绿色 骰子"],
                     selected: [],
                   },
                 }),
@@ -544,7 +544,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
                   pending: {
                     kind: PENDING_KIND_MANA_SEARCH,
                     label: "Select dice to reroll",
-                    options: ["Blue die", "Green die"],
+                    options: ["蓝色 骰子", "绿色 骰子"],
                     selected: [0],
                   },
                 }),
@@ -571,8 +571,8 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
       mounted.dom.clickButton("mana-search-initiate-btn");
       mounted.flush();
 
-      expect(mounted.dom.container.textContent).toContain("Blue die");
-      expect(mounted.dom.container.textContent).toContain("Green die");
+      expect(mounted.dom.container.textContent).toContain("蓝色 骰子");
+      expect(mounted.dom.container.textContent).toContain("绿色 骰子");
       expect(mounted.dom.queryButton("mana-search-confirm-btn")).toBeNull();
 
       mounted.dom.clickButton("mana-search-die-0");
@@ -622,7 +622,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
     });
 
     try {
-      expect(solo.dom.queryButton("end-turn-btn")?.textContent).toContain("Forfeit");
+      expect(solo.dom.queryButton("end-turn-btn")?.textContent).toContain("认输");
       solo.dom.clickButton("end-turn-btn");
       solo.flush();
       expect(solo.sentActions).toEqual([
@@ -674,7 +674,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
     });
 
     try {
-      expect(mp.dom.queryButton("end-turn-btn")?.textContent).toContain("Forfeit");
+      expect(mp.dom.queryButton("end-turn-btn")?.textContent).toContain("认输");
       mp.dom.clickButton("end-turn-btn");
       mp.flush();
       expect(mp.sentActions).toEqual([
@@ -732,7 +732,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
       ]);
       // After announcing with empty hand+deck, Forfeit becomes enabled
       expect(announce.dom.queryButton("end-turn-btn")?.disabled).toBe(false);
-      expect(announce.dom.queryButton("end-turn-btn")?.textContent).toContain("Forfeit");
+      expect(announce.dom.queryButton("end-turn-btn")?.textContent).toContain("认输");
     } finally {
       announce.dispose();
     }
@@ -757,7 +757,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
               pending: {
                 kind: PENDING_KIND_BANNER_PROTECTION,
                 label: "Banner of Protection",
-                options: ["Remove all 1 wound", "Keep wounds"],
+                options: ["Remove all 1 wound", "保留创伤牌"],
               },
             }),
           ],
@@ -779,8 +779,8 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
               hand: [CARD_WOUND, "march"],
               pending: {
                 kind: PENDING_KIND_TRAINING,
-                label: "Training: Choose a card to throw away",
-                options: ["Throw away Wound", "Throw away March"],
+                label: "训练：选择一张要弃的牌",
+                options: ["Throw away Wound", "弃掉 出征"],
                 cardIds: [CARD_WOUND, "march"],
               },
             }),
@@ -801,7 +801,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
               pending: {
                 kind: PENDING_KIND_BOOK_OF_WISDOM,
                 label: "Book of Wisdom: Choose a card to throw away",
-                options: ["Throw away Wound", "Throw away Book of Wisdom", "Throw away Rage"],
+                options: ["Throw away Wound", "Throw away Book of Wisdom", "弃掉 狂怒"],
                 cardIds: [CARD_WOUND, "book_of_wisdom", "rage"],
               },
             }),
@@ -830,7 +830,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
               pending: {
                 kind: PENDING_KIND_MANA_SEARCH,
                 label: "Select dice to reroll",
-                options: ["Blue die", "Green die"],
+                options: ["蓝色 骰子", "绿色 骰子"],
                 selected: [0],
               },
             }),
@@ -916,7 +916,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
         pending: {
           kind: PENDING_KIND_BANNER_PROTECTION,
           label: "Banner of Protection",
-          options: ["Remove all 1 wound", "Keep wounds"],
+          options: ["Remove all 1 wound", "保留创伤牌"],
         },
         legalActions: [
           { ResolveBannerProtection: { remove_all: true } },
@@ -928,8 +928,8 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
       {
         pending: {
           kind: PENDING_KIND_TRAINING,
-          label: "Training: Choose a card to throw away",
-          options: ["Throw away Wound", "Throw away March"],
+          label: "训练：选择一张要弃的牌",
+          options: ["Throw away Wound", "弃掉 出征"],
           cardIds: [CARD_WOUND, "march"],
         },
         legalActions: [{ ResolveTraining: { selection_index: 1 } }],
@@ -940,7 +940,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
         pending: {
           kind: PENDING_KIND_BOOK_OF_WISDOM,
           label: "Book of Wisdom: Choose a card to throw away",
-          options: ["Throw away Wound", "Throw away Book of Wisdom", "Throw away Rage"],
+          options: ["Throw away Wound", "Throw away Book of Wisdom", "弃掉 狂怒"],
           cardIds: [CARD_WOUND, "book_of_wisdom", "rage"],
         },
         legalActions: [{ ResolveBookOfWisdom: { selection_index: 2 } }],
@@ -951,7 +951,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
         pending: {
           kind: PENDING_KIND_MANA_SEARCH,
           label: "Select dice to reroll",
-          options: ["Blue die", "Green die"],
+          options: ["蓝色 骰子", "绿色 骰子"],
           selected: [],
         },
         legalActions: [
@@ -1053,8 +1053,8 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
             handCount: 1,
             pending: {
               kind: PENDING_KIND_TRAINING,
-              label: "Training: Choose a card to throw away",
-              options: ["Throw away March"],
+              label: "训练：选择一张要弃的牌",
+              options: ["弃掉 出征"],
               cardIds: ["march"],
             },
           }),
@@ -1085,20 +1085,20 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
 
     try {
       // Initial viewer is player_0: no pass screen, no Training overlay
-      expect(mounted.dom.container.textContent).not.toContain("Pass to Tovak");
+      expect(mounted.dom.container.textContent).not.toContain("交给 托瓦克");
       expect(mounted.dom.queryButton("training-option-0")).toBeNull();
 
       // Deliver player_1's out-of-turn pending snapshot while player_0 is active
       mounted.pushServerSnapshot(p1OutOfTurnPendingSnapshot);
 
       // Privacy check: HotseatPassScreen covers the handoff and player_1's private Training label is ABSENT
-      expect(mounted.dom.container.textContent).toContain("Pass to Tovak");
-      expect(mounted.dom.container.textContent).not.toContain("Throw away March");
+      expect(mounted.dom.container.textContent).toContain("交给 托瓦克");
+      expect(mounted.dom.container.textContent).not.toContain("弃掉 出征");
       expect(mounted.dom.queryButton("training-option-0")).toBeNull();
 
-      // Click the real "Reveal turn" button on HotseatPassScreen
+      // Click the real "亮出回合" button on HotseatPassScreen
       const revealBtn = Array.from(mounted.dom.container.querySelectorAll("button")).find(
-        (btn) => btn.textContent?.includes("Reveal turn")
+        (btn) => btn.textContent?.includes("亮出回合")
       );
       expect(revealBtn).toBeDefined();
       act(() => {
@@ -1106,9 +1106,9 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
       });
 
       // After Reveal turn: pass screen disappears, WaitingOverlay stays hidden, and player_1's private label appears
-      expect(mounted.dom.container.textContent).not.toContain("Pass to Tovak");
-      expect(mounted.dom.container.textContent).not.toContain("Waiting for");
-      expect(mounted.dom.container.textContent).toContain("Throw away March");
+      expect(mounted.dom.container.textContent).not.toContain("交给 托瓦克");
+      expect(mounted.dom.container.textContent).not.toContain("等待协同攻城回应");
+      expect(mounted.dom.container.textContent).toContain("弃掉 出征");
       expect(mounted.dom.queryButton("training-option-0")).not.toBeNull();
 
       // Clicking player_1's option dispatches with player_1's snapshot epoch (2)
@@ -1165,8 +1165,8 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
             handCount: 1,
             pending: {
               kind: PENDING_KIND_TRAINING,
-              label: "Training: Choose a card to throw away",
-              options: ["Throw away March"],
+              label: "训练：选择一张要弃的牌",
+              options: ["弃掉 出征"],
               cardIds: ["march"],
             },
           }),
@@ -1226,12 +1226,12 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
 
       directMounted.pushServerSnapshot(p1EndedSnapshot);
 
-      expect(directMounted.dom.container.textContent).not.toContain("Pass to Tovak");
-      expect(directMounted.dom.container.textContent).not.toContain("Reveal turn");
+      expect(directMounted.dom.container.textContent).not.toContain("交给 托瓦克");
+      expect(directMounted.dom.container.textContent).not.toContain("亮出回合");
       expect(directMounted.dom.query(".waiting-overlay")).toBeNull();
       expect(directMounted.dom.query('[data-testid="game-over-overlay"]')).not.toBeNull();
       expect(directMounted.dom.query('[data-testid="game-over-headline"]')?.textContent).toBe(
-        "Tovak Wins!"
+        "托瓦克 获胜！"
       );
     } finally {
       directMounted.dispose();
@@ -1253,19 +1253,19 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
 
     try {
       pendingMounted.pushServerSnapshot(p1PendingHandoffSnapshot);
-      expect(pendingMounted.dom.container.textContent).toContain("Pass to Tovak");
-      expect(pendingMounted.dom.container.textContent).toContain("Reveal turn");
+      expect(pendingMounted.dom.container.textContent).toContain("交给 托瓦克");
+      expect(pendingMounted.dom.container.textContent).toContain("亮出回合");
       expect(pendingMounted.dom.query('[data-testid="game-over-overlay"]')).toBeNull();
 
       pendingMounted.pushServerSnapshot(p1EndedSnapshot);
 
-      expect(pendingMounted.dom.container.textContent).not.toContain("Pass to Tovak");
-      expect(pendingMounted.dom.container.textContent).not.toContain("Reveal turn");
+      expect(pendingMounted.dom.container.textContent).not.toContain("交给 托瓦克");
+      expect(pendingMounted.dom.container.textContent).not.toContain("亮出回合");
       expect(pendingMounted.dom.queryButton("training-option-0")).toBeNull();
       expect(pendingMounted.dom.query(".waiting-overlay")).toBeNull();
       expect(pendingMounted.dom.query('[data-testid="game-over-overlay"]')).not.toBeNull();
       expect(pendingMounted.dom.query('[data-testid="game-over-headline"]')?.textContent).toBe(
-        "Tovak Wins!"
+        "托瓦克 获胜！"
       );
     } finally {
       pendingMounted.dispose();
@@ -1294,7 +1294,7 @@ describe("issue #1242 mandatory Rust choices and Forfeit", () => {
               pending: {
                 kind: PENDING_KIND_BANNER_PROTECTION,
                 label: "Banner of Protection",
-                options: ["Remove all 1 wound", "Keep wounds"],
+                options: ["Remove all 1 wound", "保留创伤牌"],
               },
             }),
           ],
@@ -1409,7 +1409,7 @@ describe("issue #1328 Circlet of Proficiency and Tome of All Spells choice UI", 
                   "Discard Wound",
                   "Discard Wings of Wind",
                   "Discard March",
-                  "Discard Swiftness",
+                  "弃掉 迅捷",
                 ],
                 cardIds: [CARD_WOUND, CARD_WINGS_OF_WIND, CARD_MARCH, CARD_SWIFTNESS],
               },
@@ -1431,7 +1431,7 @@ describe("issue #1328 Circlet of Proficiency and Tome of All Spells choice UI", 
                     kind: PENDING_KIND_TOME_OF_ALL_SPELLS,
                     label: "Tome of All Spells: Choose a Spell (basic)",
                     phase: PENDING_PHASE_SELECT_SPELL,
-                    options: ["Cast Wings of Wind", "Cast Charm"],
+                    options: ["Cast Wings of Wind", "施放 魅惑"],
                     cardIds: [CARD_WINGS_OF_WIND, CARD_CHARM],
                   },
                 }),
@@ -1472,7 +1472,7 @@ describe("issue #1328 Circlet of Proficiency and Tome of All Spells choice UI", 
       expect(
         mounted.dom.queryButton("tome-of-all-spells-option-3")?.getAttribute("data-card-id")
       ).toBe(CARD_SWIFTNESS);
-      expect(mounted.dom.container.textContent).toContain("Discard Swiftness");
+      expect(mounted.dom.container.textContent).toContain("弃掉 迅捷");
 
       mounted.dom.clickButton("tome-of-all-spells-option-3");
       mounted.flush();
@@ -1490,7 +1490,7 @@ describe("issue #1328 Circlet of Proficiency and Tome of All Spells choice UI", 
       expect(
         mounted.dom.queryButton("tome-of-all-spells-option-1")?.getAttribute("data-card-id")
       ).toBe(CARD_CHARM);
-      expect(mounted.dom.container.textContent).toContain("Cast Charm");
+      expect(mounted.dom.container.textContent).toContain("施放 魅惑");
 
       mounted.dom.clickButton("tome-of-all-spells-option-1");
       mounted.flush();
@@ -1520,7 +1520,7 @@ describe("issue #1328 Circlet of Proficiency and Tome of All Spells choice UI", 
               pending: {
                 kind: PENDING_KIND_CIRCLET_OF_PROFICIENCY,
                 label: "Circlet of Proficiency: Choose a skill to use",
-                options: ["Use Arythea Dark Paths", "Use Arythea Dark Negotiation"],
+                options: ["Use Arythea Dark Paths", "使用 艾丽丝娅 Dark Negotiation"],
                 skillIds: [SKILL_DARK_PATHS, SKILL_DARK_NEGOTIATION],
               },
             }),
@@ -1555,7 +1555,7 @@ describe("issue #1328 Circlet of Proficiency and Tome of All Spells choice UI", 
       expect(btn1?.querySelector("img")?.getAttribute("src")).toContain(
         "skills/arythea_dark_negotiation.jpg"
       );
-      expect(btn1?.textContent).toContain("Use Arythea Dark Negotiation");
+      expect(btn1?.textContent).toContain("使用 艾丽丝娅 Dark Negotiation");
 
       mounted.dom.clickButton("circlet-of-proficiency-option-1");
       mounted.flush();
@@ -1614,7 +1614,7 @@ describe("issue #1328 Circlet of Proficiency and Tome of All Spells choice UI", 
                 kind: PENDING_KIND_TOME_OF_ALL_SPELLS,
                 label: "Tome of All Spells: Choose a Spell (basic)",
                 phase: PENDING_PHASE_SELECT_SPELL,
-                options: ["Cast Charm"],
+                options: ["施放 魅惑"],
               },
             }),
           ],

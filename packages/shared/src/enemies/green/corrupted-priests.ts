@@ -6,7 +6,7 @@ export const ENEMY_CORRUPTED_PRIESTS = "corrupted_priests" as const;
 
 export const CORRUPTED_PRIESTS: EnemyDefinition = {
   id: ENEMY_CORRUPTED_PRIESTS,
-  name: "Corrupted Priests",
+  name: "腐化祭司",
   color: ENEMY_COLOR_GREEN,
   attack: 4,
   attackElement: ELEMENT_COLD_FIRE,

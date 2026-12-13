@@ -6,7 +6,7 @@ export const ENEMY_SHOCKTROOPS = "shocktroops" as const;
 
 export const SHOCKTROOPS: EnemyDefinition = {
   id: ENEMY_SHOCKTROOPS,
-  name: "Shocktroops",
+  name: "突击兵团",
   color: ENEMY_COLOR_WHITE,
   attack: 5,
   attackElement: ELEMENT_PHYSICAL,

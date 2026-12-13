@@ -36,8 +36,8 @@ export function WaitingOverlay() {
     <div className="waiting-overlay">
       <div className="waiting-overlay__message">
         {state.pendingCooperativeAssault
-          ? "Waiting for cooperative assault responses..."
-          : `Waiting for ${playerName}'s turn...`}
+          ? "等待协同攻城回应……"
+          : `等待 ${playerName} 的回合……`}
       </div>
     </div>
   );

@@ -76,8 +76,8 @@ describe("cityShields helpers", () => {
       PLAYERS
     );
     expect(entries.map((e) => [e.playerId, e.displayName, e.count, e.isLeader])).toEqual([
-      [PLAYER_1, "Tovak", 2, true],
-      [PLAYER_0, "Arythea", 1, false],
+      [PLAYER_1, "托瓦克", 2, true],
+      [PLAYER_0, "艾丽丝娅", 1, false],
     ]);
 
     // Authoritative engine owner wins ordering even on tied counts.
@@ -122,26 +122,26 @@ describe("SiteTooltipContent & HexTooltip shield stack display", () => {
     );
 
     expect(html).toContain('data-testid="site-tooltip-shields"');
-    expect(html).toContain("City Shields");
+    expect(html).toContain("城市护盾");
     expect(html).toContain(
-      "Leader: +2 hand limit • Participant: +1 hand limit • +1 Influence per own shield"
+      "领袖：+2 手牌上限 • 参与者：+1 手牌上限 • 每面己方盾牌 +1 影响力"
     );
 
     const leaderRow = extractPlayerRowHtml(html, PLAYER_1);
-    expect(leaderRow).toContain("Tovak");
+    expect(leaderRow).toContain("托瓦克");
     expect(leaderRow).toContain('data-role="leader"');
-    expect(leaderRow).toContain(">Leader<");
-    expect(leaderRow).toContain("2 shields");
+    expect(leaderRow).toContain(">领袖<");
+    expect(leaderRow).toContain("2 面盾");
     expect(leaderRow).not.toContain('data-role="participant"');
-    expect(leaderRow).not.toContain(">Participant<");
+    expect(leaderRow).not.toContain(">参与者<");
 
     const participantRow = extractPlayerRowHtml(html, PLAYER_0);
-    expect(participantRow).toContain("Arythea");
+    expect(participantRow).toContain("艾丽丝娅");
     expect(participantRow).toContain('data-role="participant"');
-    expect(participantRow).toContain(">Participant<");
-    expect(participantRow).toContain("1 shield");
+    expect(participantRow).toContain(">参与者<");
+    expect(participantRow).toContain("1 面盾");
     expect(participantRow).not.toContain('data-role="leader"');
-    expect(participantRow).not.toContain(">Leader<");
+    expect(participantRow).not.toContain(">领袖<");
 
     // Leader row appears before participant row.
     expect(html.indexOf(`data-player-id="${PLAYER_1}"`)).toBeLessThan(
@@ -165,12 +165,12 @@ describe("SiteTooltipContent & HexTooltip shield stack display", () => {
     );
 
     expect(html).toContain('data-testid="site-tooltip-shields"');
-    expect(html).toContain("Partial Assault Shields");
-    expect(html).toContain("City unconquered — shields persist across assault waves");
+    expect(html).toContain("部分攻城护盾");
+    expect(html).toContain("城市未被征服——盾牌在多波次攻城中持续保留");
 
     const row = extractPlayerRowHtml(html, PLAYER_0);
-    expect(row).toContain("Arythea");
-    expect(row).toContain("1 shield");
+    expect(row).toContain("艾丽丝娅");
+    expect(row).toContain("1 面盾");
     expect(row).not.toContain('data-role="leader"');
     expect(row).not.toContain('data-role="participant"');
   });
@@ -216,23 +216,23 @@ describe("SitePanel city shield stack display", () => {
     );
 
     expect(html).toContain('data-testid="site-panel-shields"');
-    expect(html).toContain("City Shields");
+    expect(html).toContain("城市护盾");
     expect(html).toContain(
-      "Leader: +2 hand limit • Participant: +1 hand limit • +1 Influence per own shield"
+      "领袖：+2 手牌上限 • 参与者：+1 手牌上限 • 每面己方盾牌 +1 影响力"
     );
 
     const leaderRow = extractPlayerRowHtml(html, PLAYER_1);
-    expect(leaderRow).toContain("Tovak");
+    expect(leaderRow).toContain("托瓦克");
     expect(leaderRow).toContain('data-role="leader"');
-    expect(leaderRow).toContain(">Leader<");
-    expect(leaderRow).toContain("2 shields");
+    expect(leaderRow).toContain(">领袖<");
+    expect(leaderRow).toContain("2 面盾");
     expect(leaderRow).not.toContain('data-role="participant"');
 
     const participantRow = extractPlayerRowHtml(html, PLAYER_0);
-    expect(participantRow).toContain("Arythea");
+    expect(participantRow).toContain("艾丽丝娅");
     expect(participantRow).toContain('data-role="participant"');
-    expect(participantRow).toContain(">Participant<");
-    expect(participantRow).toContain("2 shields");
+    expect(participantRow).toContain(">参与者<");
+    expect(participantRow).toContain("2 面盾");
     expect(participantRow).not.toContain('data-role="leader"');
 
     expect(html.indexOf(`data-player-id="${PLAYER_1}"`)).toBeLessThan(
@@ -256,12 +256,12 @@ describe("SitePanel city shield stack display", () => {
     );
 
     expect(html).toContain('data-testid="site-panel-shields"');
-    expect(html).toContain("Partial Assault Shields");
-    expect(html).toContain("City unconquered — shields persist across assault waves");
+    expect(html).toContain("部分攻城护盾");
+    expect(html).toContain("城市未被征服——盾牌在多波次攻城中持续保留");
 
     const row = extractPlayerRowHtml(html, PLAYER_0);
-    expect(row).toContain("Arythea");
-    expect(row).toContain("1 shield");
+    expect(row).toContain("艾丽丝娅");
+    expect(row).toContain("1 面盾");
     expect(row).not.toContain('data-role="leader"');
     expect(row).not.toContain('data-role="participant"');
   });

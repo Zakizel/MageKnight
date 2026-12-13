@@ -156,7 +156,7 @@ function EnemyDetails({ enemies }: EnemyDetailsProps) {
                 {tokenBackPath && (
                   <img src={tokenBackPath} alt={enemy.color} className="site-panel__enemy-token" />
                 )}
-                <span className="site-panel__enemy-name">Unknown Enemy</span>
+                <span className="site-panel__enemy-name">未知敌人</span>
               </div>
             </div>
           );
@@ -236,15 +236,15 @@ function EnemyDetails({ enemies }: EnemyDetailsProps) {
             {/* Show resistance names inline (short) */}
             {hasResistances && (
               <div className="site-panel__enemy-resistances">
-                <span className="site-panel__enemy-resist-label">Resists:</span>
+                <span className="site-panel__enemy-resist-label">抗性：</span>
                 {definition.resistances.includes("physical") && (
                   <span className="site-panel__enemy-resist">
-                    <GameIcon type="physical_resist" size={14} /> Physical
+                    <GameIcon type="physical_resist" size={14} /> 物理
                   </span>
                 )}
                 {definition.resistances.includes("fire") && (
                   <span className="site-panel__enemy-resist site-panel__enemy-resist--fire">
-                    <GameIcon type="fire_resist" size={14} /> Fire
+                    <GameIcon type="fire_resist" size={14} /> 火焰
                   </span>
                 )}
                 {definition.resistances.includes("ice") && (
@@ -267,7 +267,7 @@ function EnemyDetails({ enemies }: EnemyDetailsProps) {
       {/* Reference section: full descriptions for all unique abilities, resistances, and attack elements */}
       {(uniqueAbilities.size > 0 || uniqueResistances.size > 0 || uniqueAttackElements.size > 0) && (
         <div className="site-panel__traits-reference">
-          <div className="site-panel__traits-reference-title">Ability & Resistance Reference</div>
+          <div className="site-panel__traits-reference-title">能力与抗性对照表</div>
 
           {Array.from(uniqueAbilities).map((ability) => {
             const desc = ABILITY_DESCRIPTIONS[ability as EnemyAbilityType];
@@ -362,17 +362,17 @@ function computeFortificationInfo(
   let summary: string;
 
   if (hasDoubleFortifiedEnemy) {
-    summary = "Double Fortified";
+    summary = "双重加固";
     details.push("Site is fortified: Ranged attacks require Siege");
     details.push("Enemy is also fortified: Cannot be targeted in Ranged phase at all");
     details.push("You must defeat this enemy in Block/Attack phase only");
   } else if (siteIsFortified) {
-    summary = "Fortified Site";
-    details.push("Only Siege attacks can target enemies in Ranged phase");
+    summary = "已加固的地点";
+    details.push("Only Siege attacks can target enemy in Ranged phase");
     details.push("Regular Ranged attacks have no effect");
   } else {
     // hasFortifiedEnemy only (at non-fortified site)
-    summary = "Fortified Enemy";
+    summary = "已加固的敌人";
     details.push("Only Siege attacks can target this enemy in Ranged phase");
     details.push("At a non-fortified site, Siege attacks still work");
   }
@@ -456,7 +456,7 @@ function computeSiteInfo(
     case "dungeon":
       return {
         fight: `1 Brown enemy${enemyRevealNote}`,
-        reward: site.isConquered ? "Fame only" : "Spell (gold/black die) or Artifact (color die)",
+        reward: site.isConquered ? "Fame only" : "法术（金/黑骰）或神器（彩色骰）",
         special: ["Night mana rules (no gold, black available)", "No units allowed"],
       };
 
@@ -476,9 +476,9 @@ function computeSiteInfo(
 
     case "spawning_grounds":
       return {
-        fight: `2 Brown enemies${enemyRevealNote}`,
+        fight: `2 Brown enemy${enemyRevealNote}`,
         reward: "1 Artifact + 3 Crystal rolls",
-        special: ["Undefeated enemies remain"],
+        special: ["Undefeated enemy remain"],
       };
 
     case "ancient_ruins":
@@ -527,7 +527,7 @@ function computeSiteInfo(
         };
       }
       return {
-        fight: `City garrison${enemyRevealNote}`,
+        fight: `城市驻军${enemyRevealNote}`,
         isFortified: true,
         special: ["Assault: −1 Reputation"],
       };
@@ -556,7 +556,7 @@ function computeSiteInfo(
     case "maze":
       return {
         fight: `1 Brown enemy${enemyRevealNote}`,
-        reward: "Varies by path (2/4/6 Move cost)",
+        reward: "随路径变化（移动消耗 2/4/6）",
         special: ["One unit allowed", "Enemy discarded after combat"],
       };
 
@@ -752,13 +752,13 @@ export function SitePanel({
           )}
           <span className="site-panel__name">{siteName}</span>
           {isConquered && (
-            <span className="site-panel__status">Conquered</span>
+            <span className="site-panel__status">已征服</span>
           )}
         </div>
         <button
           className="site-panel__close"
           onClick={onClose}
-          aria-label="Close panel"
+          aria-label="关闭面板"
         >
           ✕
         </button>
@@ -773,7 +773,7 @@ export function SitePanel({
           ) : (
             <div className="site-panel__artwork-placeholder">
               <span className="site-panel__artwork-icon">📍</span>
-              <span className="site-panel__artwork-text">Site Artwork</span>
+              <span className="site-panel__artwork-text">地点插画</span>
             </div>
           )}
         </div>
@@ -799,7 +799,7 @@ export function SitePanel({
               <section className="site-panel__section">
                 <h3 className="site-panel__section-title">
                   <GameIcon type="combat" size={20} className="site-panel__section-icon" />
-                  Combat
+                  战斗
                 </h3>
                 <div className="site-panel__section-content">
                   <p className="site-panel__description">{computedInfo.fight}</p>
@@ -828,7 +828,7 @@ export function SitePanel({
               <section className="site-panel__section">
                 <h3 className="site-panel__section-title">
                   <GameIcon type="influence" size={20} className="site-panel__section-icon" />
-                  Services
+                  服务
                 </h3>
                 <div className="site-panel__section-content">
                   {computedInfo.services.map((service, i) => {
@@ -843,7 +843,7 @@ export function SitePanel({
                         >
                           <GameIcon type="block" size={20} className="site-panel__service-icon" />
                           <div className="site-panel__service-text">
-                            <strong>Recruit Units</strong>
+                            <strong>招募单位</strong>
                             {recruitableUnits.length > 0 ? (
                               <>
                                 <span>{recruitableUnits.length} unit{recruitableUnits.length !== 1 ? "s" : ""} available</span>
@@ -853,11 +853,11 @@ export function SitePanel({
                                   ))}
                                 </ul>
                                 {onNavigateToUnitOffer && (
-                                  <span className="site-panel__view-offer-link">View in Offer</span>
+                                  <span className="site-panel__view-offer-link">在报价中查看</span>
                                 )}
                               </>
                             ) : (
-                              <span className="site-panel__no-units">No matching units in current offer</span>
+                              <span className="site-panel__no-units">当前报价中没有匹配的单位</span>
                             )}
                           </div>
                         </div>
@@ -881,10 +881,10 @@ export function SitePanel({
                         >
                           <GameIcon type="heal" size={20} className="site-panel__service-icon" />
                           <div className="site-panel__service-text">
-                            <strong>Healing</strong>
+                            <strong>治疗</strong>
                             <span>{service}</span>
                             {clickable && (
-                              <span className="site-panel__view-offer-link">Allocate Healing</span>
+                              <span className="site-panel__view-offer-link">分配治疗</span>
                             )}
                           </div>
                         </div>
@@ -921,7 +921,7 @@ export function SitePanel({
               <section className="site-panel__section">
                 <h3 className="site-panel__section-title">
                   <GameIcon type="combat" size={20} className="site-panel__section-icon" />
-                  Combat
+                  战斗
                 </h3>
                 <div className="site-panel__section-content">
                   <p className="site-panel__description">
@@ -939,15 +939,15 @@ export function SitePanel({
               <section className="site-panel__section">
                 <h3 className="site-panel__section-title">
                   <GameIcon type="fortified" size={20} className="site-panel__section-icon" />
-                  Restrictions
+                  限制
                 </h3>
                 <div className="site-panel__section-content">
                   {siteOptions.enterRestrictions.nightManaRules && (
                     <div className="site-panel__restriction">
                       <GameIcon type="spell" size={24} className="site-panel__restriction-icon" />
                       <div className="site-panel__restriction-text">
-                        <strong>Night Rules</strong>
-                        <span>No gold mana, black mana available</span>
+                        <strong>夜晚规则</strong>
+                        <span>无金色法力，可用黑色法力</span>
                       </div>
                     </div>
                   )}
@@ -955,8 +955,8 @@ export function SitePanel({
                     <div className="site-panel__restriction">
                       <GameIcon type="block" size={24} className="site-panel__restriction-icon" />
                       <div className="site-panel__restriction-text">
-                        <strong>No Units</strong>
-                        <span>You must fight alone</span>
+                        <strong>无单位</strong>
+                        <span>你必须独自战斗</span>
                       </div>
                     </div>
                   )}
@@ -984,7 +984,7 @@ export function SitePanel({
               <section className="site-panel__section">
                 <h3 className="site-panel__section-title">
                   <GameIcon type="influence" size={20} className="site-panel__section-icon" />
-                  Services
+                  服务
                 </h3>
                 <div className="site-panel__section-content">
                   {siteOptions.interactOptions.canHeal && (
@@ -1001,12 +1001,12 @@ export function SitePanel({
                     >
                       <GameIcon type="heal" size={20} className="site-panel__service-icon" />
                       <div className="site-panel__service-text">
-                        <strong>Healing</strong>
+                        <strong>治疗</strong>
                         <span>
                           {siteOptions.interactOptions.healCost} Influence = 1 HP
                         </span>
                         {canHealNow && onOpenHealing && (
-                          <span className="site-panel__view-offer-link">Allocate Healing</span>
+                          <span className="site-panel__view-offer-link">分配治疗</span>
                         )}
                       </div>
                     </div>
@@ -1018,7 +1018,7 @@ export function SitePanel({
                     >
                       <GameIcon type="block" size={20} className="site-panel__service-icon" />
                       <div className="site-panel__service-text">
-                        <strong>Recruit Units</strong>
+                        <strong>招募单位</strong>
                         {recruitableUnits && recruitableUnits.length > 0 ? (
                           <>
                             <span>{recruitableUnits.length} unit{recruitableUnits.length !== 1 ? "s" : ""} available</span>
@@ -1028,13 +1028,13 @@ export function SitePanel({
                               ))}
                             </ul>
                             {onNavigateToUnitOffer && (
-                              <span className="site-panel__view-offer-link">View in Offer</span>
+                              <span className="site-panel__view-offer-link">在报价中查看</span>
                             )}
                           </>
                         ) : recruitableUnits ? (
-                          <span className="site-panel__no-units">No matching units in current offer</span>
+                          <span className="site-panel__no-units">当前报价中没有匹配的单位</span>
                         ) : (
-                          <span>Units available for hire</span>
+                          <span>可雇佣的单位</span>
                         )}
                       </div>
                     </div>
@@ -1043,7 +1043,7 @@ export function SitePanel({
                     <div className="site-panel__service">
                       <GameIcon type="spell" size={20} className="site-panel__service-icon" />
                       <div className="site-panel__service-text">
-                        <strong>Buy Spells</strong>
+                        <strong>购买法术</strong>
                         <span>{siteOptions.interactOptions.spellCost ?? 7} Influence + matching mana</span>
                       </div>
                     </div>
@@ -1052,7 +1052,7 @@ export function SitePanel({
                     <div className="site-panel__service">
                       <GameIcon type="attack" size={20} className="site-panel__service-icon" />
                       <div className="site-panel__service-text">
-                        <strong>Buy Advanced Action</strong>
+                        <strong>购买进阶行动</strong>
                         <span>{siteOptions.interactOptions.advancedActionCost ?? 6} Influence</span>
                       </div>
                     </div>
@@ -1073,13 +1073,13 @@ export function SitePanel({
             <div className="site-panel__section-content">
               {siteOptions.startOfTurnEffect && (
                 <div className="site-panel__effect">
-                  <span className="site-panel__effect-timing">Start of turn:</span>
+                  <span className="site-panel__effect-timing">回合开始时：</span>
                   <span>{siteOptions.startOfTurnEffect}</span>
                 </div>
               )}
               {siteOptions.endOfTurnEffect && (
                 <div className="site-panel__effect">
-                  <span className="site-panel__effect-timing">End of turn:</span>
+                  <span className="site-panel__effect-timing">回合结束时：</span>
                   <span>{siteOptions.endOfTurnEffect}</span>
                 </div>
               )}

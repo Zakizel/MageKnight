@@ -51,7 +51,7 @@ function formatEffectLabel(description: string): { label: string; sublabel?: str
   const discardMatch = description.match(/^Discard (.+)$/i);
   if (discardMatch?.[1]) {
     const name = discardMatch[1];
-    return { label: name.charAt(0).toUpperCase() + name.slice(1), sublabel: "Discard" };
+    return { label: name.charAt(0).toUpperCase() + name.slice(1), sublabel: "弃牌" };
   }
 
   const desc = description.toLowerCase();

@@ -22,11 +22,11 @@ describe("PlayerEntry round-order token flipped indicator", () => {
 
     expect(html).toContain("player-entry--token-flipped");
     expect(html).toContain("player-entry__badge--flipped");
-    expect(html).toContain("SKIP NEXT");
-    expect(html).toContain("YOU");
-    expect(html).toContain("Round Order token flipped — next turn skipped");
+    expect(html).toContain("跳过下回合");
+    expect(html).toContain("你");
+    expect(html).toContain("回合顺序标记已翻转——跳过下一回合");
     expect(html).toContain(
-      "tovak - Waiting (Round Order token flipped — next turn skipped)"
+      "tovak - 等待中 (回合顺序标记已翻转——跳过下一回合)"
     );
   });
 
@@ -43,9 +43,9 @@ describe("PlayerEntry round-order token flipped indicator", () => {
 
     expect(html).toContain("player-entry--active");
     expect(html).toContain("player-entry--token-flipped");
-    expect(html).toContain("SKIP NEXT");
+    expect(html).toContain("跳过下回合");
     expect(html).toContain(
-      "arythea - Active Turn (Round Order token flipped — next turn skipped)"
+      "arythea - 当前回合 (回合顺序标记已翻转——跳过下一回合)"
     );
   });
 
@@ -62,8 +62,8 @@ describe("PlayerEntry round-order token flipped indicator", () => {
 
     expect(html).not.toContain("player-entry--token-flipped");
     expect(html).not.toContain("player-entry__badge--flipped");
-    expect(html).not.toContain("SKIP NEXT");
-    expect(html).toContain("YOU");
-    expect(html).toContain('title="arythea - Active Turn"');
+    expect(html).not.toContain("跳过下回合");
+    expect(html).toContain("你");
+    expect(html).toContain('title="arythea - 当前回合"');
   });
 });

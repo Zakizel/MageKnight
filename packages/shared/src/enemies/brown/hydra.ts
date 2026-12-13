@@ -6,7 +6,7 @@ export const ENEMY_HYDRA = "hydra" as const;
 
 export const HYDRA: EnemyDefinition = {
   id: ENEMY_HYDRA,
-  name: "Hydra",
+  name: "九头蛇",
   color: ENEMY_COLOR_BROWN,
   attack: 2,
   attackElement: ELEMENT_PHYSICAL,

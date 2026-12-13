@@ -21,7 +21,7 @@ const ALTEM_GUARDIANS_GRANT_RESISTANCES = "altem_guardians_grant_resistances";
 
 export const ALTEM_GUARDIANS: UnitDefinition = {
   id: UNIT_ALTEM_GUARDIANS,
-  name: "Altem Guardians",
+  name: "阿尔忒姆守护者",
   type: UNIT_TYPE_ELITE,
   level: 4,
   influence: 11,
@@ -39,7 +39,7 @@ export const ALTEM_GUARDIANS: UnitDefinition = {
     {
       type: UNIT_ABILITY_EFFECT,
       effectId: ALTEM_GUARDIANS_GRANT_RESISTANCES,
-      displayName: "Grant All Resistances",
+      displayName: "获得全部抗性",
       manaCost: MANA_GREEN,
     },
   ],

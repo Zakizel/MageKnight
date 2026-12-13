@@ -97,9 +97,9 @@ export interface SetupScenarioLaunchConfig {
 
 /** Player-facing grouping label for each category, shown in the adventure rail. */
 export const SETUP_CATEGORY_LABELS: Record<SetupScenarioCategory, string> = {
-  [SETUP_CATEGORY_LEARNING]: "Learning the Land",
-  [SETUP_CATEGORY_CONQUEST]: "Conquest",
-  [SETUP_CATEGORY_DRILLS]: "Training Grounds",
+  [SETUP_CATEGORY_LEARNING]: "熟悉战场",
+  [SETUP_CATEGORY_CONQUEST]: "征服",
+  [SETUP_CATEGORY_DRILLS]: "训练场",
 };
 
 export interface SetupScenarioOption {
@@ -128,37 +128,37 @@ export const SETUP_SCENARIOS: readonly SetupScenarioOption[] = [
     key: SETUP_SCENARIO_STANDARD,
     category: SETUP_CATEGORY_LEARNING,
     title: SCENARIO_DISPLAY_NAMES[SCENARIO_FIRST_RECONNAISSANCE],
-    tagline: "Reveal a city in 4 rounds",
+    tagline: "4 轮内揭示一座城市",
     premise:
-      "A lone scout slips into the wild fringe of the realm. Learn the rhythm of day and night, master your deck, and uncover the first great city before the rounds run out.",
+      "一名孤身斥候潜入王国的荒野边缘。在回合耗尽之前，体会昼夜节律、驾驭你的牌组，并揭开第一座大城的真面目。",
     launchConfig: { scenarioId: SCENARIO_FIRST_RECONNAISSANCE },
     minPlayers: 1,
     maxPlayers: 1,
-    rounds: "4 rounds",
-    tableLength: "About 45 minutes",
-    objective: "Reveal a city",
+    rounds: "4 回合",
+    tableLength: "约 45 分钟",
+    objective: "揭示一座城市",
   },
   {
     key: SETUP_SCENARIO_SOLO_CONQUEST,
     category: SETUP_CATEGORY_CONQUEST,
     title: SCENARIO_DISPLAY_NAMES[SCENARIO_SOLO_CONQUEST],
-    tagline: "Conquer two cities in 6 rounds",
+    tagline: "6 轮内征服两座城市",
     premise:
-      "You ride alone, but the Council still needs its cities taken. Race the Dummy player's clock across three days and nights, then storm a level 5 and a level 8 city. Finish early for a hefty bonus.",
+      "你独自上路，但议会仍需有人攻城。在三昼三夜中与 Dummy 玩家赛跑，然后攻下一座 5 级城和一座 8 级城。提前完成可获得丰厚奖励。",
     launchConfig: { scenarioId: SCENARIO_SOLO_CONQUEST },
     minPlayers: 1,
     maxPlayers: 1,
-    rounds: "6 rounds",
-    tableLength: "About 2 hours",
-    objective: "Conquer every city",
+    rounds: "6 回合",
+    tableLength: "约 2 小时",
+    objective: "征服所有城市",
   },
   {
     key: SETUP_SCENARIO_FULL_CONQUEST,
     category: SETUP_CATEGORY_CONQUEST,
-    title: "Full Conquest",
-    tagline: "Conquer every city in 6 rounds",
+    title: "完全征服",
+    tagline: "6 轮内征服所有城市",
     premise:
-      "The Council's full campaign. Two to four Mage Knights race across a sprawling map, building strength to storm and hold every city on the board before their rivals do.",
+      "议会的完整战役。两到四名法师骑士在广阔地图上竞速，积攒实力，在对手之前攻下并守住棋盘上的每一座城。",
     launchVariants: {
       2: { scenarioId: SCENARIO_FULL_CONQUEST_2P },
       3: { scenarioId: SCENARIO_FULL_CONQUEST_3P },
@@ -166,17 +166,17 @@ export const SETUP_SCENARIOS: readonly SetupScenarioOption[] = [
     },
     minPlayers: 2,
     maxPlayers: 4,
-    rounds: "6 rounds",
-    tableLength: "2 to 3 hours",
-    objective: "Conquer every city",
+    rounds: "6 回合",
+    tableLength: "2 至 3 小时",
+    objective: "征服所有城市",
   },
   {
     key: SETUP_SCENARIO_BLITZ_CONQUEST,
     category: SETUP_CATEGORY_CONQUEST,
-    title: "Blitz Conquest",
-    tagline: "Race for the cities in 4 rounds",
+    title: "闪电征服",
+    tagline: "4 轮内竞逐城市",
     premise:
-      "A shorter, hotter war. Fame and the source of mana run faster here — strike early, strike hard, and seize the cities before anyone else can muster their strength.",
+      "更短、更烈的战争。声望与法力来源在这里流转得更快——早出手、下狠手，在别人攒够力量之前夺下城池。",
     launchVariants: {
       2: { scenarioId: SCENARIO_BLITZ_CONQUEST_2P },
       3: { scenarioId: SCENARIO_BLITZ_CONQUEST_3P },
@@ -184,60 +184,60 @@ export const SETUP_SCENARIOS: readonly SetupScenarioOption[] = [
     },
     minPlayers: 2,
     maxPlayers: 4,
-    rounds: "4 rounds",
-    tableLength: "60 to 90 minutes",
-    objective: "First to conquer",
+    rounds: "4 回合",
+    tableLength: "60 至 90 分钟",
+    objective: "率先征服者",
   },
   {
     key: SETUP_SCENARIO_RECON_EXPLORE,
     category: SETUP_CATEGORY_DRILLS,
-    title: "Wedge of Exploration",
-    tagline: "Chart the wilds, no enemies",
+    title: "探索楔地",
+    tagline: "勘探荒野，无敌人",
     premise:
-      "No enemies, no clock pressure — just you, the map, and your movement deck. A calm trial for learning how tiles reveal and how to read the terrain.",
+      "没有敌人，没有时间压力——只有你、地图和你的移动牌组。适合从容练习地块揭示与地形解读。",
     launchConfig: {
       scenarioId: SCENARIO_FIRST_RECONNAISSANCE,
       serverScenario: SETUP_SCENARIO_RECON_EXPLORE,
     },
     minPlayers: 1,
     maxPlayers: 1,
-    rounds: "Open drill",
-    tableLength: "About 20 minutes",
-    objective: "Reach the city",
+    rounds: "开放式演练",
+    tableLength: "约 20 分钟",
+    objective: "抵达城市",
   },
   {
     key: SETUP_SCENARIO_EXPLORATION,
     category: SETUP_CATEGORY_DRILLS,
-    title: "Countryside Drill",
-    tagline: "Reveal a city by a short route",
+    title: "郊野演练",
+    tagline: "以短路径揭示一座城市",
     premise:
-      "A compact countryside route for fast map and movement checks — a short, enemy-free drill that still exercises every reveal decision.",
+      "紧凑的乡野路线，适合快速检验地图与移动——短小、无敌人的演练，却完整覆盖每一次揭示决策。",
     launchConfig: {
       scenarioId: SCENARIO_FIRST_RECONNAISSANCE,
       serverScenario: SETUP_SCENARIO_EXPLORATION,
     },
     minPlayers: 1,
     maxPlayers: 1,
-    rounds: "Short drill",
-    tableLength: "About 12 minutes",
-    objective: "Reveal a city",
+    rounds: "短演练",
+    tableLength: "约 12 分钟",
+    objective: "揭示一座城市",
   },
   {
     key: SETUP_SCENARIO_EXPLORATION_TINY,
     category: SETUP_CATEGORY_DRILLS,
-    title: "Tiny Exploration",
-    tagline: "The smallest map",
+    title: "微缩探索",
+    tagline: "最小的地图",
     premise:
-      "The smallest supported setup — the fastest way from the muster to live board interaction. Handy for a quick smoke test.",
+      "最小的可用配置——从集结到真实棋盘交互的最快路径，适合快速冒烟测试。",
     launchConfig: {
       scenarioId: SCENARIO_FIRST_RECONNAISSANCE,
       serverScenario: SETUP_SCENARIO_EXPLORATION_TINY,
     },
     minPlayers: 1,
     maxPlayers: 1,
-    rounds: "Tiny drill",
-    tableLength: "About 5 minutes",
-    objective: "Reveal a city",
+    rounds: "微演练",
+    tableLength: "约 5 分钟",
+    objective: "揭示一座城市",
   },
 ] as const;
 
@@ -341,8 +341,8 @@ const STEP_ORDER: readonly SetupStepKey[] = [
 ];
 
 const CREATE_ONLINE_STEPS: readonly SetupSpineStep[] = [
-  { key: SETUP_STEP_ADVENTURE, numeral: "I", label: "Adventure" },
-  { key: SETUP_STEP_PARTY, numeral: "II", label: "Your Hero" },
+  { key: SETUP_STEP_ADVENTURE, numeral: "I", label: "冒险" },
+  { key: SETUP_STEP_PARTY, numeral: "II", label: "你的英雄" },
 ];
 
 export function filterScenariosForSetup(
@@ -551,7 +551,7 @@ export function SetupScreen({
         maxStep={reachableStep}
         scenarioTitle={scenario.title}
         steps={stepOrder}
-        subtitle={isOnlineCreate ? "Create Online Game" : "The Muster"}
+        subtitle={isOnlineCreate ? "创建联机游戏" : "集结"}
         isLocked={isCreatingRoom}
         onGoToStep={goToStep}
         onBackToMenu={onBackToMenu}
@@ -566,7 +566,7 @@ export function SetupScreen({
           playerCount={playerCount}
           mapTiles={mapTiles}
           isLaunchable={isLaunchable}
-          nextLabel={isOnlineCreate ? "Choose your hero" : undefined}
+          nextLabel={isOnlineCreate ? "选择你的英雄" : undefined}
           enabledExpansions={!isOnlineCreate ? enabledExpansions : undefined}
           onToggleExpansion={!isOnlineCreate ? toggleExpansion : undefined}
           onSelectScenario={handleScenarioChange}

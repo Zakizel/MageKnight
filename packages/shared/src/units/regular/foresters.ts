@@ -14,7 +14,7 @@ import { UNIT_FORESTERS } from "../ids.js";
 
 export const FORESTERS: UnitDefinition = {
   id: UNIT_FORESTERS,
-  name: "Foresters",
+  name: "林业者",
   type: UNIT_TYPE_REGULAR,
   level: 1,
   influence: 5,
