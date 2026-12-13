@@ -4,6 +4,8 @@
 
 <h1 align="center">Mage Knight Digital</h1>
 
+[简体中文文档](README.zh-CN.md) · [中文规则进阶指南](docs/rules/playing-guide.zh-CN.md)
+
 <p align="center">
   <strong>Open-source, non-commercial digital implementation and reinforcement learning environment for the <em>Mage Knight</em> board game.</strong>
 </p>
